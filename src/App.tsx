@@ -10,6 +10,7 @@ import { Campana, Comercios, FichaComercio } from './pantallas/Comercios'
 import { Contar } from './pantallas/Contar'
 import { FichaHistoria, Historias, LugarHistorias } from './pantallas/Historias'
 import { Inicio } from './pantallas/Inicio'
+import { Legal } from './pantallas/Legal'
 import { Mapa } from './pantallas/Mapa'
 import { ParadaYincana } from './pantallas/ParadaYincana'
 import { Yincana } from './pantallas/Yincana'
@@ -37,6 +38,7 @@ function Contenido() {
         <Route path="/lugar/:slug" element={<LugarHistorias />} />
         <Route path="/contar" element={<Contar />} />
         <Route path="/avisos" element={<PantallaAvisos />} />
+        <Route path="/legal" element={<Legal />} />
         <Route path="/comercios" element={<Comercios />} />
         <Route path="/comercio/:slug" element={<FichaComercio />} />
         <Route path="/campana" element={<Campana />} />

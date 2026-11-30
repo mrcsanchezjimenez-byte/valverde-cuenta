@@ -144,7 +144,7 @@ export function Avisos() {
 
       <p className="nota-legal">
         No guardamos tu nombre, ni tu correo, ni dónde estás: solo la dirección de avisos de este dispositivo y lo que has elegido.
-        Si no abres la app en 13 meses, la borramos.
+        Si no abres la app en 13 meses, la borramos. <Link to="/legal">Privacidad</Link>
       </p>
     </div>
   )

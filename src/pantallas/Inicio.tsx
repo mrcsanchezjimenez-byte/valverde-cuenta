@@ -155,6 +155,12 @@ export function Inicio() {
       {historias.slice(0, 2).map((h) => <TarjetaHistoria key={h.slug} h={h} />)}
       <BotonContar />
 
+      <footer className="pie-inicio">
+        <Link to="/legal">Privacidad y aviso legal</Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/avisos">Avisos</Link>
+      </footer>
+
       {compartiendo && <HojaCompartir alCerrar={() => setCompartiendo(false)} />}
     </div>
   )

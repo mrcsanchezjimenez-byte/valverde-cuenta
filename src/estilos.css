@@ -469,3 +469,15 @@ img.miniatura { object-fit: cover; background: var(--superficie); }
 .interruptor:checked::before { transform: translateX(20px); }
 .aviso-bien { background: var(--verde-claro); color: var(--primario-oscuro); padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
 .estado-avisos { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--primario-claro); color: var(--primario-oscuro); font-weight: 650; font-size: 14.5px; }
+
+/* ——— Privacidad y aviso legal ——— */
+.bloque-legal { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--borde); }
+.bloque-legal h2 { display: flex; align-items: center; gap: 10px; font: 700 17px var(--titulos); }
+.bloque-legal p, .lista-legal { font-size: 14.5px; line-height: 1.5; color: var(--tinta); }
+.bloque-legal a { color: var(--primario); font-weight: 650; text-decoration: underline; }
+.lista-legal { display: flex; flex-direction: column; gap: 8px; padding-left: 18px; list-style: disc; }
+.lista-legal li::marker { color: var(--oro); }
+.lista-legal b { font-weight: 650; }
+.pie-inicio { display: flex; justify-content: center; gap: 8px; padding: 18px 0 6px; font-size: 13.5px; color: var(--suave); }
+.pie-inicio a { color: var(--suave); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
+.nota-legal a { color: var(--primario); font-weight: 650; }

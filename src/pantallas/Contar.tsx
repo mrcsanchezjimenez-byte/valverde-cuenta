@@ -240,7 +240,7 @@ export function Contar() {
 
       {error && <p className="error-formulario" role="alert">{error}</p>}
       <button className="boton boton-primario boton-ancho boton-grande" disabled={enviando}>{enviando ? 'Enviando…' : 'Enviar mi historia'}</button>
-      <p className="nota-legal">La leeremos antes de publicarla y podremos corregir alguna errata. Si algún día quieres que la quitemos, escríbenos y la retiramos.</p>
+      <p className="nota-legal">La leeremos antes de publicarla y podremos corregir alguna errata. Si algún día quieres que la quitemos, escríbenos y la retiramos. Tus datos de contacto nunca se publican. <Link to="/legal">Privacidad</Link></p>
     </form>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { AVISO_INSCRIPCION, MAX_PERSONAS_INSCRIPCION } from '../../compartido/tipos.ts'
 import { apuntarme, cancelarMiInscripcion, consultarInscripcion } from '../datos/repositorio'
 import type { Evento } from '../datos/tipos'
@@ -72,6 +73,7 @@ function HojaApuntarse({ evento, alCerrar }: { evento: Evento; alCerrar: () => v
         </label>
         {error && <p className="error-formulario" role="alert">{error}</p>}
         <button className="boton boton-primario boton-ancho boton-grande" disabled={ocupado}>{ocupado ? 'Apuntando…' : 'Apuntarme'}</button>
+        <p className="nota-legal">Tus datos los ve solo quien organiza y se borran solos un mes después. <Link to="/legal">Privacidad</Link></p>
       </form>
     </div>,
     document.querySelector('.app') ?? document.body,

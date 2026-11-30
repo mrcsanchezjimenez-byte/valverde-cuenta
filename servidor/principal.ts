@@ -7,6 +7,7 @@ import { config } from './config.ts'
 import { alHaberAvisos, limpiarAvisos, procesarCola, programarFinde } from './avisos/avisos.ts'
 import { hacerCopia, hayCopiaDe, podarCopias } from './copias.ts'
 import { borrarInscripcionesAntiguas } from './inscripciones.ts'
+import { limpiarRegistro } from './registro.ts'
 import { limpiarCaducados } from './seguridad/sesiones.ts'
 
 mkdirSync(config.datos, { recursive: true })
@@ -30,6 +31,7 @@ const limpiar = () => {
   limpiarCaducados()
   borrarInscripcionesAntiguas()
   limpiarAvisos()
+  limpiarRegistro()
   void copiaDiaria()
 }
 limpiar()
