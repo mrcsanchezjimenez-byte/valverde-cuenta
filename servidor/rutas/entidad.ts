@@ -7,6 +7,7 @@ import {
 } from '../eventos.ts'
 import { avisarCancelacionEvento, cancelarPorEntidad, listaInscripciones } from '../inscripciones.ts'
 import { anadirFoto, fotosDe, leerFoto } from '../fotos.ts'
+import { avisarCambioEvento } from '../avisos/avisos.ts'
 import { anotar } from '../registro.ts'
 import { permitir } from '../seguridad/limites.ts'
 import { exigir } from '../seguridad/sesiones.ts'
@@ -113,6 +114,7 @@ entidad.post('/eventos/:id/cancelar', async (c) => {
   cambiarEstado(f.id, 'cancelado')
   ejecutar('UPDATE eventos SET cambios = NULL WHERE id = ?', f.id)
   anotar(c, u.id, 'evento_cancelado', `evento:${f.id}`, f.titulo)
+  avisarCambioEvento(f.id, 'cancelado')
   await avisarCancelacionEvento(f)
   return c.json({ ok: true })
 })

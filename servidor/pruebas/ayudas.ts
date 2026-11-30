@@ -8,6 +8,12 @@ import { join } from 'node:path'
 process.env.VC_PRUEBAS = '1'
 process.env.VC_CLAVE ??= randomBytes(32).toString('base64')
 process.env.VC_DATOS ??= mkdtempSync(join(tmpdir(), 'valverde-pruebas-'))
+{
+  const { nuevasClavesVapid } = await import('../config.ts')
+  const v = nuevasClavesVapid()
+  process.env.VC_VAPID_PUBLICA ??= v.publica
+  process.env.VC_VAPID_PRIVADA ??= v.privada
+}
 
 const { iniciarBd, ejecutar, uno } = await import('../bd.ts')
 const { crearApp } = await import('../app.ts')

@@ -13,6 +13,7 @@ import { cuenta } from './rutas/cuenta.ts'
 import { direccion } from './rutas/direccion.ts'
 import { entidad } from './rutas/entidad.ts'
 import { altaComercio, comercio, comerciosDireccion, comerciosPublico } from './rutas/comercios.ts'
+import { avisosDireccion, avisosPublico } from './rutas/avisos.ts'
 import { historiasDireccion, historiasPublico } from './rutas/historias.ts'
 import { imagenes } from './rutas/imagenes.ts'
 import { publico } from './rutas/publico.ts'
@@ -91,6 +92,7 @@ export function crearApp() {
   app.route('/api/publico', publico)
   app.route('/api/publico', historiasPublico)
   app.route('/api/publico', comerciosPublico)
+  app.route('/api/publico', avisosPublico)
   app.route('/api/cuenta', altaComercio)
   app.route('/api/comercio', comercio)
   app.route('/api/cuenta', cuenta)
@@ -98,6 +100,7 @@ export function crearApp() {
   app.route('/api/direccion', direccion)
   app.route('/api/direccion', historiasDireccion)
   app.route('/api/direccion', comerciosDireccion)
+  app.route('/api/direccion', avisosDireccion)
   app.route('/api/imagenes', imagenes)
 
   /** Municipios con los inactivos incluidos: para dirección. Los demás usan /api/publico/municipios. */

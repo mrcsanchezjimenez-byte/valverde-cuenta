@@ -31,3 +31,14 @@ dist-gestion
 # Modo demostración del panel en local (no es secreto)
 !gestion/.env.demo
 !.env.demo
+# Modos de la app nativa (tampoco llevan secretos)
+!.env.nativa
+!.env.nativa-demo
+dist-nativa
+# Claves de las tiendas y de los avisos: nunca al repositorio
+*.p8
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+servidor/claves/

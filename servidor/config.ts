@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { generateKeyPairSync, randomBytes } from 'node:crypto'
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
@@ -17,8 +17,23 @@ if (!produccion && !process.env.VC_CLAVE && !process.env.VC_PRUEBAS) {
     appendFileSync(ARCHIVO_ENV, `${actual && !actual.endsWith('\n') ? '\n' : ''}VC_CLAVE=${randomBytes(32).toString('base64')}\n`)
     console.log('[config] Creado .env con una clave nueva. No la subas nunca al repositorio.')
   }
+  // Claves VAPID para los avisos en el navegador (Web Push): también se crean solas en local.
+  const conClave = existsSync(ARCHIVO_ENV) ? readFileSync(ARCHIVO_ENV, 'utf8') : ''
+  if (!/^VC_VAPID_PRIVADA=/m.test(conClave)) {
+    const v = nuevasClavesVapid()
+    const salto = conClave && !conClave.endsWith('\n') ? '\n' : ''
+    appendFileSync(ARCHIVO_ENV, `${salto}VC_VAPID_PUBLICA=${v.publica}\nVC_VAPID_PRIVADA=${v.privada}\n`)
+  }
 }
 if (existsSync(ARCHIVO_ENV) && !process.env.VC_PRUEBAS) process.loadEnvFile(ARCHIVO_ENV)
+
+/** Par de claves P-256 para firmar los avisos web: la pública en bruto (65 bytes) y la privada (d), en base64url. */
+export function nuevasClavesVapid() {
+  const { publicKey, privateKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' })
+  const pub = publicKey.export({ format: 'jwk' })
+  const publica = Buffer.concat([Buffer.from([4]), Buffer.from(pub.x!, 'base64url'), Buffer.from(pub.y!, 'base64url')])
+  return { publica: publica.toString('base64url'), privada: privateKey.export({ format: 'jwk' }).d! }
+}
 
 function obligatoria(nombre: string) {
   const v = process.env[nombre]
@@ -42,6 +57,24 @@ export const config = {
   urlApp: process.env.VC_URL_APP ?? 'http://localhost:5273/valverde-cuenta/',
   /** Solo si el servidor está detrás de un proxy de confianza se lee la IP de X-Forwarded-For. */
   detrasDeProxy: process.env.VC_PROXY === '1',
+  /** Avisos en el navegador (Web Push). Sin claves, no se ofrecen. */
+  vapid: () => {
+    const publica = process.env.VC_VAPID_PUBLICA
+    const privada = process.env.VC_VAPID_PRIVADA
+    // El contacto va dentro de cada aviso, para que el servicio de avisos sepa a quién escribir si hay un problema.
+    return publica && privada ? { publica, privada, contacto: process.env.VC_VAPID_CONTACTO ?? 'mailto:avisos@valverdecuenta.invalid' } : null
+  },
+  /** Avisos en Android (Firebase Cloud Messaging): ruta del JSON de la cuenta de servicio, fuera del repositorio. */
+  fcm: () => process.env.VC_FCM_CUENTA || null,
+  /** Avisos en iPhone (APNs): clave .p8 de Apple y sus datos. */
+  apns: () => {
+    const clave = process.env.VC_APNS_CLAVE
+    if (!clave || !process.env.VC_APNS_ID_CLAVE || !process.env.VC_APNS_EQUIPO) return null
+    return {
+      clave, idClave: process.env.VC_APNS_ID_CLAVE, equipo: process.env.VC_APNS_EQUIPO,
+      tema: process.env.VC_APNS_TEMA ?? 'es.valverdecuenta.app', pruebas: process.env.VC_APNS_PRUEBAS === '1',
+    }
+  },
 }
 
 if (config.produccion && config.clave().length !== 32) throw new Error('VC_CLAVE debe tener 32 bytes en base64')

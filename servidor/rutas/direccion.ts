@@ -12,6 +12,7 @@ import { fotosDe, fotosPendientes, leerFoto, revisarFoto } from '../fotos.ts'
 import { listaInscripciones } from '../inscripciones.ts'
 import { cuantasHistoriasPendientes, historiasPendientes } from './historias.ts'
 import { cuantosPendientesComercios, pendientesComercios } from './comercios.ts'
+import { avisarCambioEvento, avisarEventoNuevo } from '../avisos/avisos.ts'
 import { anotar } from '../registro.ts'
 import { exigir } from '../seguridad/sesiones.ts'
 import { ajustesDireccion, esquemaEvento, leer, motivo, municipio } from '../validacion.ts'
@@ -127,6 +128,7 @@ direccion.post('/eventos', async (c) => {
     return n
   })
   anotar(c, c.get('usuario').id, 'evento_creado_direccion', `evento:${nuevo}`, d.evento.titulo)
+  avisarEventoNuevo(nuevo)
   return c.json({ id: nuevo }, 201)
 })
 
@@ -142,6 +144,7 @@ direccion.put('/eventos/:id', async (c) => {
     ejecutar('UPDATE eventos SET escena = ?, enlaza_yincana = ?, organizador = ? WHERE id = ?',
       d.ajustes.escena, d.ajustes.enlazaYincana, interna ? d.ajustes.organizador : null, f.id)
   })
+  if (f.estado === 'publicado') avisarCambioEvento(f.id, 'cambios', f)
   anotar(c, c.get('usuario').id, 'evento_editado_direccion', `evento:${f.id}`, d.evento.titulo)
   return c.json({ ok: true })
 })
@@ -151,6 +154,7 @@ direccion.post('/eventos/:id/aprobar', async (c) => {
   if (f.estado !== 'pendiente') throw fallo(409, 'Este evento no está pendiente de revisión.')
   cambiarEstado(f.id, 'publicado', { revisor: c.get('usuario').id })
   anotar(c, c.get('usuario').id, 'evento_publicado', `evento:${f.id}`, f.titulo)
+  avisarEventoNuevo(f.id)
   const avisado = await escribirAEntidad(f.entidad_id, 'Evento publicado · Valverde Cuenta', `«${f.titulo}» ya está en la agenda. ¡Gracias!`, 'bien', f.id)
   return c.json({ ok: true, avisado })
 })
@@ -175,6 +179,7 @@ direccion.post('/eventos/:id/aprobar-cambios', async (c) => {
     ejecutar('UPDATE eventos SET cambios = NULL, revisado = ?, revisado_por = ? WHERE id = ?', ahoraIso(), c.get('usuario').id, f.id)
   })
   anotar(c, c.get('usuario').id, 'cambios_aprobados', `evento:${f.id}`, cambios.titulo)
+  avisarCambioEvento(f.id, 'cambios', f)
   const avisado = await escribirAEntidad(f.entidad_id, 'Cambios publicados · Valverde Cuenta', `Los cambios en «${cambios.titulo}» ya se ven en la agenda.`, 'bien', f.id)
   return c.json({ ok: true, avisado })
 })
@@ -198,6 +203,7 @@ direccion.post('/eventos/:id/retirar', async (c) => {
   cambiarEstado(f.id, 'retirado', { motivo: m, revisor: c.get('usuario').id })
   ejecutar('UPDATE eventos SET cambios = NULL WHERE id = ?', f.id)
   anotar(c, c.get('usuario').id, 'evento_retirado', `evento:${f.id}`, m)
+  if (f.estado === 'publicado') avisarCambioEvento(f.id, 'retirado')
   const avisado = await escribirAEntidad(f.entidad_id, 'Evento retirado · Valverde Cuenta', `Hemos retirado «${f.titulo}» de la agenda por este motivo:\n\n${m}`, 'mal', f.id)
   return c.json({ ok: true, avisado })
 })
@@ -208,6 +214,8 @@ direccion.post('/eventos/:id/republicar', (c) => {
   if (!['retirado', 'cancelado', 'rechazado'].includes(f.estado)) throw fallo(409, 'Este evento no se puede volver a publicar.')
   cambiarEstado(f.id, 'publicado', { revisor: c.get('usuario').id })
   anotar(c, c.get('usuario').id, 'evento_republicado', `evento:${f.id}`, f.titulo)
+  if (f.estado === 'rechazado') avisarEventoNuevo(f.id)
+  else avisarCambioEvento(f.id, 'vuelve')
   return c.json({ ok: true })
 })
 

@@ -406,4 +406,50 @@ export const MIGRACIONES: string[] = [
     ('navidad-2026', 'Navidad y Reyes', 'Regalos, dulces y todo lo de estas fiestas, en los comercios del pueblo.', '2026-12-01', '2027-01-06'),
     ('rebajas-invierno-2027', 'Rebajas de invierno', 'Las rebajas de los comercios de Valverde y alrededores.', '2027-01-07', '2027-02-15');
   `,
+  /* 7 · Avisos al móvil: quién quiere recibir qué, y la cola de envíos */ `
+  -- Un navegador o móvil apuntado a los avisos. No hay nombre, correo ni nada de la persona:
+  -- solo la dirección de avisos de su dispositivo y lo que ha elegido recibir.
+  CREATE TABLE suscripciones (
+    id INTEGER PRIMARY KEY,
+    tipo TEXT NOT NULL CHECK (tipo IN ('web','android','ios')),
+    destino TEXT NOT NULL UNIQUE,
+    p256dh TEXT,
+    auth TEXT,
+    -- Huella del secreto que guarda el dispositivo para cambiar sus preferencias o darse de baja.
+    secreto TEXT NOT NULL,
+    finde INTEGER NOT NULL DEFAULT 1 CHECK (finde IN (0,1)),
+    importantes INTEGER NOT NULL DEFAULT 1 CHECK (importantes IN (0,1)),
+    -- Organizadores que sigue (por su nombre en la agenda) y eventos que tiene guardados (por su slug).
+    seguidos TEXT NOT NULL DEFAULT '[]',
+    eventos TEXT NOT NULL DEFAULT '[]',
+    creada TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    actualizada TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+  );
+
+  -- Cada aviso que se manda (a uno o a muchos). Nunca hay de publicidad: no existe ese tipo.
+  CREATE TABLE envios (
+    id INTEGER PRIMARY KEY,
+    tipo TEXT NOT NULL CHECK (tipo IN ('finde','nuevo','cambio','importante','prueba')),
+    clave TEXT NOT NULL UNIQUE,
+    titulo TEXT NOT NULL,
+    cuerpo TEXT NOT NULL,
+    ruta TEXT NOT NULL DEFAULT '/',
+    usuario_id INTEGER REFERENCES usuarios(id),
+    creado TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+  );
+
+  CREATE TABLE cola_avisos (
+    id INTEGER PRIMARY KEY,
+    envio_id INTEGER NOT NULL REFERENCES envios(id) ON DELETE CASCADE,
+    suscripcion_id INTEGER REFERENCES suscripciones(id) ON DELETE SET NULL,
+    programado TEXT NOT NULL,
+    urgente INTEGER NOT NULL DEFAULT 0,
+    estado TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente','enviado','fallido','descartado','baja')),
+    intentos INTEGER NOT NULL DEFAULT 0,
+    enviado TEXT,
+    UNIQUE (envio_id, suscripcion_id)
+  );
+  CREATE INDEX cola_pendientes ON cola_avisos(estado, programado);
+  CREATE INDEX cola_suscripcion ON cola_avisos(suscripcion_id, estado, enviado);
+  `,
 ]
