@@ -1,3 +1,4 @@
+import 'leaflet/dist/leaflet.css'
 import { ATRIBUCION_OSM, TESELAS_OSM } from '../../../compartido/teselas.ts'
 import L from 'leaflet'
 import { useEffect } from 'react'

@@ -481,3 +481,4 @@ img.miniatura { object-fit: cover; background: var(--superficie); }
 .pie-inicio { display: flex; justify-content: center; gap: 8px; padding: 18px 0 6px; font-size: 13.5px; color: var(--suave); }
 .pie-inicio a { color: var(--suave); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
 .nota-legal a { color: var(--primario); font-weight: 650; }
+.mapa-cargando { background: #ECEDE8; }

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AvisoEjemplo } from '../componentes/Avisos'
-import { MapaInteractivo } from '../componentes/MapaInteractivo'
+import { MapaInteractivo } from '../componentes/Diferidos'
 import { FilaEvento } from '../componentes/TarjetasEvento'
 import { CATEGORIAS } from '../../compartido/categorias.ts'
 import { claveDia, esEsteFinde, esHoy, fecha, fechaLarga, mesLargo } from '../datos/fechas'

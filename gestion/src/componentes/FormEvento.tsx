@@ -6,7 +6,7 @@ import { Escena } from '../../../src/componentes/Escena.tsx'
 import { subirImagen } from '../api.ts'
 import { Icono } from './Iconos.tsx'
 import { Fallo, useAccion } from './piezas.tsx'
-import { SelectorMapa } from './SelectorMapa.tsx'
+import { SelectorMapa } from './Diferidos.tsx'
 
 export interface Ajustes {
   escena: TipoEscena

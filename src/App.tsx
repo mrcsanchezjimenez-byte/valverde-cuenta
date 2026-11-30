@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Avisos } from './componentes/Avisos'
 import { Icono, type NombreIcono } from './componentes/Iconos'
@@ -13,7 +14,9 @@ import { Inicio } from './pantallas/Inicio'
 import { Legal } from './pantallas/Legal'
 import { Mapa } from './pantallas/Mapa'
 import { ParadaYincana } from './pantallas/ParadaYincana'
-import { Yincana } from './pantallas/Yincana'
+
+// La yincana lleva mapa: se baja al abrirla, no al arrancar la app.
+const Yincana = lazy(() => import('./pantallas/Yincana').then((m) => ({ default: m.Yincana })))
 
 // HashRouter: las rutas funcionan igual en GitHub Pages, desde un QR y dentro de Capacitor.
 const PESTANAS: { a: string; texto: string; icono: NombreIcono }[] = [
@@ -42,7 +45,7 @@ function Contenido() {
         <Route path="/comercios" element={<Comercios />} />
         <Route path="/comercio/:slug" element={<FichaComercio />} />
         <Route path="/campana" element={<Campana />} />
-        <Route path="/yincana" element={<Yincana />} />
+        <Route path="/yincana" element={<Suspense fallback={<p className="suave">Cargando…</p>}><Yincana /></Suspense>} />
         <Route path="/yincana/fin" element={<FinYincana />} />
         <Route path="/yincana/:numero" element={<ParadaYincana />} />
         <Route path="*" element={<Inicio />} />

@@ -5,7 +5,7 @@ import { prepararFoto } from '../../../navegador/medios.ts'
 import { subirImagen } from '../api.ts'
 import { Icono } from './Iconos.tsx'
 import { Fallo, useAccion } from './piezas.tsx'
-import { SelectorMapa } from './SelectorMapa.tsx'
+import { SelectorMapa } from './Diferidos.tsx'
 
 export const comercioVacio = (m?: Municipio): DatosComercio => ({
   nombre: '', categoria: 'alimentacion', descripcion: '', direccion: '', municipioId: m?.id ?? 0, lat: m?.lat ?? 37.5745, lng: m?.lng ?? -6.753,

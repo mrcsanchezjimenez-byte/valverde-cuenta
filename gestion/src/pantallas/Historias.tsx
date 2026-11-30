@@ -10,7 +10,7 @@ import { GrabadorAudio } from '../componentes/Grabador.tsx'
 import { Icono } from '../componentes/Iconos.tsx'
 import { Buscador, Filtros, Vacio } from '../componentes/Listas.tsx'
 import { Cargando, Fallo, fechaIso, PedirMotivo, Qr, useAccion, useCarga } from '../componentes/piezas.tsx'
-import { SelectorMapa } from '../componentes/SelectorMapa.tsx'
+import { SelectorMapa } from '../componentes/Diferidos.tsx'
 
 const TEXTO_ESTADO: Record<EstadoHistoria, string> = { pendiente: 'Pendiente de revisión', publicada: 'Publicada', rechazada: 'No publicada', retirada: 'Retirada' }
 const CLASE_ESTADO: Record<EstadoHistoria, string> = { pendiente: 'pendiente', publicada: 'publicado', rechazada: 'rechazado', retirada: 'retirado' }

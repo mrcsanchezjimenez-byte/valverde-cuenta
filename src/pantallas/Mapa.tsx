@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MapaInteractivo } from '../componentes/MapaInteractivo'
+import { MapaInteractivo } from '../componentes/Diferidos'
 import { useAgenda } from '../datos/repositorio'
 
 const CAPAS = [
