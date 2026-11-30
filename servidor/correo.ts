@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { varios } from './bd.ts'
 import { config } from './config.ts'
+import { configSmtp, enviarSmtp } from './smtp.ts'
 
 export interface Correo {
   para: string
@@ -13,13 +14,22 @@ export interface Correo {
 export const bandeja: Correo[] = []
 
 /**
- * En local los correos no salen: se guardan en servidor/datos/correos y se ven en la consola.
- * Para producción se conectará un proveedor (Fase 5, ver docs/fases.md).
+ * Con proveedor de correo (VC_SMTP_*), sale por SMTP cifrado. Sin él, en local los correos no salen:
+ * se guardan en servidor/datos/correos y se ven en la consola.
  */
 export async function enviarCorreo(correo: Correo) {
   bandeja.push(correo)
   if (bandeja.length > 50) bandeja.shift()
   if (process.env.VC_PRUEBAS) return
+  const smtp = configSmtp()
+  if (smtp) {
+    try {
+      await enviarSmtp(smtp, correo.para, correo.asunto, correo.texto)
+    } catch (e) {
+      console.error('[correo] No se ha podido enviar', correo.asunto, (e as Error).message)
+    }
+    return
+  }
   if (config.produccion) {
     console.error('[correo] No hay proveedor de correo configurado: no se ha enviado', correo.asunto)
     return

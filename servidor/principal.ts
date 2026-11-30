@@ -2,18 +2,35 @@ import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { serve } from '@hono/node-server'
 import { crearApp } from './app.ts'
-import { iniciarBd, uno } from './bd.ts'
+import { ahoraLocal, iniciarBd, uno } from './bd.ts'
 import { config } from './config.ts'
 import { alHaberAvisos, limpiarAvisos, procesarCola, programarFinde } from './avisos/avisos.ts'
+import { hacerCopia, hayCopiaDe, podarCopias } from './copias.ts'
 import { borrarInscripcionesAntiguas } from './inscripciones.ts'
 import { limpiarCaducados } from './seguridad/sesiones.ts'
 
 mkdirSync(config.datos, { recursive: true })
 iniciarBd(join(config.datos, 'valverde.db'))
+/** Una copia cifrada al día, a partir de las 3:00 de la madrugada (hora de Valverde). */
+async function copiaDiaria() {
+  const clave = config.claveCopias()
+  if (!clave) return console.error('[copias] Falta VC_CLAVE_COPIAS: no se están haciendo copias.')
+  const local = ahoraLocal()
+  if (Number(local.slice(11, 13)) < 3 || hayCopiaDe(config.copias, local.slice(0, 10))) return
+  try {
+    const f = await hacerCopia({ datos: config.datos, copias: config.copias, clave })
+    podarCopias(config.copias)
+    console.log(`[copias] Copia hecha: ${f}`)
+  } catch (e) {
+    console.error('[copias] No se ha podido hacer la copia:', e)
+  }
+}
+
 const limpiar = () => {
   limpiarCaducados()
   borrarInscripcionesAntiguas()
   limpiarAvisos()
+  void copiaDiaria()
 }
 limpiar()
 setInterval(limpiar, 3600_000).unref()

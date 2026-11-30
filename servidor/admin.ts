@@ -8,11 +8,17 @@
  *   npm run admin -- quitar-2fa correo@ejemplo.es
  *   npm run admin -- desactivar correo@ejemplo.es
  *   npm run admin -- activar correo@ejemplo.es
- *   npm run admin -- copia
+ *   npm run admin -- copia                                 (hace una copia cifrada ahora)
+ *   npm run admin -- copias                                (lista las copias)
+ *   npm run admin -- comprobar-copia [fichero]             (la abre en una carpeta temporal y la revisa)
+ *   npm run admin -- restaurar fichero carpeta-nueva       (nunca pisa los datos en uso)
+ *   npm run admin -- comprobar                             (revisa que la configuración está lista para producción)
  */
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { bd, ejecutar, iniciarBd, uno } from './bd.ts'
+import { comprobarCopia, hacerCopia, listarCopias, podarCopias, restaurarCopia } from './copias.ts'
+import { comprobarProduccion } from './comprobar.ts'
+import { ejecutar, iniciarBd, uno } from './bd.ts'
 import { config } from './config.ts'
 import { anotar } from './registro.ts'
 import { enlacePonerClave } from './rutas/cuenta.ts'
@@ -73,13 +79,43 @@ switch (orden) {
     break
   }
   case 'copia': {
-    const carpeta = join(config.datos, 'copias')
-    mkdirSync(carpeta, { recursive: true })
-    const destino = join(carpeta, `valverde-${new Date().toISOString().replace(/[:.]/g, '-')}.db`)
-    bd().prepare('VACUUM INTO ?').run(destino)
-    console.log(`Copia guardada en ${destino}`)
+    const clave = config.claveCopias() ?? salir('Falta VC_CLAVE_COPIAS. Mira docs/despliegue.md.')
+    const f = await hacerCopia({ datos: config.datos, copias: config.copias, clave })
+    podarCopias(config.copias)
+    anotar(null, null, 'copia_consola', '', f)
+    console.log(`Copia cifrada guardada en ${f}`)
+    break
+  }
+  case 'copias': {
+    const lista = listarCopias(config.copias)
+    console.log(lista.length ? lista.join('\n') : `No hay copias en ${config.copias}.`)
+    break
+  }
+  case 'comprobar-copia': {
+    const clave = config.claveCopias() ?? salir('Falta VC_CLAVE_COPIAS.')
+    const f = args[0] ?? (listarCopias(config.copias).at(-1) ? join(config.copias, listarCopias(config.copias).at(-1)!) : salir('No hay copias.'))
+    const r = await comprobarCopia(f, clave)
+    console.log(`Copia ${f}`)
+    console.log(`  Base de datos: ${r.integridad === 'ok' ? 'bien' : r.integridad} (versión ${r.version})`)
+    console.log(`  ${r.eventos} eventos, ${r.entidades} entidades, ${r.historias} historias, ${r.comercios} comercios, ${r.ficheros - 1} archivos`)
+    if (r.integridad !== 'ok') process.exit(1)
+    break
+  }
+  case 'restaurar': {
+    const [f, carpeta] = args
+    if (!f || !carpeta) salir('Uso: npm run admin -- restaurar fichero.vccopia carpeta-nueva')
+    const clave = config.claveCopias() ?? salir('Falta VC_CLAVE_COPIAS.')
+    const r = await restaurarCopia(f, carpeta, clave)
+    console.log(`Restaurados ${r.ficheros} ficheros en ${carpeta}.`)
+    console.log('Para usarla: para el servidor, cambia VC_DATOS a esa carpeta (o mueve su contenido) y arráncalo.')
+    break
+  }
+  case 'comprobar': {
+    const r = comprobarProduccion()
+    for (const x of r) console.log(`${x.ok ? '✔' : x.grave ? '✖' : '!'} ${x.texto}`)
+    if (r.some((x) => !x.ok && x.grave)) process.exit(1)
     break
   }
   default:
-    console.log('Órdenes: crear-direccion, enlace-clave, quitar-2fa, desactivar, activar, copia. Mira servidor/admin.ts.')
+    console.log('Órdenes: crear-direccion, enlace-clave, quitar-2fa, desactivar, activar, copia, copias, comprobar-copia, restaurar, comprobar. Mira servidor/admin.ts.')
 }
