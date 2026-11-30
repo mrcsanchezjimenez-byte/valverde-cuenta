@@ -98,11 +98,22 @@ Cada entrada, intento fallido, alta, aprobación, rechazo y cambio queda apuntad
 - Las claves de los avisos (VAPID, la cuenta de servicio de Firebase y la clave `.p8` de Apple) van también en `.env` o en archivos fuera del repositorio. Lo mismo `google-services.json` y la clave de firma de Android (`.jks`): el `.gitignore` los excluye.
 - Las claves VAPID no se cambian nunca: si cambian, los navegadores apuntados dejan de recibir avisos.
 
-## Pendiente para producción (fase 5)
+## Producción
 
-- HTTPS obligatorio y servidor detrás de un proxy (`VC_PROXY=1` para leer bien las IP).
-- Copias automáticas cifradas fuera del servidor, y probar a restaurarlas.
-- Proveedor de correo con SPF/DKIM para que los avisos no caigan en spam.
-- Actualizaciones del sistema y de dependencias. `npm audit` hoy solo avisa de dependencias de la compilación de la app (vite-plugin-pwa), no del servidor.
-- Avisos si el servidor se cae y revisión periódica del registro.
-- Subida de archivos (fase 2): tamaño máximo, volver a codificar las imágenes, quitar la ubicación de las fotos y guardarlas fuera de la carpeta pública.
+Preparado en `deploy/` y explicado en [despliegue.md](despliegue.md):
+
+- HTTPS obligatorio con Caddy delante. El servidor de Node solo escucha en 127.0.0.1 y lee las IP del proxy (`VC_PROXY=1`).
+- Servicio con usuario propio y systemd endurecido: solo puede escribir en sus datos y en sus copias.
+- Cortafuegos con solo SSH y web, y actualizaciones de seguridad del sistema automáticas.
+- **Copias** diarias:
+  - Cifradas con AES-256-GCM y una clave distinta de la del servidor, guardada también fuera (✓ prueba).
+  - Se suben fuera del servidor. Restaurar nunca pisa los datos en uso, y una copia manipulada se rechaza (✓ prueba).
+- Correo siempre cifrado (TLS o STARTTLS). No se pueden colar cabeceras (✓ prueba).
+- Vigilancia externa de `/api/salud` y `/api/salud/copias`.
+- `vc-admin comprobar` revisa la configuración antes de abrir (claves, direcciones https, correo, copias, doble factor).
+- El registro de actividad, que guarda IP, se borra solo al año.
+
+Queda por hacer cuando esté el servidor:
+
+- Configurar SPF, DKIM y DMARC del dominio para que los correos no caigan en spam.
+- Revisar de vez en cuando el registro y `npm audit`. Hoy solo avisa de dependencias de la compilación de la app (vite-plugin-pwa), no del servidor.

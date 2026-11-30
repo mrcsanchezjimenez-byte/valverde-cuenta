@@ -19,7 +19,7 @@ Proyecto independiente que llevan Pilar y Marcos.
 
 Funciona sin servidor: los datos son ficticios y se guardan solo en el navegador de quien la prueba. En local: `npm run dev -- --mode demo` y `npx vite --config vite.gestion.config.ts --mode demo --port 5276`.
 
-Plan por fases: [docs/fases.md](docs/fases.md) · Seguridad: [docs/seguridad.md](docs/seguridad.md) · Manual del panel: [docs/gestion.md](docs/gestion.md) · App nativa y avisos: [docs/app-nativa.md](docs/app-nativa.md)
+Plan por fases: [docs/fases.md](docs/fases.md) · Seguridad: [docs/seguridad.md](docs/seguridad.md) · Manual del panel: [docs/gestion.md](docs/gestion.md) · App nativa y avisos: [docs/app-nativa.md](docs/app-nativa.md) · Puesta en marcha: [docs/despliegue.md](docs/despliegue.md) · Textos legales: [docs/legal](docs/legal/README.md)
 
 ## Las tres piezas
 

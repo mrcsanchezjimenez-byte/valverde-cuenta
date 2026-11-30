@@ -89,7 +89,7 @@ El panel («Avisos al móvil») enseña qué canales están funcionando.
 - **Nombre e identificador.** `es.valverdecuenta.app` es provisional. **No se puede cambiar** una vez publicada la app: hay que decidirlo con el nombre definitivo.
 - **Dominio y servidor.** Hay que poner sus direcciones en `.env.nativa` (`VITE_API`, `VITE_URL_PUBLICA`, `VITE_URL_GESTION`).
 - **Enlaces universales.** Hacen que un enlace `https://` del dominio abra la app. Hacen falta tres cosas:
-  - `assetlinks.json` (Android) y `apple-app-site-association` (Apple), servidos en `/.well-known/` del dominio.
+  - `assetlinks.json` (Android) y `apple-app-site-association` (Apple), en `/.well-known/` del dominio. Los publica el propio servidor en cuanto se ponen `VC_ANDROID_HUELLAS` y `VC_APPLE_EQUIPO`.
   - El `intent-filter` con `autoVerify` en `AndroidManifest.xml`.
   - «Associated Domains» en Xcode.
 - **Cuentas de desarrollador:**

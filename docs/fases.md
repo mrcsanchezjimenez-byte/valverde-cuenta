@@ -142,16 +142,39 @@ Detalles en [app-nativa.md](app-nativa.md).
   - Google Play: con cuenta personal hay que pasar una prueba cerrada con 12 personas durante 14 días.
   - Apple: como autónomos la cuenta sería individual y en la tienda saldría el nombre de quien la abra. Conviene confirmarlo antes.
 
-## Fase 5 · Puesta en marcha
+## Fase 5 · Puesta en marcha — preparada, falta decidir
 
-- Nombre definitivo y **dominio**. Hay que tenerlo antes de imprimir ningún QR.
-- Alojamiento en la UE: un servidor pequeño de unos 5 €/mes o un servicio gestionado, con HTTPS.
-- Proveedor de correo europeo para los avisos.
-- Copias automáticas diarias, cifradas y fuera del servidor. Hay que probar a restaurarlas.
-- Proveedor de mapas propio: el de OpenStreetMap no admite mucho tráfico.
-- Textos legales:
-  - Aviso legal.
-  - Privacidad (RGPD) y registro de actividades de tratamiento.
-  - Condiciones para entidades y para anunciantes.
-  - Cookies (hoy no hay de seguimiento).
-- Avisos si el servidor se cae.
+Todo lo que se podía dejar hecho sin cuentas ni dominio está hecho. Detalles en [despliegue.md](despliegue.md).
+
+**Hecho:**
+
+- **Copias de seguridad**:
+  - Diarias, cifradas con su propia clave, con la base de datos y todos los archivos.
+  - Se guardan 14 y una por mes durante un año, y se suben fuera del servidor con rclone.
+  - Hay órdenes para comprobarlas y restaurarlas, probadas: una copia manipulada o con otra clave no se restaura.
+- **Correo por SMTP cifrado**, válido para cualquier proveedor europeo.
+- **Despliegue en un servidor de la UE** (`deploy/`):
+  - Caddy con HTTPS automático y cabeceras de seguridad.
+  - Servicio de systemd endurecido, cortafuegos y actualizaciones de seguridad automáticas.
+  - Guiones de instalación y de actualización (con copia previa y vuelta atrás).
+- **`vc-admin comprobar`**: dice qué falta antes de abrir al público.
+- **Vigilancia**: `/api/salud` (servidor y base de datos) y `/api/salud/copias` (copia de menos de 36 horas), para un servicio externo que avise.
+- **Mapas**: el proveedor se cambia por configuración, sin tocar código.
+- **Enlaces universales**: el servidor publica `assetlinks.json` y `apple-app-site-association` a partir de la configuración.
+- **Textos legales en borrador** ([legal/](legal/README.md)):
+  - Aviso legal, privacidad, cookies y registro de actividades de tratamiento.
+  - Condiciones para entidades (con el encargo de tratamiento de las inscripciones) y para anunciantes.
+  - En la app, una pantalla de privacidad en lenguaje claro.
+- El registro de actividad se borra solo al año.
+- La app y el panel arrancan más rápido: el mapa se baja solo cuando hace falta.
+
+**Falta (decisiones de Pilar y Marcos):**
+
+1. Nombre definitivo y **dominio**. Hay que tenerlo antes de imprimir ningún QR.
+2. **Titular** (los dos autónomos, una sociedad civil u otra forma) y revisión de los textos legales con la gestoría.
+3. **Proveedores**:
+   - Alojamiento en la UE (unos 5 €/mes).
+   - Correo (SMTP).
+   - Almacenamiento para las copias.
+   - Mapas, si hay mucho tráfico.
+4. **Cuentas** de Firebase, Apple Developer y Google Play (ver [app-nativa.md](app-nativa.md)).
