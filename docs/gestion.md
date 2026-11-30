@@ -78,6 +78,28 @@ En «Comercios» hay tres pestañas: **Comercios**, **Campañas** y **Cobros**. 
 
 El comercio entra en el mismo panel con su cuenta y ve solo lo suyo: visitas a su ficha, su plan, la ficha y sus ofertas.
 
+## Avisos al móvil
+
+La gente elige en la app qué avisos quiere. En «Avisos al móvil» (la campana, arriba) se ve:
+
+- Cuántos dispositivos están apuntados y qué ha elegido cada grupo. Nunca se sabe quién es nadie.
+- Los últimos avisos: los que salen solos y los importantes, con a cuántos han llegado.
+- Qué canales funcionan: navegador ya; Android e iPhone cuando estén las cuentas de Google y Apple.
+
+**Salen solos**:
+
+- Al publicar un evento: a quien sigue a esa asociación.
+- Al aprobar un cambio de día, hora o sitio: a quien lo tiene guardado. Una errata no avisa a nadie.
+- Cuando una asociación cancela o retiráis un evento: también a quien lo tiene guardado.
+- Los viernes a las 10:00: «Este finde en Valverde».
+
+**Aviso importante**: para lo que de verdad importa (un evento suspendido por la lluvia, un cambio de recorrido).
+
+- Título corto y un texto de una o dos frases. Se ve cómo quedará en el móvil antes de mandarlo.
+- Se puede elegir qué evento se abre al pulsarlo.
+- Como mucho 3 al día. De 22:00 a 9:00 espera a la mañana.
+- **Nunca para anunciar nada**: si la gente siente que es publicidad, quita los avisos y ya no vuelve.
+
 ## Otras pantallas
 
 - **Eventos**: todos, con filtros y buscador. «+ Meter un evento» publica directamente lo que llega por otros sitios (un cartel, un aviso del Ayuntamiento). A nombre de una entidad con cuenta, o de «Valverde Cuenta» escribiendo quién organiza.

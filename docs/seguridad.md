@@ -79,6 +79,13 @@ Qué protege hoy el sistema y qué queda para la puesta en marcha. Todo lo marca
 - **Visitas a las fichas de comercio**: igual, solo el número por día. Una misma conexión cuenta una vez cada media hora (✓ prueba).
 - **Comercios**: el NIF y la persona de contacto solo los ve dirección; nunca salen en la app.
 - **Micrófono**: solo lo puede pedir el propio panel (modo entrevista); en el resto de páginas del servidor está bloqueado.
+- **Avisos al móvil**:
+  - No se guarda nada de la persona: solo la dirección de avisos de su dispositivo, lo que ha elegido, a quién sigue y qué eventos tiene guardados.
+  - Para cambiar las preferencias o darse de baja hace falta un secreto que se queda en el dispositivo. En el servidor solo se guarda su huella (✓ prueba).
+  - Los avisos web van **cifrados para ese navegador** (RFC 8291): ni Google, ni Mozilla, ni Apple pueden leerlos (✓ prueba).
+  - Solo se admiten los servicios de avisos de los navegadores. Así nadie puede usar el servidor para hacer peticiones a otras direcciones, por ejemplo a la red interna (✓ prueba).
+  - Si un dispositivo ya no existe o quita el permiso, se borra al momento (✓ prueba). Si no abre la app en 13 meses, también.
+  - Los avisos importantes solo los manda dirección, como mucho 3 al día, y quedan en el registro (✓ prueba). Los comercios no pueden mandar avisos.
 
 ## Registro de actividad
 
@@ -88,6 +95,8 @@ Cada entrada, intento fallido, alta, aprobación, rechazo y cambio queda apuntad
 
 - `.env` contiene `VC_CLAVE`, la clave que cifra los secretos del doble factor. En local se crea sola. En producción la pone quien despliega y **nunca** se genera sola. Si se pierde, hay que reiniciar el doble factor de todos con `npm run admin -- quitar-2fa`.
 - `.env` y `servidor/datos/` están fuera del repositorio.
+- Las claves de los avisos (VAPID, la cuenta de servicio de Firebase y la clave `.p8` de Apple) van también en `.env` o en archivos fuera del repositorio. Lo mismo `google-services.json` y la clave de firma de Android (`.jks`): el `.gitignore` los excluye.
+- Las claves VAPID no se cambian nunca: si cambian, los navegadores apuntados dejan de recibir avisos.
 
 ## Pendiente para producción (fase 5)
 

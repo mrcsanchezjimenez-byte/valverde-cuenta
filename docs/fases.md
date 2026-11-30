@@ -76,7 +76,7 @@ Decisiones de partida (27/11/2026):
 
 **Ideas para seguir:**
 - Recompensas del «pasaporte» con comercios patrocinadores (ver fase 3).
-- Recordatorios y «este finde en Valverde» con notificaciones (fase 4: necesitan la app nativa).
+- Recordatorios y «este finde en Valverde» con notificaciones (hecho en la fase 4).
 - Que una entidad pueda añadir más datos a su ficha pública (logo, redes).
 
 ## Fase 3 · Comercios y anuncios ✅ hecha
@@ -110,11 +110,34 @@ Los planes, precios y normas están en la [política de cobros](politica-cobros.
 - Recompensas del «pasaporte» de la yincana en comercios patrocinadores.
 - «Punto de historia»: un comercio que acoge una placa QR.
 
-## Fase 4 · App nativa
+## Fase 4 · App nativa y avisos ✅ hecho lo que no depende de cuentas ni dominio
 
-- Empaquetado con Capacitor para Android e iOS. Las funciones del móvil ya están aisladas en `src/nativo/`.
-- **Notificaciones** que cada persona elige recibir, por ejemplo «este finde en Valverde» o por temas. Ninguna de anuncios sin permiso.
-- Enlaces universales: un QR o un enlace compartido abre la app si está instalada.
+Detalles en [app-nativa.md](app-nativa.md).
+
+**Hecho:**
+
+- **Capacitor 8** con los proyectos de Android e iOS (`android/`, `ios/`).
+  - Iconos y pantallas de carga con el banderín.
+  - Permisos de ubicación y avisos.
+  - Enlaces `valverdecuenta://`.
+- **App nativa de demostración** (`npm run nativa:demo`): se puede instalar ya en un Android con Android Studio, con los datos ficticios.
+- En la app nativa, compartir, calendario y ubicación usan las funciones del móvil. El botón «atrás» de Android funciona como se espera.
+- **Avisos que cada persona elige**, sin cuenta ni datos personales. Nunca de anuncios:
+  - «Este finde en Valverde», los viernes.
+  - Planes nuevos de quien sigues.
+  - Cambios y cancelaciones de tus planes.
+  - Avisos importantes de dirección.
+- **Normas de los avisos**: nada de 22:00 a 9:00, como mucho 3 normales al día y dispositivos olvidados a los 13 meses.
+- **Recordatorios** 2 horas antes de tus planes, programados en el propio móvil.
+- **Avisos web funcionando** en el navegador y en la app instalada desde la web.
+- **Envío preparado para Android (Firebase) e iPhone (APNs)**: solo falta poner las claves.
+- Panel: **«Avisos al móvil»**, con quién recibe qué, los últimos avisos y el aviso importante con vista previa.
+
+**Pendiente (necesita cuentas o dominio):**
+
+- Firebase para los avisos en Android y cuenta de Apple Developer para el iPhone. Los pasos están en [app-nativa.md](app-nativa.md).
+- Enlaces universales (`https://` que abren la app): necesitan el dominio.
+- Nombre e identificador definitivos de la app: no se pueden cambiar después de publicarla.
 - Cuentas de desarrollador:
   - Google Play: con cuenta personal hay que pasar una prueba cerrada con 12 personas durante 14 días.
   - Apple: como autónomos la cuenta sería individual y en la tienda saldría el nombre de quien la abra. Conviene confirmarlo antes.

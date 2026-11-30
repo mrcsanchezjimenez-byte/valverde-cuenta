@@ -8,6 +8,8 @@ Proyecto independiente que llevan Pilar y Marcos.
 - **Fotos de cómo fue** cada evento, aprobadas por dirección.
 - **Historias del pueblo**: la gente las cuenta (escritas o grabadas) y se leen en placas con QR repartidas por el pueblo.
 - **Yincana cultural** por el casco urbano.
+- **Avisos al móvil** que cada persona elige (este finde, planes nuevos de quien sigue, cambios en sus planes), sin cuenta y nunca de publicidad.
+- **App nativa** para Android e iPhone con Capacitor: ver [docs/app-nativa.md](docs/app-nativa.md).
 - **Guía de comercios**: ficha básica gratis; los comercios y empresas que quieran más visibilidad pagan un plan, con publicidad discreta y siempre marcada ([política de cobros](docs/politica-cobros.md)).
 
 ### Demostración para enseñar
@@ -17,13 +19,13 @@ Proyecto independiente que llevan Pilar y Marcos.
 
 Funciona sin servidor: los datos son ficticios y se guardan solo en el navegador de quien la prueba. En local: `npm run dev -- --mode demo` y `npx vite --config vite.gestion.config.ts --mode demo --port 5276`.
 
-Plan por fases: [docs/fases.md](docs/fases.md) · Seguridad: [docs/seguridad.md](docs/seguridad.md) · Manual del panel: [docs/gestion.md](docs/gestion.md)
+Plan por fases: [docs/fases.md](docs/fases.md) · Seguridad: [docs/seguridad.md](docs/seguridad.md) · Manual del panel: [docs/gestion.md](docs/gestion.md) · App nativa y avisos: [docs/app-nativa.md](docs/app-nativa.md)
 
 ## Las tres piezas
 
 | Pieza | Carpeta | En local |
 |---|---|---|
-| **App** que usa la gente (será nativa con Capacitor; hoy también web instalable) | `src/` | http://localhost:5273/valverde-cuenta/ |
+| **App** que usa la gente: web instalable y app nativa con Capacitor (`android/`, `ios/`) | `src/` | http://localhost:5273/valverde-cuenta/ |
 | **Panel de gestión**: dirección revisa; las entidades envían eventos y los comercios llevan su ficha | `gestion/` | http://localhost:5274/gestion/ |
 | **Servidor**: datos, cuentas y seguridad (Node + SQLite, sin servicios externos) | `servidor/` | http://localhost:8787 |
 
