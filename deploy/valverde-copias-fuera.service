@@ -1,0 +1,21 @@
+# /etc/systemd/system/valverde-copias-fuera.service
+# Sube las copias (ya cifradas) a un almacenamiento fuera del servidor, en la UE.
+# rclone se configura una vez: rclone config --config /etc/valverde-cuenta/rclone.conf
+# (un «remote» llamado «copias-fuera», por ejemplo un almacenamiento S3 europeo).
+
+[Unit]
+Description=Valverde Cuenta: subir las copias fuera del servidor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=valverde
+Group=valverde
+ExecStart=/usr/bin/rclone copy /var/backups/valverde-cuenta copias-fuera:valverde-cuenta-copias \
+  --config /etc/valverde-cuenta/rclone.conf --include "*.vccopia" --max-age 3d --immutable
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadOnlyPaths=/var/backups/valverde-cuenta /etc/valverde-cuenta

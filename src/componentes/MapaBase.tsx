@@ -1,3 +1,4 @@
+import { ATRIBUCION_OSM, TESELAS_OSM } from '../../compartido/teselas.ts'
 import L from 'leaflet'
 import { useEffect, useMemo } from 'react'
 import { AttributionControl, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet'
@@ -61,8 +62,8 @@ export function MapaBase({ marcas, conRuta = false, ajustar, ubicacion }: {
     <MapContainer className="mapa-base" center={[37.5745, -6.753]} zoom={15} zoomSnap={0.25} zoomControl={false} attributionControl={false}>
       <AttributionControl prefix={false} />
       <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        url={import.meta.env.VITE_TESELAS ?? TESELAS_OSM}
+        attribution={import.meta.env.VITE_TESELAS_ATRIBUCION ?? ATRIBUCION_OSM}
         maxZoom={19}
       />
       {conRuta && <Polyline positions={RUTA_PUNTOS} pathOptions={{ color: '#1E5B43', weight: 4, dashArray: '2 9', lineCap: 'round' }} />}

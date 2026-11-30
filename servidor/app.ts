@@ -5,8 +5,10 @@ import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { HTTPException } from 'hono/http-exception'
 import { secureHeaders } from 'hono/secure-headers'
+import { origenTeselas, TESELAS_OSM } from '../compartido/teselas.ts'
 import { CENTRO_VALVERDE, distanciaKm, type Municipio } from '../compartido/tipos.ts'
-import { varios } from './bd.ts'
+import { uno, varios } from './bd.ts'
+import { listarCopias } from './copias.ts'
 import { config, RAIZ } from './config.ts'
 import type { Entorno } from './contexto.ts'
 import { cuenta } from './rutas/cuenta.ts'
@@ -38,7 +40,7 @@ export function crearApp() {
       // Leaflet pone estilos en línea en el mapa.
       styleSrc: ["'self'", "'unsafe-inline'"],
       // blob: para ver la imagen elegida antes de subirla.
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'blob:', origenTeselas(process.env.VC_TESELAS ?? TESELAS_OSM)],
       connectSrc: ["'self'"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
@@ -113,7 +115,37 @@ export function crearApp() {
     })))
   })
 
-  app.get('/api/salud', (c) => c.json({ ok: true }))
+  // Para un vigilante externo (avisa si el servidor se cae): comprueba también la base de datos.
+  app.get('/api/salud', (c) => {
+    try {
+      uno('SELECT 1 AS x')
+      return c.json({ ok: true })
+    } catch {
+      return c.json({ ok: false }, 503)
+    }
+  })
+  // Y otro para las copias: falla si la última tiene más de 36 horas.
+  app.get('/api/salud/copias', (c) => {
+    const ultima = listarCopias(config.copias).at(-1)
+    const m = ultima?.match(/^valverde-(\d{4}-\d{2}-\d{2})-(\d{2})-(\d{2})/)
+    const edad = m ? Date.now() - new Date(`${m[1]}T${m[2]}:${m[3]}:00`).getTime() : Infinity
+    return c.json({ ok: edad < 36 * 3600_000 }, edad < 36 * 3600_000 ? 200 : 503)
+  })
+
+  // ——— Enlaces universales: que un enlace https del dominio abra la app instalada ———
+  app.get('/.well-known/assetlinks.json', (c) => {
+    const huellas = (process.env.VC_ANDROID_HUELLAS ?? '').split(',').map((h) => h.trim()).filter(Boolean)
+    if (!huellas.length) return c.json([], 404)
+    return c.json([{
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: { namespace: 'android_app', package_name: process.env.VC_APP_ID ?? 'es.valverdecuenta.app', sha256_cert_fingerprints: huellas },
+    }])
+  })
+  app.get('/.well-known/apple-app-site-association', (c) => {
+    const equipo = process.env.VC_APPLE_EQUIPO
+    if (!equipo) return c.json({}, 404)
+    return c.json({ applinks: { details: [{ appIDs: [`${equipo}.${process.env.VC_APP_ID ?? 'es.valverdecuenta.app'}`], components: [{ '/': '/*' }] }] } })
+  })
 
   // ——— Panel de gestión ya compilado (en local se usa el de Vite, en el puerto 5274) ———
   const carpeta = resolve(RAIZ, 'dist-gestion')

@@ -67,7 +67,7 @@ VC_VAPID_PRIVADA=...
 VC_VAPID_CONTACTO=mailto:avisos@el-dominio.es
 ```
 
-Se generan con `node -e "import('./servidor/config.ts').then(m => console.log(m.nuevasClavesVapid()))"`. **No se cambian nunca**: si cambian, todos los navegadores apuntados dejan de recibir avisos.
+Se generan con `VC_PRUEBAS=1 node -e "import('./servidor/config.ts').then(m => console.log(m.nuevasClavesVapid()))"`. **No se cambian nunca**: si cambian, todos los navegadores apuntados dejan de recibir avisos.
 
 **Android (Firebase).**
 

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Consola de administración en el servidor, con la misma configuración que el servicio.
+# Se instala en /usr/local/bin/vc-admin. Ejemplos:
+#   sudo vc-admin comprobar
+#   sudo vc-admin crear-direccion correo@ejemplo.es "Nombre Apellido"
+#   sudo vc-admin copia
+#   sudo vc-admin comprobar-copia
+set -eu
+cd /opt/valverde-cuenta
+exec sudo -u valverde /usr/bin/node --env-file=/etc/valverde-cuenta/entorno --disable-warning=ExperimentalWarning servidor/admin.ts "$@"

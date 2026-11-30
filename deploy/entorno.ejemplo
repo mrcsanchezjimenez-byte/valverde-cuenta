@@ -1,0 +1,53 @@
+# /etc/valverde-cuenta/entorno  (permisos 600, dueño root: lo lee systemd al arrancar)
+# Copia de este fichero con los valores de verdad. NUNCA al repositorio.
+# Después: npm run admin -- comprobar  (con estas mismas variables) para ver qué falta.
+
+NODE_ENV=production
+VC_PUERTO=8787
+VC_PROXY=1
+
+# Carpetas: fuera del código.
+VC_DATOS=/var/lib/valverde-cuenta
+VC_COPIAS=/var/backups/valverde-cuenta
+
+# Direcciones públicas (las de la app van dentro de los QR: no se cambian una vez impresos).
+VC_URL_APP=https://ejemplo.es/
+VC_URL_GESTION=https://ejemplo.es/gestion/
+
+# Claves: 32 bytes en base64. Se generan con:  openssl rand -base64 32
+# VC_CLAVE_COPIAS hay que guardarla además en el gestor de contraseñas de Pilar y de Marcos:
+# sin ella no se pueden abrir las copias.
+VC_CLAVE=
+VC_CLAVE_COPIAS=
+
+# Correo (proveedor europeo con SPF, DKIM y DMARC en el dominio).
+VC_SMTP_HOST=
+VC_SMTP_PUERTO=465
+VC_SMTP_USUARIO=
+VC_SMTP_CLAVE=
+VC_CORREO_DE=Valverde Cuenta <avisos@ejemplo.es>
+
+# Avisos en el navegador. Se generan una vez y NO se cambian nunca:
+#   VC_PRUEBAS=1 node -e "import('./servidor/config.ts').then(m => console.log(m.nuevasClavesVapid()))"
+VC_VAPID_PUBLICA=
+VC_VAPID_PRIVADA=
+VC_VAPID_CONTACTO=mailto:avisos@ejemplo.es
+
+# Avisos en Android (Firebase): ruta al JSON de la cuenta de servicio.
+VC_FCM_CUENTA=/etc/valverde-cuenta/firebase.json
+
+# Avisos en iPhone (Apple).
+VC_APNS_CLAVE=/etc/valverde-cuenta/apns.p8
+VC_APNS_ID_CLAVE=
+VC_APNS_EQUIPO=
+VC_APNS_TEMA=es.valverdecuenta.app
+
+# Enlaces universales (que un enlace del dominio abra la app instalada).
+VC_APP_ID=es.valverdecuenta.app
+# Huella SHA-256 del certificado de firma de Google Play (Play Console → Integridad de la app).
+VC_ANDROID_HUELLAS=
+# Identificador del equipo de Apple Developer.
+VC_APPLE_EQUIPO=
+
+# Proveedor de mapas (si se cambia el de OpenStreetMap). También al compilar: VITE_TESELAS.
+# VC_TESELAS=https://tiles.ejemplo.eu/{z}/{x}/{y}.png

@@ -1,0 +1,42 @@
+# /etc/systemd/system/valverde-cuenta.service
+# El servidor de Node, con un usuario propio y sin permisos para tocar nada más que sus datos.
+
+[Unit]
+Description=Valverde Cuenta (servidor)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=valverde
+Group=valverde
+WorkingDirectory=/opt/valverde-cuenta
+EnvironmentFile=/etc/valverde-cuenta/entorno
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning servidor/principal.ts
+Restart=on-failure
+RestartSec=5
+
+# Endurecimiento: solo puede escribir en sus datos y en sus copias.
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/valverde-cuenta /var/backups/valverde-cuenta
+
+[Install]
+WantedBy=multi-user.target

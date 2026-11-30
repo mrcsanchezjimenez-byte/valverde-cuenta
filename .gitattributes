@@ -1,0 +1,3 @@
+# Los guiones del servidor siempre con saltos de línea de Linux.
+*.sh text eol=lf
+deploy/* text eol=lf

@@ -36,6 +36,7 @@ dist-gestion
 # Modos de la app nativa (tampoco llevan secretos)
 !.env.nativa
 !.env.nativa-demo
+!.env.produccion
 dist-nativa
 # Claves de las tiendas y de los avisos: nunca al repositorio
 *.p8

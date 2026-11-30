@@ -12,6 +12,7 @@
     "sembrar": "node --disable-warning=ExperimentalWarning servidor/sembrar.ts",
     "test": "node --disable-warning=ExperimentalWarning --test \"servidor/pruebas/*.test.ts\"",
     "build": "tsc -b && vite build && vite build --config vite.gestion.config.ts",
+    "build:produccion": "tsc -b && vite build --mode produccion && vite build --config vite.gestion.config.ts",
     "nativa": "vite build --mode nativa && cap sync",
     "nativa:demo": "vite build --mode nativa-demo && cap sync",
     "nativa:android": "cap open android",
