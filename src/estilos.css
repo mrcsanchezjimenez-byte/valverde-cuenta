@@ -436,3 +436,36 @@ img.miniatura { object-fit: cover; background: var(--superficie); }
 .horario { white-space: pre-line; }
 .redes { display: flex; gap: 8px; flex-wrap: wrap; }
 .redes .boton { flex: none; padding: 0 14px; }
+
+/* ——— Avisos ——— */
+.botones-cabecera { display: flex; gap: 8px; }
+.boton-redondo.activo { background: var(--primario); color: #fff; border-color: var(--primario-oscuro); box-shadow: 0 2px 0 var(--primario-oscuro); }
+.tarjeta-avisos { display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 12px; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--borde); }
+.tarjeta-avisos > a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tarjeta-avisos b { font-weight: 650; }
+.tarjeta-avisos small { color: var(--suave); font-size: 13.5px; line-height: 1.35; }
+.tarjeta-avisos-cerrar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--suave); }
+.avisos-portada { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 16px; border-radius: 20px; background: var(--primario); color: #fff; overflow: hidden; }
+.avisos-portada::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--ola) left center / 24px 8px repeat-x; opacity: .9; }
+.avisos-portada h2 { font: 700 22px/1.2 var(--titulos); }
+.avisos-portada ul { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #E4F0E9; }
+.avisos-portada li { display: flex; align-items: center; gap: 8px; }
+.avisos-portada li svg { color: var(--oro); flex: none; }
+.avisos-portada .boton-primario { background: #fff; color: var(--primario-oscuro); box-shadow: 0 3px 0 #0C2A1F; margin: 4px 0 6px; }
+.avisos-portada .aviso-espera { margin-bottom: 6px; }
+.avisos-timbre { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px; background: rgb(255 255 255 / .14); color: var(--oro); }
+.opciones-avisos { display: flex; flex-direction: column; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--borde); overflow: hidden; }
+.opciones-avisos h2 { font: 700 17px var(--titulos); padding: 14px 14px 6px; }
+.opcion-aviso { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+.opcion-aviso + .opcion-aviso { border-top: 1px solid var(--borde); }
+.opcion-aviso-icono { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--primario-claro); color: var(--primario); }
+.opcion-aviso-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.opcion-aviso-texto b { font-weight: 650; font-size: 15.5px; }
+.opcion-aviso-texto small { color: var(--suave); font-size: 13.5px; line-height: 1.35; }
+/* Interruptor grande y claro: se ve encendido o apagado sin leer nada. */
+.interruptor { appearance: none; flex: none; position: relative; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--borde-fuerte); cursor: pointer; transition: background-color .15s; }
+.interruptor::before { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform .18s ease; }
+.interruptor:checked { background: var(--primario); }
+.interruptor:checked::before { transform: translateX(20px); }
+.aviso-bien { background: var(--verde-claro); color: var(--primario-oscuro); padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+.estado-avisos { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--primario-claro); color: var(--primario-oscuro); font-weight: 650; font-size: 14.5px; }

@@ -1,7 +1,9 @@
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Avisos } from './componentes/Avisos'
 import { Icono, type NombreIcono } from './componentes/Iconos'
+import { Arranque } from './nativo/Arranque'
 import { Agenda } from './pantallas/Agenda'
+import { Avisos as PantallaAvisos } from './pantallas/Avisos'
 import { FichaEvento } from './pantallas/FichaEvento'
 import { FinYincana } from './pantallas/FinYincana'
 import { Campana, Comercios, FichaComercio } from './pantallas/Comercios'
@@ -34,6 +36,7 @@ function Contenido() {
         <Route path="/historia/:slug" element={<FichaHistoria />} />
         <Route path="/lugar/:slug" element={<LugarHistorias />} />
         <Route path="/contar" element={<Contar />} />
+        <Route path="/avisos" element={<PantallaAvisos />} />
         <Route path="/comercios" element={<Comercios />} />
         <Route path="/comercio/:slug" element={<FichaComercio />} />
         <Route path="/campana" element={<Campana />} />
@@ -51,6 +54,7 @@ export default function App() {
     <HashRouter>
       <div className="app">
         <Contenido />
+        <Arranque />
         <Avisos />
         <nav className="barra" aria-label="Secciones">
           {PESTANAS.map((p) => (

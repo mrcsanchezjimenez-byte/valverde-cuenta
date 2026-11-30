@@ -933,6 +933,82 @@ ruta('GET', '/direccion/cobros', (a) => {
     renovaciones: renovacionesDemo(a),
   }
 })
+// ——— Avisos al móvil (demostración) ———
+// Números de ejemplo: así se ve cómo quedaría con gente apuntada. Si en este navegador se han
+// activado los avisos en la app, cuenta uno más y los avisos importantes le llegan de verdad.
+
+const BASE_AVISOS = { web: 61, android: 132, ios: 45, finde: 201, importantes: 226, seguidos: 97, eventos: 74 }
+
+function avisosDeEsteNavegador(): { activo?: boolean; finde?: boolean; importantes?: boolean; seguidos?: boolean; guardados?: boolean } {
+  try {
+    return JSON.parse(localStorage.getItem('vc.avisos') ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+function enviosDemo(a: AlmacenDemo) {
+  if (!a.enviosAvisos) {
+    const hace = (dias: number, hora: number) => {
+      const d = new Date()
+      d.setDate(d.getDate() - dias)
+      d.setHours(hora, 0, 0, 0)
+      return d.toISOString().replace(/\.\d+Z$/, 'Z')
+    }
+    const viernes = (new Date().getDay() + 2) % 7 || 7
+    const peña = a.eventos.find((e) => e.estado === 'publicado')
+    a.enviosAvisos = [
+      { id: 3, tipo: 'nuevo', titulo: 'Nuevo plan de Peña Cultural El Boto', cuerpo: `${peña?.titulo ?? 'Concierto de la Peña'} · sáb, 20:00`, ruta: '/agenda', creado: hace(1, 12), usuario: null, destinatarios: 38, enviados: 37 },
+      { id: 2, tipo: 'cambio', titulo: 'Cambia la hora: Taller de botos para principiantes', cuerpo: 'Ahora: mié, 18:30 · Taller de La Horma, Valverde del Camino', ruta: '/agenda', creado: hace(2, 17), usuario: null, destinatarios: 6, enviados: 6 },
+      { id: 1, tipo: 'finde', titulo: 'Este finde en Valverde', cuerpo: '14 planes: Noche de BrevEscena, Mercadillo solidario, Ruta de los molinos…', ruta: '/agenda', creado: hace(viernes, 10), usuario: null, destinatarios: 196, enviados: 192 },
+    ]
+  }
+  return a.enviosAvisos
+}
+
+ruta('GET', '/direccion/avisos', (a) => {
+  direccion(a)
+  const y = avisosDeEsteNavegador()
+  const uno = (si: boolean | undefined) => (y.activo && si !== false ? 1 : 0)
+  return {
+    suscritos: { total: BASE_AVISOS.web + BASE_AVISOS.android + BASE_AVISOS.ios + uno(true), web: BASE_AVISOS.web + uno(true), android: BASE_AVISOS.android, ios: BASE_AVISOS.ios },
+    temas: { finde: BASE_AVISOS.finde + uno(y.finde), importantes: BASE_AVISOS.importantes + uno(y.importantes), seguidos: BASE_AVISOS.seguidos + uno(y.seguidos), eventos: BASE_AVISOS.eventos + uno(y.guardados) },
+    envios: enviosDemo(a).map((e) => ({ ...e, pendientes: 0, fallidos: e.destinatarios - e.enviados, descartados: 0 })),
+    canales: { web: true, android: false, ios: false },
+  }
+})
+
+/** En la demo, el aviso importante le llega de verdad a este navegador si ha activado los avisos en la app. */
+async function mostrarAvisoDemo(titulo: string, cuerpo: string, ruta: string) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return
+  const base = new URL('../', location.href).href
+  const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration(base).catch(() => undefined) : undefined
+  if (reg) {
+    await reg.showNotification(titulo, { body: cuerpo, icon: `${base}iconos/icono-192.png`, badge: `${base}iconos/insignia-96.png`, tag: ruta, data: { ruta } })
+    return
+  }
+  const n = new Notification(titulo, { body: cuerpo, icon: `${base}iconos/icono-192.png` })
+  n.onclick = () => window.open(`${urlApp()}#${ruta}`, '_blank')
+}
+
+ruta('POST', '/direccion/avisos', (a, _, c) => {
+  const u = direccion(a)
+  const titulo = String(c.titulo ?? '').trim()
+  const cuerpo = String(c.cuerpo ?? '').trim()
+  if (titulo.length < 3 || titulo.length > 60) throw fallo(400, 'El título, entre 3 y 60 letras.')
+  if (cuerpo.length < 3 || cuerpo.length > 160) throw fallo(400, 'El texto, entre 3 y 160 letras.')
+  const lista = enviosDemo(a)
+  const hoy = new Date().toISOString().slice(0, 10)
+  if (lista.filter((e) => e.tipo === 'importante' && e.creado.slice(0, 10) === hoy).length >= 3) throw fallo(429, 'Ya se han mandado 3 avisos importantes hoy.')
+  const y = avisosDeEsteNavegador()
+  const destinatarios = BASE_AVISOS.importantes + (y.activo && y.importantes !== false ? 1 : 0)
+  const rutaApp = c.evento ? `/evento/${String(c.evento)}` : '/'
+  lista.unshift({ id: a.siguienteId++, tipo: 'importante', titulo, cuerpo, ruta: rutaApp, creado: ahora(), usuario: u.nombre, destinatarios, enviados: destinatarios - 2 })
+  apuntar(a, u.id, 'aviso_importante', '', `${titulo} · ${destinatarios} dispositivos`)
+  if (y.activo && y.importantes !== false) void mostrarAvisoDemo(titulo, cuerpo, rutaApp)
+  return { destinatarios, programado: null }
+})
+
 ruta('GET', '/direccion/campanas', (a) => {
   direccion(a)
   return campanasDemo(a)

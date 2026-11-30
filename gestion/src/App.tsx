@@ -15,6 +15,7 @@ import { EditarLugar, ListaHistorias, Lugares, NuevaHistoria, Placa, RevisarHist
 import { Campanas, Cobros, FichaComercio, ListaComercios, NuevoComercio } from './pantallas/Comercios.tsx'
 import { EditarOferta, FichaMiComercio, InicioComercio, OfertasMiComercio } from './pantallas/MiComercio.tsx'
 import { AltaComercio } from './pantallas/AltaComercio.tsx'
+import { AvisosDireccion } from './pantallas/Avisos.tsx'
 import { ProveedorSesion, useSesion } from './sesion.tsx'
 
 /** Rutas a las que se llega desde un correo: valen con o sin sesión. */
@@ -98,6 +99,7 @@ function PanelDireccion() {
       { a: '/entidades', texto: 'Entidades', icono: 'personas' },
       { a: '/comercios', texto: 'Comercios', icono: 'tienda', secundario: true, tambien: ['/campanas', '/cobros'] },
       { a: '/zona', texto: 'Zona', icono: 'mapa', secundario: true },
+      { a: '/avisos', texto: 'Avisos', icono: 'campana', secundario: true },
       { a: '/actividad', texto: 'Actividad', icono: 'actividad', secundario: true },
     ]}>
       <Routes>
@@ -120,6 +122,7 @@ function PanelDireccion() {
         <Route path="/comercios/:id" element={<FichaComercio />} />
         <Route path="/campanas" element={<Campanas />} />
         <Route path="/cobros" element={<Cobros />} />
+        <Route path="/avisos" element={<AvisosDireccion />} />
         <Route path="/mas" element={<Mas />} />
         <Route path="/cuenta" element={<MiCuenta />} />
         {RUTAS_CORREO}
@@ -158,6 +161,7 @@ function PanelEntidad() {
 const MAS = [
   ['/comercios', 'Comercios', 'tienda', 'Guía, planes, ofertas y campañas'],
   ['/cobros', 'Cobros', 'euro', 'Lo cobrado, lo pendiente y las renovaciones'],
+  ['/avisos', 'Avisos al móvil', 'campana', 'Quién los recibe y avisos importantes'],
   ['/zona', 'Zona de la agenda', 'mapa', 'Qué pueblos entran'],
   ['/actividad', 'Actividad', 'actividad', 'Quién ha hecho qué y cuándo'],
   ['/lugares', 'Lugares y placas QR', 'qr', 'Placas para imprimir y escaneos'],

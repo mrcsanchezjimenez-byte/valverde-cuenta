@@ -9,6 +9,8 @@ import { diaSemanaCorto, esProximosDias, fecha, hora } from '../datos/fechas'
 import type { Historia } from '../../compartido/tipos.ts'
 import { cargarCampana, cargarHistorias, MODO_DEMO, URL_GESTION, useAgenda } from '../datos/repositorio'
 import { BotonContar, TarjetaHistoria } from './Historias'
+import { TarjetaAvisos } from './Avisos'
+import { useAvisos } from '../nativo/avisos'
 import { BannerCampana, TarjetaPatrocinada, usePatrocinado } from './Comercios'
 import type { CampanaPublica } from '../../compartido/tipos.ts'
 import { PARADAS, RUTA_MINUTOS } from '../datos/yincana'
@@ -39,6 +41,7 @@ export function BannerYincana() {
 
 export function Inicio() {
   const [compartiendo, setCompartiendo] = useState(false)
+  const avisos = useAvisos()
   const { proximos, todos, estado } = useAgenda()
   const guardados = useGuardados()
   const inscritos = useMisInscripciones()
@@ -71,9 +74,14 @@ export function Inicio() {
           <p className="antetitulo">Valverde del Camino y alrededores</p>
           <h1>Valverde <em>Cuenta</em></h1>
         </div>
-        <button className="boton-redondo" onClick={() => setCompartiendo(true)} aria-label="Compartir la app con un código QR">
-          <Icono n="qr" tam={22} />
-        </button>
+        <div className="botones-cabecera">
+          <Link className={`boton-redondo${avisos.activo ? ' activo' : ''}`} to="/avisos" aria-label={avisos.activo ? 'Avisos activados' : 'Activar avisos'}>
+            <Icono n="timbre" tam={22} />
+          </Link>
+          <button className="boton-redondo" onClick={() => setCompartiendo(true)} aria-label="Compartir la app con un código QR">
+            <Icono n="qr" tam={22} />
+          </button>
+        </div>
       </header>
 
       <AvisoEjemplo>Los eventos y relatos son de ejemplo.</AvisoEjemplo>
@@ -96,6 +104,8 @@ export function Inicio() {
           ))}
         </section>
       )}
+
+      <TarjetaAvisos />
 
       <div className="titulo-seccion">
         <h2>{hayEstaSemana ? 'Esta semana en Valverde' : 'Próximamente en Valverde'}</h2>

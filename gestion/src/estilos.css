@@ -445,6 +445,27 @@ details summary { cursor: pointer; color: var(--primario); font-weight: 650; }
 .g-placa-invita { font-size: 13pt; line-height: 1.4; color: var(--tinta); }
 .g-placa-marca { font: 700 15pt var(--titulos); }
 .g-placa-marca em { font-style: normal; color: var(--primario); padding-bottom: 5px; background: var(--ola) left bottom / 24px 8px repeat-x; }
+/* ——— Avisos al móvil ——— */
+.g-resumen-cuatro { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 760px) { .g-resumen-cuatro { grid-template-columns: 1fr 1fr; } }
+.g-contador { margin-left: auto; font-weight: 500; color: var(--suave); }
+.g-etiqueta:has(.g-contador) { display: flex; }
+.g-aviso-rejilla { align-items: start; }
+.g-aviso-movil { position: sticky; top: 90px; display: flex; gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgb(250 248 243 / .96); border: 1px solid var(--borde); box-shadow: 0 8px 24px rgb(23 33 29 / .12); }
+.g-aviso-movil-icono { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--primario); color: #fff; }
+.g-aviso-movil > span:last-child { min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px; line-height: 1.35; }
+.g-aviso-movil small { color: var(--suave); font-size: 12px; }
+.g-aviso-movil b { font-weight: 650; overflow-wrap: anywhere; }
+.g-aviso-movil b + span { color: var(--tinta); overflow-wrap: anywhere; }
+.g-fila-quieta { cursor: default; }
+.g-fila-quieta:hover { transform: none; }
+.g-normas-avisos h2 { font: 700 17px var(--titulos); }
+.g-normas-avisos ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--suave); font-size: 14.5px; }
+.g-normas-avisos b { color: var(--tinta); font-weight: 650; }
+.g-canales { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-canal { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--superficie); color: var(--suave); font-size: 13.5px; font-weight: 600; }
+.g-canal-si { background: var(--verde-claro); color: #1B4A36; }
+
 @media print {
   @page { size: A5 portrait; margin: 0; }
   body { background: #fff; }

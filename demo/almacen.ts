@@ -99,6 +99,20 @@ export interface AlmacenDemo extends DatosComerciosDemo {
   historias: HistoriaDemo[]
   sesion: { usuarioId: number; segundoFactor: boolean } | null
   siguienteId: number
+  /** Avisos al móvil mandados en la demostración (se crea al abrir la pantalla). */
+  enviosAvisos?: EnvioAvisoDemo[]
+}
+
+export interface EnvioAvisoDemo {
+  id: number
+  tipo: 'finde' | 'nuevo' | 'cambio' | 'importante'
+  titulo: string
+  cuerpo: string
+  ruta: string
+  creado: string
+  usuario: string | null
+  destinatarios: number
+  enviados: number
 }
 
 /** Cuentas de la demostración. Se enseñan en la propia pantalla de entrada: son ficticias. */

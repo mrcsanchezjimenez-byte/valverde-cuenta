@@ -1,10 +1,18 @@
 /**
  * Puente con el dispositivo. Las pantallas nunca tocan las API del navegador directamente:
- * al empaquetar con Capacitor, basta con cambiar aquí cada función por su plugin nativo.
+ * aquí se decide si se usa el navegador o el plugin nativo de Capacitor.
  */
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
+import { Geolocation } from '@capacitor/geolocation'
+import { Share } from '@capacitor/share'
 import type { Evento } from '../datos/tipos'
+import { esNativa, URL_PUBLICA } from './plataforma'
 
-export const enlaceA = (ruta: string) => `${location.origin}${location.pathname}#${ruta}`
+export { esNativa, plataforma } from './plataforma'
+
+/** Enlace para compartir: siempre a la web pública, que abre la app si está instalada. */
+export const enlaceA = (ruta: string) =>
+  esNativa && URL_PUBLICA ? `${URL_PUBLICA.replace(/\/?$/, '/')}#${ruta}` : `${location.origin}${location.pathname}#${ruta}`
 
 export function leer<T>(clave: string, porDefecto: T): T {
   try {
@@ -29,6 +37,14 @@ export function avisar(texto: string) {
 
 export async function compartir(titulo: string, texto: string, ruta: string) {
   const url = enlaceA(ruta)
+  if (esNativa) {
+    try {
+      await Share.share({ title: titulo, text: texto, url, dialogTitle: 'Compartir' })
+    } catch {
+      // Cancelado.
+    }
+    return
+  }
   if (navigator.share) {
     try {
       await navigator.share({ title: titulo, text: texto, url })
@@ -54,7 +70,11 @@ export function abrirIndicaciones(lat: number, lng: number) {
   window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`, '_blank', 'noopener')
 }
 
-export function obtenerUbicacion(): Promise<{ lat: number; lng: number }> {
+export async function obtenerUbicacion(): Promise<{ lat: number; lng: number }> {
+  if (esNativa) {
+    const p = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 })
+    return { lat: p.coords.latitude, lng: p.coords.longitude }
+  }
   return new Promise((resolver, rechazar) => {
     if (!navigator.geolocation) return rechazar(new Error('sin geolocalización'))
     navigator.geolocation.getCurrentPosition(
@@ -84,7 +104,19 @@ export function textoCalendario(e: Evento, ahora = new Date()) {
   ].map(plegar).join('\r\n')
 }
 
-export function anadirACalendario(e: Evento) {
+export async function anadirACalendario(e: Evento) {
+  if (esNativa) {
+    // En el móvil, el archivo .ics se comparte y el sistema ofrece abrirlo con el calendario.
+    try {
+      const { uri } = await Filesystem.writeFile({
+        path: `${e.id}.ics`, data: textoCalendario(e), directory: Directory.Cache, encoding: Encoding.UTF8,
+      })
+      await Share.share({ title: e.titulo, files: [uri], dialogTitle: 'Añadir al calendario' })
+    } catch {
+      // Cancelado.
+    }
+    return
+  }
   const blob = new Blob([textoCalendario(e)], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
