@@ -15,6 +15,10 @@ import { BannerCampana, TarjetaPatrocinada, usePatrocinado } from './Comercios'
 import type { CampanaPublica } from '../../compartido/tipos.ts'
 import { PARADAS, RUTA_MINUTOS } from '../datos/yincana'
 import { useCompletadas, useGuardados, useMisInscripciones, useSeguidos } from '../estado/almacen'
+import { INSTITUCION } from '../../navegador/marca/index.ts'
+
+/** Dentro de la presentación la app va en un marco: ahí sobra la invitación a probar el panel. */
+const EMBEBIDA = typeof window !== 'undefined' && window.self !== window.top
 
 export function BannerYincana() {
   const completadas = useCompletadas()
@@ -24,9 +28,9 @@ export function BannerYincana() {
   return (
     <Link to={a} className="banner-yincana">
       <svg className="banner-ruta" viewBox="0 0 120 90" aria-hidden="true">
-        <path d="M14 74 C 34 44, 44 70, 62 48 S 88 40, 106 16" fill="none" stroke="#FAF8F3" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" />
+        <path d="M14 74 C 34 44, 44 70, 62 48 S 88 40, 106 16" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" />
         {[[14, 74], [38, 58], [62, 48], [84, 38], [106, 16]].map(([x, y], i) => (
-          <circle key={x} cx={x} cy={y} r="7" fill={i < completadas.length ? '#D4A23C' : '#FAF8F3'} />
+          <circle key={x} cx={x} cy={y} r="7" fill={i < completadas.length ? '#D4A23C' : '#FFFFFF'} />
         ))}
       </svg>
       <div>
@@ -70,9 +74,12 @@ export function Inicio() {
   return (
     <div className="pantalla">
       <header className="cabecera">
-        <div>
-          <p className="antetitulo">Valverde del Camino y alrededores</p>
-          <h1>Valverde <em>Cuenta</em></h1>
+        <div className="cabecera-marca">
+          {INSTITUCION.visible && <img className="logo-institucion" src={INSTITUCION.logo} alt={INSTITUCION.nombre} />}
+          <div>
+            <p className="antetitulo">Valverde del Camino</p>
+            <h1>Valverde <em>Cuenta</em></h1>
+          </div>
         </div>
         <div className="botones-cabecera">
           <Link className={`boton-redondo${avisos.activo ? ' activo' : ''}`} to="/avisos" aria-label={avisos.activo ? 'Avisos activados' : 'Activar avisos'}>
@@ -84,8 +91,8 @@ export function Inicio() {
         </div>
       </header>
 
-      <AvisoEjemplo>Los eventos y relatos son de ejemplo.</AvisoEjemplo>
-      {MODO_DEMO && (
+      <AvisoEjemplo>La agenda de Navidad es la del programa municipal; los relatos son de ejemplo.</AvisoEjemplo>
+      {MODO_DEMO && !EMBEBIDA && (
         <a className="publica-evento" href={URL_GESTION}>
           <b>Probar el panel de gestión →</b>
           <span>Entra como dirección o como asociación, aprueba eventos y míralos aquí después.</span>
@@ -154,6 +161,13 @@ export function Inicio() {
       </div>
       {historias.slice(0, 2).map((h) => <TarjetaHistoria key={h.slug} h={h} />)}
       <BotonContar />
+
+      {INSTITUCION.visible && (
+        <div className="pie-institucion">
+          <img src={INSTITUCION.logo} alt="" />
+          <span>{INSTITUCION.nombre}</span>
+        </div>
+      )}
 
       <footer className="pie-inicio">
         <Link to="/legal">Privacidad y aviso legal</Link>

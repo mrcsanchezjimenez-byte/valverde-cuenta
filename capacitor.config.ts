@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   appName: 'Valverde Cuenta',
   webDir: 'dist-nativa',
   // Colores de fondo mientras carga, iguales que la app.
-  backgroundColor: '#FAF8F3',
+  backgroundColor: '#FFFFFF',
   android: { allowMixedContent: false },
   ios: { contentInset: 'never' },
   plugins: {

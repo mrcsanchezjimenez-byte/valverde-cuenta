@@ -17,6 +17,7 @@ import { EditarOferta, FichaMiComercio, InicioComercio, OfertasMiComercio } from
 import { AltaComercio } from './pantallas/AltaComercio.tsx'
 import { AvisosDireccion } from './pantallas/Avisos.tsx'
 import { ProveedorSesion, useSesion } from './sesion.tsx'
+import { INSTITUCION } from '../../navegador/marca/index.ts'
 
 /** Rutas a las que se llega desde un correo: valen con o sin sesión. */
 const RUTAS_CORREO = (
@@ -69,7 +70,10 @@ function Armazon({ enlaces, children }: { enlaces: Enlace[]; children: ReactNode
     <div className="g-armazon">
       <header className="g-cabecera-app">
         <div className="g-cabecera-dentro">
-          <Link to="/" className="g-marca-menu">Valverde <em>Cuenta</em></Link>
+          <Link to="/" className="g-marca-menu">
+            {INSTITUCION.visible && <img src={INSTITUCION.logo} alt={INSTITUCION.nombre} />}
+            <span>Valverde <em>Cuenta</em></span>
+          </Link>
           <nav className="g-nav g-nav-arriba" aria-label="Secciones">{secciones}</nav>
           <NavLink to="/cuenta" className="g-yo" aria-label="Mi cuenta">
             <span className="g-yo-nombre">{usuario?.entidadNombre ?? usuario?.comercioNombre ?? usuario?.nombre}</span>

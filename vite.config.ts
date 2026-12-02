@@ -12,7 +12,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    build: nativa ? { outDir: 'dist-nativa', emptyOutDir: true } : undefined,
+    // La web lleva además la presentación (/presentacion/), que no va dentro de la app nativa.
+    build: nativa
+      ? { outDir: 'dist-nativa', emptyOutDir: true }
+      : { rolldownOptions: { input: { app: 'index.html', presentacion: 'presentacion/index.html' } } },
     // En local, la app pide la agenda al servidor de desarrollo (npm run dev:servidor).
     server: { proxy: { '/api': 'http://127.0.0.1:8787' } },
     plugins: [
@@ -30,8 +33,8 @@ export default defineConfig(({ mode }) => {
           scope: './',
           display: 'standalone',
           orientation: 'portrait',
-          background_color: '#FAF8F3',
-          theme_color: '#FAF8F3',
+          background_color: '#FFFFFF',
+          theme_color: '#FFFFFF',
           icons: [
             { src: 'iconos/icono-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'iconos/icono-512.png', sizes: '512x512', type: 'image/png' },
@@ -41,7 +44,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           // La agenda nunca se sirve desde la caché del service worker: la app guarda su propia copia.
-          navigateFallbackDenylist: [/^\/api\//, /\/gestion\//],
+          navigateFallbackDenylist: [/^\/api\//, /\/gestion\//, /\/presentacion\//],
           // Recibe las notificaciones y abre la pantalla que toca al pulsarlas.
           importScripts: ['sw-avisos.js'],
         },

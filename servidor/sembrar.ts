@@ -6,7 +6,7 @@
  */
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { EVENTOS, HISTORIAS_EJEMPLO, LUGARES_EJEMPLO } from '../compartido/ejemplo.ts'
+import { desfaseEjemplos, EVENTOS, HISTORIAS_EJEMPLO, LUGARES_EJEMPLO } from '../compartido/ejemplo.ts'
 import { VERSION_CONSENTIMIENTO } from '../compartido/tipos.ts'
 import { ejecutar, iniciarBd, transaccion, uno } from './bd.ts'
 import { config } from './config.ts'
@@ -28,8 +28,7 @@ if (uno("SELECT 1 FROM eventos WHERE organizador LIKE '%(ejemplo)'")) {
 
 function sembrarEventos() {
 const interna = uno<{ id: number }>('SELECT id FROM entidades WHERE interna = 1')!.id
-const primero = Math.min(...EVENTOS.map((e) => Date.parse(`${e.inicio}:00Z`)))
-const desplazamiento = Math.max(0, Math.ceil((Date.now() + 86400_000 - primero) / (7 * 86400_000))) * 7 * 86400_000
+const desplazamiento = desfaseEjemplos()
 const mover = (s: string) => new Date(Date.parse(`${s}:00Z`) + desplazamiento).toISOString().slice(0, 16)
 
 transaccion(() => {
@@ -40,11 +39,11 @@ transaccion(() => {
       titulo: e.titulo, resumen: e.resumen, descripcion: e.descripcion, inicio: mover(e.inicio), fin: mover(e.fin),
       lugar: e.lugar, municipioId: m.id, lat: e.lat, lng: e.lng, precio: e.precio, publico: e.publico,
       categoria: e.categoria, paraNinos: Boolean(e.paraNinos), enlace: '', imagen: null, inscripcion: null,
-    }, 'publicado', { organizador: `${e.organizador} (ejemplo)` })
+    }, 'publicado', { organizador: e.organizador })
     ejecutar('UPDATE eventos SET escena = ?, enlaza_yincana = ? WHERE id = ?', e.escena, Boolean(e.enlazaYincana), id)
   }
 })
-console.log(`Sembrados ${EVENTOS.length} eventos de ejemplo.`)
+console.log(`Sembrados ${EVENTOS.length} eventos de la programación de Navidad.`)
 }
 
 // Lugares con placa e historias de ejemplo (publicadas)

@@ -19,7 +19,7 @@ export function Mapa() {
   return (
     <div className="pantalla-mapa">
       <div className="chips chips-sobre-mapa">
-        {CAPAS.map((c) => (
+        {CAPAS.filter((c) => c.id !== 'alrededores' || proximos.some((e) => e.zona === 'alrededores')).map((c) => (
           <button key={c.id} className={capa === c.id ? 'chip activo' : 'chip'} aria-pressed={capa === c.id} onClick={() => setCapa(c.id)}>
             {c.nombre}
           </button>

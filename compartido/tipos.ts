@@ -25,6 +25,8 @@ export interface Evento {
   organizador: string
   /** null significa gratis */
   precio: number | null
+  /** Hay entrada o inscripción, pero aún no se ha publicado el precio: no se anuncia como gratis. */
+  consultarPrecio?: boolean
   publico: string
   categoria: Categoria
   paraNinos?: boolean

@@ -16,8 +16,11 @@ Proyecto independiente que llevan Pilar y Marcos.
 
 - App: https://mrcsanchezjimenez-byte.github.io/valverde-cuenta/
 - Panel: https://mrcsanchezjimenez-byte.github.io/valverde-cuenta/gestion/ (botones para entrar como dirección, como asociación o como comercio).
+- Presentación para el Ayuntamiento: https://mrcsanchezjimenez-byte.github.io/valverde-cuenta/presentacion/ (con la app y el panel de verdad dentro de un móvil y un portátil; se pasa con las flechas y tiene pantalla completa).
 
-Funciona sin servidor: los datos son ficticios y se guardan solo en el navegador de quien la prueba. En local: `npm run dev -- --mode demo` y `npx vite --config vite.gestion.config.ts --mode demo --port 5276`.
+Funciona sin servidor: la agenda es la programación de Navidad 2026/2027 de Valverde ([compartido/ejemplo.ts](compartido/ejemplo.ts)); lo demás es ficticio y se guarda solo en el navegador de quien la prueba.
+
+**Logo de la institución:** deja el archivo en `navegador/marca/` con el nombre `logo-institucion` (`.png`, `.svg`, `.webp` o `.jpg`) y sale solo en la app, el panel y la presentación. Mientras no esté, se ve un hueco «Tu logo aquí». Se enseña cuando `VITE_INSTITUCION=1` (así está en la demostración). En local: `npm run dev -- --mode demo` y `npx vite --config vite.gestion.config.ts --mode demo --port 5276`.
 
 Plan por fases: [docs/fases.md](docs/fases.md) · Seguridad: [docs/seguridad.md](docs/seguridad.md) · Manual del panel: [docs/gestion.md](docs/gestion.md) · App nativa y avisos: [docs/app-nativa.md](docs/app-nativa.md) · Puesta en marcha: [docs/despliegue.md](docs/despliegue.md) · Textos legales: [docs/legal](docs/legal/README.md)
 

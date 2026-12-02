@@ -57,8 +57,8 @@ export function FichaEvento() {
 
       <div className="ficha-cuerpo">
         <div className="etiquetas">
-          <span className="etiqueta etiqueta-cuero">{evento.organizador}</span>
-          {evento.precio === null && <span className="etiqueta etiqueta-verde-solida">Gratis</span>}
+          <span className="etiqueta etiqueta-acento">{evento.organizador}</span>
+          {evento.precio === null && !evento.consultarPrecio && <span className="etiqueta etiqueta-verde-solida">Gratis</span>}
           {evento.cancelado && <span className="etiqueta etiqueta-cancelado">Cancelado</span>}
           {MODO_DEMO && <span className="etiqueta etiqueta-ejemplo">Evento de ejemplo</span>}
         </div>

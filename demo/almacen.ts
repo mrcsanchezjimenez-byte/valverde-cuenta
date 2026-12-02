@@ -9,7 +9,7 @@
  * Solo se usa con VITE_DEMO=1. La versión real nunca carga este archivo.
  */
 import { escenaPorDefecto } from '../compartido/categorias.ts'
-import { EVENTOS, HISTORIAS_EJEMPLO, LUGARES_EJEMPLO } from '../compartido/ejemplo.ts'
+import { desfaseEjemplos, EVENTOS, HISTORIAS_EJEMPLO, LUGARES_EJEMPLO } from '../compartido/ejemplo.ts'
 import type { AvisoEntidad, Consentimiento, DatosEvento, EstadoEntidad, EstadoFoto, EstadoHistoria, EstadoInscripcion, Historia, Lugar, Evento, EventoGestion, Inscripcion, MiInscripcion, Municipio, Rol } from '../compartido/tipos.ts'
 import { CENTRO_VALVERDE, distanciaKm, firmaPublica } from '../compartido/tipos.ts'
 import type { ComercioPublico, CampanaPublica } from '../compartido/tipos.ts'
@@ -75,10 +75,10 @@ export interface FotoDemo { id: number; eventoId: number; imagen: string; pie: s
 function fotoDibujada(cielo: string, suelo: string, figuras: number, texto: string) {
   const personas = Array.from({ length: figuras }, (_, i) => {
     const x = 60 + i * (280 / Math.max(1, figuras - 1 || 1))
-    return `<circle cx='${x}' cy='170' r='13' fill='%235B4433'/><rect x='${x - 13}' y='184' width='26' height='52' rx='11' fill='%235B4433'/>`
+    return `<circle cx='${x}' cy='170' r='13' fill='%2317392C'/><rect x='${x - 13}' y='184' width='26' height='52' rx='11' fill='%2317392C'/>`
   }).join('')
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='${cielo}'/>`
-    + `<path d='M0 40 Q200 90 400 30' stroke='%235B4433' fill='none'/><rect y='236' width='400' height='64' fill='${suelo}'/>${personas}`
+    + `<path d='M0 40 Q200 90 400 30' stroke='%2317392C' fill='none'/><rect y='236' width='400' height='64' fill='${suelo}'/>${personas}`
     + `<text x='20' y='285' font-family='sans-serif' font-size='16' fill='%23fff'>${texto}</text></svg>`
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replaceAll('%23', '#'))}`
 }
@@ -123,7 +123,7 @@ export const CUENTAS_DEMO = {
 }
 
 const CLAVE = 'vc.demo'
-const VERSION = 6
+const VERSION = 8
 const ahora = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 
 /** Fecha local (AAAA-MM-DDTHH:mm) dentro de `dias` días, a la hora indicada. */
@@ -135,12 +135,12 @@ function dentroDe(dias: number, hora: string) {
 
 const MUNICIPIOS: Omit<Municipio, 'distanciaKm'>[] = [
   { id: 1, nombre: 'Valverde del Camino', lat: 37.5752, lng: -6.752, activo: true, esValverde: true },
-  { id: 2, nombre: 'Zalamea la Real', lat: 37.6794, lng: -6.6606, activo: true, esValverde: false },
-  { id: 3, nombre: 'Calañas', lat: 37.6545, lng: -6.8786, activo: true, esValverde: false },
-  { id: 4, nombre: 'Beas', lat: 37.4255, lng: -6.7916, activo: true, esValverde: false },
-  { id: 5, nombre: 'El Campillo', lat: 37.6544, lng: -6.5967, activo: true, esValverde: false },
-  { id: 6, nombre: 'Minas de Riotinto', lat: 37.6935, lng: -6.5958, activo: true, esValverde: false },
-  { id: 7, nombre: 'Berrocal', lat: 37.6075, lng: -6.5408, activo: true, esValverde: false },
+  { id: 2, nombre: 'Zalamea la Real', lat: 37.6794, lng: -6.6606, activo: false, esValverde: false },
+  { id: 3, nombre: 'Calañas', lat: 37.6545, lng: -6.8786, activo: false, esValverde: false },
+  { id: 4, nombre: 'Beas', lat: 37.4255, lng: -6.7916, activo: false, esValverde: false },
+  { id: 5, nombre: 'El Campillo', lat: 37.6544, lng: -6.5967, activo: false, esValverde: false },
+  { id: 6, nombre: 'Minas de Riotinto', lat: 37.6935, lng: -6.5958, activo: false, esValverde: false },
+  { id: 7, nombre: 'Berrocal', lat: 37.6075, lng: -6.5408, activo: false, esValverde: false },
   { id: 8, nombre: 'Nerva', lat: 37.6942, lng: -6.5494, activo: false, esValverde: false },
   { id: 9, nombre: 'Trigueros', lat: 37.3858, lng: -6.8267, activo: false, esValverde: false },
   { id: 10, nombre: 'Niebla', lat: 37.3611, lng: -6.6778, activo: false, esValverde: false },
@@ -162,9 +162,8 @@ function sembrar(): AlmacenDemo {
     { id: 5, email: CUENTAS_DEMO.comercio.email, clave: CUENTAS_DEMO.comercio.clave, nombre: 'Rafael (ficticio)', rol: 'comercio', entidadId: null, comercioId: 1001, totpActivo: false },
   ]
 
-  // Los ejemplos se mueven para que siempre caigan en las próximas semanas.
-  const primero = Math.min(...EVENTOS.map((e) => Date.parse(`${e.inicio}:00Z`)))
-  const salto = Math.max(0, Math.ceil((Date.now() + 86400_000 - primero) / (7 * 86400_000))) * 7 * 86400_000
+  // La programación real va en sus fechas; solo se mueve cuando ya ha pasado entera.
+  const salto = desfaseEjemplos()
   const mover = (s: string) => new Date(Date.parse(`${s}:00Z`) + salto).toISOString().slice(0, 16)
   let id = 1
   const eventos: EventoDemo[] = EVENTOS.flatMap((e) => {
@@ -191,10 +190,10 @@ function sembrar(): AlmacenDemo {
       precio: null, publico: 'Todos los públicos', categoria: 'fiestas', paraNinos: true, enlace: '', imagen: null, inscripcion: null,
     }),
     base({
-      titulo: 'Ruta al Pozo de la Nieve', resumen: 'Senderismo de dificultad media con salida desde Calañas.',
-      descripcion: 'Doce kilómetros por caminos del Andévalo. Lleva agua, calzado de montaña y algo de comer.',
-      inicio: dentroDe(12, '09:00'), fin: dentroDe(12, '14:00'), lugar: 'Plaza de España', municipioId: 3, lat: 37.6553, lng: -6.8789,
-      precio: 3, publico: 'Adultos', categoria: 'deporte', paraNinos: false, enlace: '', imagen: null, inscripcion: null, estado: 'publicado', entidadId: 4,
+      titulo: 'Paseo a los dólmenes de Los Gabrieles', resumen: 'Ruta a pie por el conjunto megalítico, a las afueras del pueblo.',
+      descripcion: 'Unos ocho kilómetros entre ida y vuelta. Lleva agua, calzado cómodo y algo de comer.',
+      inicio: dentroDe(12, '09:30'), fin: dentroDe(12, '13:30'), lugar: 'Dólmenes de Los Gabrieles (entrada de la ruta)', municipioId: 1, lat: 37.558759, lng: -6.735601,
+      precio: null, publico: 'Todos los públicos', categoria: 'deporte', paraNinos: false, enlace: '', imagen: null, inscripcion: null, estado: 'publicado', entidadId: 4, escena: 'dolmen',
     }),
   )
   // Un evento publicado con cambios propuestos: así se ve la comparación en el panel.
@@ -224,12 +223,12 @@ function sembrar(): AlmacenDemo {
   })
   eventos.push(castanada)
   const imagenes: Record<string, string> = {
-    demofoto000000000000001: fotoDibujada('%23EBD6A9', '%23C9A871', 5, 'Castañada · la plaza llena'),
-    demofoto000000000000002: fotoDibujada('%23F3E5C0', '%239A5A2B', 3, 'Asando castañas'),
+    demofoto000000000000001: fotoDibujada('%23DCEEE5', '%23B9D3C3', 5, 'Castañada · la plaza llena'),
+    demofoto000000000000002: fotoDibujada('%23FFF6DA', '%23D4A23C', 3, 'Asando castañas'),
     demofoto000000000000003: fotoDibujada('%23E2EEE7', '%231E5B43', 6, 'Juegos para los peques'),
-    demofoto000000000000004: fotoDibujada('%23F6EBCD', '%23D4A23C', 4, 'Música al caer la tarde'),
-    demofoto000000000000005: fotoDibujada('%23EBD6A9', '%235B4433', 2, 'Foto por revisar'),
-    demofoto000000000000006: fotoDibujada('%23F3E5C0', '%23A8322A', 7, 'Otra foto por revisar'),
+    demofoto000000000000004: fotoDibujada('%23FFF6DA', '%231E5B43', 4, 'Música al caer la tarde'),
+    demofoto000000000000005: fotoDibujada('%23DCEEE5', '%2317392C', 2, 'Foto por revisar'),
+    demofoto000000000000006: fotoDibujada('%23FFFFFF', '%23A8322A', 7, 'Otra foto por revisar'),
   }
   const fotos: FotoDemo[] = [
     ...[1, 2, 3, 4].map((n) => ({ id: 600 + n, eventoId: castanada.id, imagen: `demofoto00000000000000${n}`, pie: '', estado: 'publicada' as const, creado: t })),
@@ -244,7 +243,7 @@ function sembrar(): AlmacenDemo {
     contactoNombre: '', contactoEmail: '', contactoTelefono: '', consentimiento: { version: '2026-11-27', aceptados: todos, fecha: t },
     motivo: null, nota: '', archivos: [], creado: t, actualizado: t,
   }))
-  imagenes.demofoto000000000000007 = fotoDibujada('%23F5E8BE', '%238F7354', 3, 'Foto antigua de la fragua')
+  imagenes.demofoto000000000000007 = fotoDibujada('%23F0F4F1', '%236F7F78', 3, 'Foto antigua de la fragua')
   historias.push({
     id: 899, slug: 'historia-pendiente', estado: 'pendiente', origen: 'web', titulo: 'La fragua de la calle Real',
     texto: 'Mi abuelo era herrero y tenía la fragua al final de la calle Real. Los arrieros paraban allí a herrar las mulas antes de bajar a Huelva, y de paso se tomaban un vaso de vino en la taberna de enfrente.\n\nDe chico me dejaba darle al fuelle, y aún me acuerdo del ruido del martillo sobre el yunque.',
@@ -305,6 +304,9 @@ export function reiniciarAlmacen() {
 export const conDistancia = (m: Omit<Municipio, 'distanciaKm'>): Municipio =>
   ({ ...m, distanciaKm: Math.round(distanciaKm(CENTRO_VALVERDE, m)) })
 
+/** Actos de la programación sin precio publicado: no se anuncian como gratis. */
+const CONSULTAR_PRECIO = new Set(EVENTOS.filter((e) => e.consultarPrecio).map((e) => e.id))
+
 /** Lo que vería la app pública: igual que /api/publico/eventos del servidor. */
 export function eventosPublicosDemo(): Evento[] {
   const a = leerAlmacen()
@@ -316,6 +318,7 @@ export function eventosPublicosDemo(): Evento[] {
       lugar: e.lugar, municipio: m?.nombre ?? '', zona: m?.esValverde ? 'valverde' : 'alrededores', lat: e.lat, lng: e.lng,
       organizador: e.organizador ?? en?.nombre ?? '', precio: e.precio || null, publico: e.publico, categoria: e.categoria,
       escena: e.escena,
+      ...(CONSULTAR_PRECIO.has(e.slug) ? { consultarPrecio: true } : {}),
       ...(e.paraNinos ? { paraNinos: true } : {}), ...(e.enlazaYincana ? { enlazaYincana: true } : {}),
       ...(e.enlace ? { enlace: e.enlace } : {}), ...(e.estado === 'cancelado' ? { cancelado: true } : {}),
       ...(e.imagen && a.imagenes[e.imagen] ? { imagen: a.imagenes[e.imagen] } : {}),

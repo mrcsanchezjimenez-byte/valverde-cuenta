@@ -77,7 +77,7 @@ export function Arranque() {
     })
     const volver = AppNativa.addListener('resume', () => void sincronizar())
     void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined)
-    if (plataforma === 'android') void StatusBar.setBackgroundColor({ color: '#FAF8F3' }).catch(() => undefined)
+    if (plataforma === 'android') void StatusBar.setBackgroundColor({ color: '#FFFFFF' }).catch(() => undefined)
     return () => {
       void enlace.then((o) => o.remove())
       void volver.then((o) => o.remove())

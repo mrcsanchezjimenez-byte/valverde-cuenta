@@ -6,6 +6,7 @@ import { api } from '../api.ts'
 import { AccesoDemo, PistaCodigoDemo } from '../componentes/Demo.tsx'
 import { Bien, Fallo, Qr, useAccion, useMunicipios } from '../componentes/piezas.tsx'
 import { useSesion } from '../sesion.tsx'
+import { INSTITUCION } from '../../../navegador/marca/index.ts'
 
 const MIN_CLAVE = 12
 
@@ -13,6 +14,12 @@ function Marco({ titulo, children, ancho }: { titulo: string; children: ReactNod
   return (
     <div className="g-acceso">
       <div className={ancho ? 'g-acceso-caja ancha' : 'g-acceso-caja'}>
+        {INSTITUCION.visible && (
+          <div className="g-acceso-institucion">
+            <img src={INSTITUCION.logo} alt="" />
+            <span>{INSTITUCION.nombre}</span>
+          </div>
+        )}
         <p className="g-antetitulo">Valverde Cuenta · Gestión</p>
         <h1>{titulo}</h1>
         {children}
@@ -57,7 +64,7 @@ export function Entrar() {
       </form>
       <p className="g-pie"><Link to="/olvide">He olvidado mi contraseña</Link></p>
       <div className="g-separador" />
-      <p className="g-suave">¿Sois una asociación, hermandad, AMPA, club o institución de Valverde o alrededores y queréis publicar vuestros eventos gratis?</p>
+      <p className="g-suave">¿Sois una asociación, hermandad, AMPA, club o institución de Valverde y queréis publicar vuestros eventos gratis?</p>
       <Link to="/alta" className="g-boton g-boton-suave">Dar de alta mi entidad</Link>
       <p className="g-suave">¿Tienes un comercio o negocio en la zona? Tu ficha en la guía es gratis.</p>
       <Link to="/alta-comercio" className="g-boton g-boton-suave">Dar de alta mi comercio</Link>

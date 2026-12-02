@@ -5,7 +5,8 @@ import { anadirACalendario } from '../nativo'
 import { Escena } from './Escena'
 import { Icono } from './Iconos'
 
-export const textoPrecio = (e: Evento) => (e.precio === null ? 'Gratis' : `${e.precio.toLocaleString('es-ES')} €`)
+export const textoPrecio = (e: Evento) =>
+  e.precio !== null ? `${e.precio.toLocaleString('es-ES')} €` : e.consultarPrecio ? 'Precio por confirmar' : 'Gratis'
 
 export function TarjetaGrande({ evento }: { evento: Evento }) {
   const d = fecha(evento.inicio)
@@ -17,7 +18,7 @@ export function TarjetaGrande({ evento }: { evento: Evento }) {
           <div className="sello-fecha"><small>{diaSemanaCorto(d)}</small><b>{d.getDate()}</b></div>
           {evento.cancelado
             ? <span className="etiqueta etiqueta-cancelado">Cancelado</span>
-            : evento.precio === null && <span className="etiqueta etiqueta-verde-solida">Gratis</span>}
+            : evento.precio === null && !evento.consultarPrecio && <span className="etiqueta etiqueta-verde-solida">Gratis</span>}
         </div>
         <h3>{evento.titulo}</h3>
         <p className="suave">{hora(evento.inicio)} · {evento.lugar}</p>
@@ -39,7 +40,7 @@ export function FilaEvento({ evento }: { evento: Evento }) {
         ? <img className="miniatura foto-evento" src={evento.imagen} alt="" loading="lazy" />
         : <Escena tipo={evento.escena} clase="miniatura" />}
       <div>
-        <span className="etiqueta etiqueta-cuero">{evento.organizador}</span>
+        <span className="etiqueta etiqueta-acento">{evento.organizador}</span>
         {evento.cancelado && <span className="etiqueta etiqueta-cancelado">Cancelado</span>}
         <h3>{evento.titulo}</h3>
         <p className="suave">

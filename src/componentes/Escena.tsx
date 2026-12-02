@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 import type { TipoEscena } from '../datos/tipos'
 
 /** Ilustraciones de sustitución, con el estilo del diseño, hasta tener fotos reales. */
-const C = { cielo: '#EBD6A9', cielo2: '#F3E5C0', suelo: '#C9A871', fachada: '#F5E8BE', sombra: '#D8BC85', oscuro: '#5B4433', madera: '#8F7354', tejado: '#B98F5A' }
+const C = { cielo: '#DCEEE5', suelo: '#B9D3C3', fachada: '#FFFFFF', sombra: '#E6EFEA', oscuro: '#17392C', madera: '#1E5B43', tejado: '#D4A23C', piedra: '#6F7F78', rojo: '#A8322A', rojoOscuro: '#7E241E' }
 
 function Personas({ xs, y = 128 }: { xs: number[]; y?: number }) {
   return (
@@ -24,7 +24,7 @@ function Guirnalda() {
       <path d="M0 26 Q 160 66 320 22" fill="none" stroke={C.oscuro} strokeWidth="1.5" />
       {puntos.map((x, i) => {
         const y = 28 + 14 * Math.sin((x / 320) * Math.PI)
-        return <path key={x} d={`M${x - 8} ${y}h16l-8 14z`} fill={i % 2 ? C.madera : '#A0582B'} />
+        return <path key={x} d={`M${x - 8} ${y}h16l-8 14z`} fill={i % 2 ? C.tejado : C.rojo} />
       })}
     </g>
   )
@@ -78,7 +78,7 @@ const ESCENAS: Record<TipoEscena, ReactNode> = {
     <>
       <rect x="30" y="34" width="260" height="136" fill={C.fachada} />
       <rect x="30" y="34" width="260" height="20" fill={C.tejado} />
-      <rect x="46" y="66" width="110" height="18" fill="#A0582B" />
+      <rect x="46" y="66" width="110" height="18" fill={C.rojo} />
       <rect x="46" y="84" width="110" height="86" fill={C.madera} />
       <rect x="190" y="72" width="30" height="36" fill={C.oscuro} />
       <rect x="230" y="72" width="30" height="36" fill={C.oscuro} />
@@ -86,17 +86,17 @@ const ESCENAS: Record<TipoEscena, ReactNode> = {
   ),
   dolmen: (
     <>
-      <path d="M70 100h180l10 16H60z" fill={C.oscuro} />
-      <rect x="86" y="116" width="26" height="54" fill={C.madera} />
-      <rect x="208" y="116" width="26" height="54" fill={C.madera} />
-      <circle cx="285" cy="110" r="20" fill="#A9B07A" />
+      <path d="M70 100h180l10 16H60z" fill={C.piedra} />
+      <rect x="86" y="116" width="26" height="54" fill={C.piedra} />
+      <rect x="208" y="116" width="26" height="54" fill={C.piedra} />
+      <circle cx="285" cy="110" r="20" fill="#5E9C78" />
       <rect x="282" y="125" width="6" height="45" fill={C.oscuro} />
     </>
   ),
   teatro: (
     <>
-      <rect x="0" y="0" width="320" height="24" fill="#7A4220" />
-      <path d="M0 0h70c0 60-20 110-70 150zM320 0h-70c0 60 20 110 70 150z" fill="#A0582B" />
+      <rect x="0" y="0" width="320" height="24" fill={C.rojoOscuro} />
+      <path d="M0 0h70c0 60-20 110-70 150zM320 0h-70c0 60 20 110 70 150z" fill={C.rojo} />
       <ellipse cx="160" cy="165" rx="130" ry="18" fill={C.oscuro} />
       <Personas xs={[135, 185]} y={102} />
     </>
@@ -105,13 +105,13 @@ const ESCENAS: Record<TipoEscena, ReactNode> = {
     <>
       <path d="M50 150 Q160 60 270 150z" fill={C.fachada} />
       <Personas xs={[90, 135, 185, 230]} y={106} />
-      <path d="M268 40v34a9 7 0 1 1-5-6V48l28-7v28a9 7 0 1 1-5-6V34z" fill="#A0582B" />
+      <path d="M268 40v34a9 7 0 1 1-5-6V48l28-7v28a9 7 0 1 1-5-6V34z" fill={C.tejado} />
     </>
   ),
   libro: (
     <>
       <path d="M160 70 C130 50 80 50 50 62v92c30-12 80-12 110 8z" fill={C.fachada} />
-      <path d="M160 70 C190 50 240 50 270 62v92c-30-12-80-12-110 8z" fill="#F9F0D2" />
+      <path d="M160 70 C190 50 240 50 270 62v92c-30-12-80-12-110 8z" fill="#F3F8F5" />
       <path d="M160 70v92" stroke={C.oscuro} strokeWidth="2" />
       <path d="M72 84c20-5 48-5 68 4M72 102c20-5 48-5 68 4M180 88c20-9 48-9 68-4M180 106c20-9 48-9 68-4" stroke={C.madera} strokeWidth="3" fill="none" />
     </>
@@ -132,7 +132,7 @@ export function Escena({ tipo, clase = '' }: { tipo: TipoEscena; clase?: string 
     <svg className={`escena ${clase}`} viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de sustitución">
       <defs>
         <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="1.5" cy="1.5" r="0.9" fill={C.madera} opacity="0.35" />
+          <circle cx="1.5" cy="1.5" r="0.9" fill={C.madera} opacity="0.16" />
         </pattern>
       </defs>
       <rect width="320" height="180" fill={C.cielo} />

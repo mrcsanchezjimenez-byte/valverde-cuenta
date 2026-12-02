@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Valverde Cuenta · Presentación</title>
+  </head>
+  <body>
+    <!-- Barra fija: marcas, puntos de cada parte y pantalla completa -->
+    <header class="barra">
+      <div class="barra-marcas">
+        <img class="barra-logo" data-logo alt="" />
+        <span class="barra-por" aria-hidden="true">×</span>
+        <span class="marca-vc">Valverde <em>Cuenta</em></span>
+      </div>
+      <nav class="puntos" aria-label="Partes de la presentación"></nav>
+      <div class="barra-acciones">
+        <a class="boton boton-suave boton-peq" data-enlace-app target="_blank" rel="noopener">Abrir la app</a>
+        <button class="boton boton-primario boton-peq" id="pantalla-completa" type="button">Pantalla completa</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · Portada -->
+      <section class="parte portada" id="portada" data-titulo="Portada">
+        <div class="portada-texto">
+          <p class="antetitulo aparece">Propuesta para el <span data-institucion>Ayuntamiento de Valverde del Camino</span></p>
+          <h1 class="aparece">Todo lo que pasa en Valverde, <em>en un solo sitio.</em></h1>
+          <p class="entradilla aparece">
+            La agenda de las asociaciones, hermandades y clubes, las historias de sus calles y su comercio,
+            en el móvil de cada vecino. Gratis para quien la usa y para quien organiza.
+          </p>
+          <div class="portada-botones aparece">
+            <a class="boton boton-primario boton-grande" href="#recorrido">Ver cómo funciona</a>
+            <a class="boton boton-suave boton-grande" data-enlace-app target="_blank" rel="noopener">Probarla en el móvil</a>
+          </div>
+          <div class="portada-marcas aparece">
+            <img data-logo alt="" />
+            <span><b data-institucion>Ayuntamiento de Valverde del Camino</b><small>con Valverde Cuenta</small></span>
+          </div>
+        </div>
+        <div class="abanico" aria-label="La app en tres móviles: puedes tocarlos">
+          <div class="movil movil-lado movil-izq"><div class="movil-pantalla pantalla-viva" data-ancho="390"><iframe data-ruta="/agenda" title="Agenda" tabindex="-1"></iframe></div></div>
+          <div class="movil movil-centro"><div class="movil-pantalla pantalla-viva" data-ancho="390"><iframe data-ruta="/" title="Inicio de la app"></iframe></div></div>
+          <div class="movil movil-lado movil-der"><div class="movil-pantalla pantalla-viva" data-ancho="390"><iframe data-ruta="/historias" title="Historias" tabindex="-1"></iframe></div></div>
+          <p class="pista">Son de verdad: tócalos.</p>
+        </div>
+      </section>
+
+      <!-- 2 · El problema -->
+      <section class="parte problema" id="problema" data-titulo="Hoy">
+        <div class="ancho">
+          <p class="antetitulo aparece">Hoy</p>
+          <h2 class="aparece">Enterarse de lo que pasa en Valverde <em>es una yincana.</em></h2>
+          <div class="notas">
+            <div class="nota nota-1 aparece"><span class="nota-icono">📌</span><b>Carteles</b> en escaparates, farolas y la puerta del bar.</div>
+            <div class="nota nota-2 aparece"><span class="nota-icono">💬</span><b>Grupos de WhatsApp</b> que solo ven los que ya están dentro.</div>
+            <div class="nota nota-3 aparece"><span class="nota-icono">📱</span><b>Cada hermandad, peña y club</b> con su página y su red social.</div>
+            <div class="nota nota-4 aparece"><span class="nota-icono">📅</span><b>Dos actos el mismo día</b> a la misma hora, sin que nadie lo sepa a tiempo.</div>
+            <div class="nota nota-5 aparece"><span class="nota-icono">👵</span><b>Los mayores se enteran tarde</b>; los jóvenes, por otro lado.</div>
+            <div class="nota nota-6 aparece"><span class="nota-icono">🏛️</span><b>La historia del pueblo</b> se queda en la memoria de unos pocos.</div>
+          </div>
+          <p class="solucion aparece">
+            <span class="solucion-marca">Valverde <em>Cuenta</em></span>
+            lo junta todo en un sitio, <b>revisado</b> antes de publicarse y <b>gratis</b> para las asociaciones.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 · La Navidad de Valverde, ya dentro -->
+      <section class="parte navidad" id="navidad" data-titulo="Navidad">
+        <div class="ancho navidad-rejilla">
+          <div>
+            <p class="antetitulo aparece">Programación de Navidad 2026/2027</p>
+            <h2 class="aparece">Vuestra Navidad <em>ya está dentro.</em></h2>
+            <p class="entradilla aparece">
+              Hemos metido el programa municipal completo:
+              <b><span data-navidad-actos>40</span> actos</b> del <span data-navidad-desde>27 de noviembre</span> al <span data-navidad-hasta>5 de enero</span>,
+              con su sitio en el mapa. Cada vecino lo lleva en el bolsillo y se apunta lo que no se quiere perder.
+            </p>
+            <ol class="destacados aparece" data-navidad-lista></ol>
+          </div>
+          <div class="navidad-movil aparece">
+            <div class="movil movil-grande"><div class="movil-pantalla pantalla-viva" data-ancho="390"><iframe data-ruta="/agenda" title="La agenda de Navidad" loading="lazy"></iframe></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Recorrido por la app -->
+      <section class="parte recorrido" id="recorrido" data-titulo="La app">
+        <div class="ancho recorrido-rejilla">
+          <div>
+            <p class="antetitulo aparece">La app</p>
+            <h2 class="aparece">Pensada para que la use <em>todo el pueblo.</em></h2>
+            <p class="entradilla aparece">Letra grande, botones claros y sin registrarse. Funciona aunque no haya cobertura, en Android, iPhone y desde el navegador.</p>
+            <ol class="funciones aparece">
+              <li><button class="funcion activa" type="button" data-ruta="/agenda">
+                <span class="funcion-icono">📅</span>
+                <span class="funcion-texto"><b>La agenda de Valverde</b>
+                  <span class="funcion-detalle">Todo lo que se organiza en Valverde: por días, por tipo de plan y «para ir con niños». Un toque y se guarda en el calendario del móvil.</span></span>
+              </button></li>
+              <li><button class="funcion" type="button" data-ruta="/agenda?f=charlas">
+                <span class="funcion-icono">🎟️</span>
+                <span class="funcion-texto"><b>Apuntarse a un taller o una ruta</b>
+                  <span class="funcion-detalle">Con plazas y lista de espera automática. La asociación tiene su lista al momento y los datos se borran solos al mes.</span></span>
+              </button></li>
+              <li><button class="funcion" type="button" data-ruta="/yincana">
+                <span class="funcion-icono">🚩</span>
+                <span class="funcion-texto"><b>Yincana por el casco urbano</b>
+                  <span class="funcion-detalle">Un recorrido con paradas y preguntas sobre el pueblo, para colegios, familias y visitantes.</span></span>
+              </button></li>
+              <li><button class="funcion" type="button" data-ruta="/historias">
+                <span class="funcion-icono">📖</span>
+                <span class="funcion-texto"><b>Historias de Valverde</b>
+                  <span class="funcion-detalle">Los vecinos cuentan sus recuerdos, escritos o grabados con su voz. Se leen en placas con QR repartidas por el pueblo.</span></span>
+              </button></li>
+              <li><button class="funcion" type="button" data-ruta="/comercios">
+                <span class="funcion-icono">🛍️</span>
+                <span class="funcion-texto"><b>Guía del comercio local</b>
+                  <span class="funcion-detalle">Ficha gratis para cada comercio, con mapa, teléfono y horario. Campañas como Navidad o rebajas, con la publicidad siempre marcada y limitada.</span></span>
+              </button></li>
+              <li><button class="funcion" type="button" data-ruta="/avisos">
+                <span class="funcion-icono">🔔</span>
+                <span class="funcion-texto"><b>Avisos que elige cada uno</b>
+                  <span class="funcion-detalle">«Este finde en Valverde», cambios en tus planes o un aviso importante. Sin cuenta, nunca de publicidad y nunca de noche.</span></span>
+              </button></li>
+            </ol>
+          </div>
+          <div class="recorrido-movil aparece">
+            <div class="movil movil-grande"><div class="movil-pantalla pantalla-viva" data-ancho="390"><iframe id="movil-recorrido" data-ruta="/agenda" title="La app" loading="lazy"></iframe></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Placas con QR -->
+      <section class="parte placas" id="placas" data-titulo="Placas QR">
+        <div class="ancho placas-rejilla">
+          <div class="pared aparece" aria-label="Así sería una placa en una fachada">
+            <div class="placa">
+              <p class="placa-ante">Lugar con historia</p>
+              <p class="placa-titulo">Mercado Municipal</p>
+              <div class="placa-qr" id="qr-placa" role="img" aria-label="Código QR de la placa"></div>
+              <p class="placa-pie">Escanéame y escucha lo que cuentan los vecinos</p>
+              <p class="placa-marcas"><img data-logo alt="" /><span>Valverde <em>Cuenta</em></span></p>
+            </div>
+          </div>
+          <div>
+            <p class="antetitulo aparece">Patrimonio vivo</p>
+            <h2 class="aparece">Las calles <em>cuentan su historia.</em></h2>
+            <p class="entradilla aparece">
+              Placas con un código QR en fachadas, plazas y comercios. Se escanean con la cámara, sin instalar nada,
+              y abren las historias de ese sitio: textos, fotos antiguas y la voz de quien lo vivió.
+            </p>
+            <ul class="lista aparece">
+              <li><b>Escanéala ahora</b> con tu móvil: es la de la demostración.</li>
+              <li>Cada placa sabe cuántas veces se escanea, sin datos de nadie.</li>
+              <li>Quien las va encontrando completa su «pasaporte» del pueblo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · El panel -->
+      <section class="parte panel" id="panel" data-titulo="El panel">
+        <div class="ancho">
+          <div class="panel-cabecera">
+            <div>
+              <p class="antetitulo aparece">Detrás de la app</p>
+              <h2 class="aparece">Nada se publica <em>sin revisarse.</em></h2>
+            </div>
+            <p class="entradilla aparece">
+              Las asociaciones envían sus eventos desde un panel sencillo y cada uno se revisa antes de salir.
+              Así la agenda es de fiar y no se cuela nada que no deba.
+            </p>
+          </div>
+          <div class="portatil aparece">
+            <div class="portatil-pantalla pantalla-viva" data-ancho="1280"><iframe data-gestion title="Panel de gestión" loading="lazy"></iframe></div>
+            <div class="portatil-base"></div>
+          </div>
+          <p class="pista pista-centro">Prueba a entrar como asociación y envía un evento, o como dirección y apruébalo.</p>
+        </div>
+      </section>
+
+      <!-- 6 · Lo que gana Valverde -->
+      <section class="parte gana" id="gana" data-titulo="Lo que gana Valverde">
+        <div class="ancho">
+          <p class="antetitulo aparece">Lo que gana Valverde</p>
+          <h2 class="aparece">Un pueblo que se entera, <em>participa más.</em></h2>
+          <div class="tarjetas">
+            <article class="tarjeta aparece"><span class="tarjeta-icono">🗓️</span><h3>Un solo calendario</h3><p>De un vistazo, qué hay cada día en Valverde. Menos actos que se pisan.</p></article>
+            <article class="tarjeta aparece"><span class="tarjeta-icono">🤝</span><h3>Asociaciones más visibles</h3><p>Hermandades, peñas, AMPAs y clubes publican gratis y llegan a todo el pueblo, no solo a los suyos.</p></article>
+            <article class="tarjeta aparece"><span class="tarjeta-icono">📜</span><h3>Identidad y patrimonio</h3><p>Los recuerdos de los vecinos, los botos, las calles y los dólmenes, contados para quien viene detrás.</p></article>
+            <article class="tarjeta aparece"><span class="tarjeta-icono">🛍️</span><h3>Comercio local</h3><p>Una guía de los comercios del pueblo en el móvil, con la ficha básica gratis.</p></article>
+            <article class="tarjeta aparece"><span class="tarjeta-icono">🧭</span><h3>Turismo</h3><p>Quien nos visita encuentra qué hacer, la yincana y las historias, sin preguntar.</p></article>
+            <article class="tarjeta aparece"><span class="tarjeta-icono">🛡️</span><h3>Neutral y segura</h3><p>Sin propaganda política ni sindical. Datos en servidores europeos, los mínimos y por poco tiempo.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · Ya está hecho -->
+      <section class="parte hecho" id="hecho" data-titulo="Ya está hecho">
+        <div class="ancho">
+          <p class="antetitulo aparece">No es una idea: ya funciona</p>
+          <h2 class="aparece">Está construida y lista <em>para arrancar.</em></h2>
+          <ol class="fases">
+            <li class="aparece"><span class="fase-check">✓</span><b>Agenda revisada</b><small>Alta de entidades, envío de eventos y revisión antes de publicar.</small></li>
+            <li class="aparece"><span class="fase-check">✓</span><b>Inscripciones y fotos</b><small>Plazas, lista de espera y fotos de cómo fue cada evento.</small></li>
+            <li class="aparece"><span class="fase-check">✓</span><b>Historias y placas QR</b><small>Vecinos que cuentan, modo entrevista y placas para imprimir.</small></li>
+            <li class="aparece"><span class="fase-check">✓</span><b>Comercios</b><small>Guía, campañas y ofertas, con la publicidad limitada.</small></li>
+            <li class="aparece"><span class="fase-check">✓</span><b>App para Android e iPhone</b><small>Con avisos al móvil y recordatorios de tus planes.</small></li>
+            <li class="aparece fase-siguiente"><span class="fase-check">→</span><b>Puesta en marcha</b><small>Servidor, copias de seguridad y textos legales, preparados.</small></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 8 · Cómo puede sumarse el Ayuntamiento -->
+      <section class="parte propuesta" id="propuesta" data-titulo="La propuesta">
+        <div class="ancho">
+          <p class="antetitulo aparece">La propuesta</p>
+          <h2 class="aparece">Cómo puede sumarse <em data-institucion-corto>el Ayuntamiento.</em></h2>
+          <div class="pasos">
+            <article class="paso aparece"><span class="paso-numero">1</span><h3>Darla a conocer</h3><p>En la web municipal, las redes, los bandos y los actos del pueblo.</p></article>
+            <article class="paso aparece"><span class="paso-numero">2</span><h3>Publicar su agenda</h3><p>Los actos municipales, la cultura y el deporte, en el mismo sitio que los de las asociaciones.</p></article>
+            <article class="paso aparece"><span class="paso-numero">3</span><h3>Placas con historia</h3><p>Permiso y colaboración para colocar placas QR en edificios y lugares del pueblo.</p></article>
+            <article class="paso aparece"><span class="paso-numero">4</span><h3>Apoyo para arrancar</h3><p>Un empujón para el primer año: alojamiento, placas y difusión. Después se sostiene con el comercio.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 · Cierre -->
+      <section class="parte cierre" id="cierre" data-titulo="Pruébala">
+        <div class="cierre-dentro">
+          <div class="cierre-marcas aparece">
+            <img data-logo alt="" />
+            <span class="cierre-x" aria-hidden="true">×</span>
+            <span class="marca-vc marca-vc-grande">Valverde <em>Cuenta</em></span>
+          </div>
+          <h2 class="aparece">Valverde ya tiene mucho que contar.<br /><em>Hagamos que se entere todo el pueblo.</em></h2>
+          <div class="cierre-qr aparece">
+            <div class="qr-caja" id="qr-app" role="img" aria-label="Código QR para abrir la app"></div>
+            <p><b>Pruébala ahora en tu móvil.</b><br />Apunta con la cámara. No hace falta registrarse ni instalar nada.</p>
+          </div>
+          <p class="firma aparece">Pilar y Marcos</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

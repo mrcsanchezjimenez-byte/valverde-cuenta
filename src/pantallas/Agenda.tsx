@@ -30,7 +30,7 @@ function cumple(e: Evento, filtro: string, guardados: string[], seguidos: string
     case 'todo': return true
     case 'hoy': return esHoy(e)
     case 'finde': return esEsteFinde(e)
-    case 'gratis': return e.precio === null
+    case 'gratis': return e.precio === null && !e.consultarPrecio
     case 'ninos': return Boolean(e.paraNinos) || e.categoria === 'ninos'
     case 'alrededores': return e.zona === 'alrededores'
     case 'guardados': return guardados.includes(e.id)
@@ -162,6 +162,8 @@ export function Agenda() {
   const agenda = useAgenda()
   const proximos = agenda.proximos.filter((e) => cumple(e, filtro, guardados, seguidos))
   const todos = agenda.todos.filter((e) => cumple(e, filtro, guardados, seguidos))
+  // Si la zona es solo Valverde, el filtro «Alrededores» sobra.
+  const hayAlrededores = agenda.todos.some((e) => e.zona === 'alrededores')
 
   return (
     <div className={vista === 'mapa' ? 'pantalla pantalla-con-mapa' : 'pantalla'}>
@@ -179,7 +181,7 @@ export function Agenda() {
       </div>
 
       <div className="chips chips-desplazables">
-        {FILTROS.map((f) => (
+        {FILTROS.filter((f) => f.id !== 'alrededores' || hayAlrededores).map((f) => (
           <button key={f.id} className={filtro === f.id ? 'chip activo' : 'chip'} aria-pressed={filtro === f.id} onClick={() => poner('f', f.id)}>
             {f.nombre}
           </button>
@@ -188,7 +190,7 @@ export function Agenda() {
 
       {vista === 'lista' && (
         <>
-          <AvisoEjemplo>Estos eventos son de ejemplo, no están confirmados.</AvisoEjemplo>
+          <AvisoEjemplo>La programación de Navidad es la del cartel del Ayuntamiento, con horarios aproximados. Lo demás es de ejemplo.</AvisoEjemplo>
           <Lista eventos={proximos} filtro={filtro} estado={agenda.estado} reintentar={() => void agenda.reintentar()} />
           <a className="publica-evento" href={URL_GESTION} target="_blank" rel="noopener noreferrer">
             <b>¿Organizas algo en Valverde?</b>

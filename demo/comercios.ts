@@ -68,8 +68,8 @@ export function sembrarComercios(t: string): DatosComerciosDemo {
   // Cambios propuestos en una ficha, para ver la comparación.
   comercios[2].cambios = { ...comercios[2], horario: 'Todos los días de 8:00 a 24:00' }
   const campanas: CampanaDemo[] = [
-    { id: 1101, slug: 'black-friday-demo', nombre: 'Black Friday en Valverde', descripcion: 'Descuentos en los comercios del pueblo esta semana.', desde: dia(-3), hasta: dia(3), activa: true },
-    { id: 1102, slug: 'navidad-demo', nombre: 'Navidad y Reyes', descripcion: 'Regalos, dulces y todo lo de estas fiestas.', desde: dia(4), hasta: dia(40), activa: true },
+    { id: 1101, slug: 'regala-valverde', nombre: 'Regala Valverde, regala ilusión', descripcion: 'La campaña de Navidad de FOE Valverde del Camino y el Centro Comercial Abierto, con el concurso de escaparates y el sorteo «Vive Valverde con tus comercios».', desde: dia(-5), hasta: dia(35), activa: true },
+    { id: 1102, slug: 'rebajas-demo', nombre: 'Rebajas de enero', descripcion: 'Los comercios del pueblo, de rebajas.', desde: dia(38), hasta: dia(70), activa: true },
   ]
   const planes: PlanDemo[] = [
     { id: 1201, comercioId: 1001, tipo: 'destacado', campanaId: null, desde: dia(-20), hasta: dia(10), importe: 35, estadoPago: 'pagado', metodo: 'Bizum', factura: 'VC-2026-014', pagadoEl: dia(-20), nota: 'Comercio fundador: precio a mitad el primer año.' },
@@ -79,7 +79,7 @@ export function sembrarComercios(t: string): DatosComerciosDemo {
   ]
   const ofertas: OfertaDemo[] = [
     { id: 1301, comercioId: 1001, titulo: '10 % en botos de niño', texto: 'Para la temporada de campo. Hasta fin de mes.', imagen: null, desde: dia(-5), hasta: dia(9), campanaId: null, estado: 'publicada', motivo: null, creado: t },
-    { id: 1302, comercioId: 1004, titulo: '3×2 en ovillos de lana', texto: 'Solo esta semana de Black Friday.', imagen: null, desde: dia(-3), hasta: dia(3), campanaId: 1101, estado: 'publicada', motivo: null, creado: t },
+    { id: 1302, comercioId: 1004, titulo: '3×2 en ovillos de lana', texto: 'Para regalar estas fiestas.', imagen: null, desde: dia(-3), hasta: dia(20), campanaId: 1101, estado: 'publicada', motivo: null, creado: t },
     { id: 1303, comercioId: 1002, titulo: 'Caja de pestiños de regalo con cada encargo', texto: 'Encargos de Navidad antes del 15 de diciembre.', imagen: null, desde: dia(0), hasta: dia(17), campanaId: null, estado: 'pendiente', motivo: null, creado: t },
   ]
   return { comercios, planes, campanas, ofertas, avisosComercio: [{ id: 1401, comercioId: 1001, tipo: 'bien', titulo: 'Plan Destacado activado', texto: 'Tu comercio sale como «Destacado» en la guía y como patrocinado en la agenda.', eventoId: null, leido: false, creado: t }] }
