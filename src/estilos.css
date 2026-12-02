@@ -485,7 +485,8 @@ img.miniatura { object-fit: cover; background: var(--superficie); }
 .mapa-cargando { background: #ECEDE8; }
 
 /* Logo de la institución que acompaña a la app (navegador/marca) */
-.cabecera-marca { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.cabecera-marca { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.cabecera-marca h1 { font-size: clamp(23px, 6.6vw, 28px); white-space: nowrap; }
 .logo-institucion { flex: none; height: 50px; width: auto; max-width: 64px; object-fit: contain; }
 .pie-institucion { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--borde); text-align: center; font-size: 12.5px; font-weight: 600; color: var(--suave); }
 .pie-institucion img { height: 60px; width: auto; max-width: 140px; object-fit: contain; }

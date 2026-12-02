@@ -56,7 +56,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 /* Barra fija */
 .barra { position: fixed; inset: 0 0 auto; height: var(--barra); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 28px; background: rgb(255 255 255 / .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--borde); }
 .barra-marcas { display: flex; align-items: center; gap: 12px; }
-.barra-logo { height: 44px; width: auto; max-width: 60px; object-fit: contain; }
+.barra-logo { height: 50px; width: auto; max-width: 60px; object-fit: contain; }
 .barra-por { color: var(--borde-fuerte); font-size: 20px; }
 .marca-vc { font: 700 22px var(--titulos); white-space: nowrap; }
 .marca-vc em { font-style: normal; color: var(--primario); padding-bottom: 5px; background: var(--ola) left bottom / 22px 7px repeat-x; }
@@ -93,7 +93,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .portada-texto { flex: 1 1 520px; max-width: 640px; position: relative; z-index: 1; }
 .portada-botones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .portada-marcas { display: flex; align-items: center; gap: 16px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--borde); }
-.portada-marcas img { height: 72px; width: auto; max-width: 110px; object-fit: contain; }
+.portada-marcas img { height: 96px; width: auto; max-width: 110px; object-fit: contain; }
 .portada-marcas b { display: block; font: 700 19px var(--titulos); }
 .portada-marcas small { color: var(--suave); font-size: 15px; }
 .abanico { flex: 0 1 620px; height: min(78vh, 700px); position: relative; display: grid; place-items: center; }
@@ -166,7 +166,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .placa-qr svg { width: 100%; display: block; }
 .placa-pie { font-size: 12.5px; color: var(--suave); margin-top: 10px; }
 .placa-marcas { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borde); font: 700 14px var(--titulos); }
-.placa-marcas img { height: 28px; width: auto; }
+.placa-marcas img { height: 40px; width: auto; }
 .placa-marcas em { font-style: normal; color: var(--primario); }
 .lista { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; font-size: 19px; }
 .lista li { padding-left: 34px; position: relative; }
@@ -209,7 +209,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .cierre { text-align: center; justify-content: center; background: radial-gradient(ellipse 70% 60% at 50% 40%, var(--primario-claro), transparent 70%), var(--fondo); }
 .cierre-dentro { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .cierre-marcas { display: flex; align-items: center; gap: 22px; }
-.cierre-marcas img { height: 96px; width: auto; max-width: 140px; object-fit: contain; }
+.cierre-marcas img { height: 140px; width: auto; max-width: 140px; object-fit: contain; }
 .cierre-x { font-size: 30px; color: var(--borde-fuerte); }
 .marca-vc-grande { font-size: 40px; }
 .marca-vc-grande em { padding-bottom: 8px; background-size: 30px 10px; }
