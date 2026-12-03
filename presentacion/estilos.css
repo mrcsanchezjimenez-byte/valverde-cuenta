@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 h1 { font: 700 clamp(40px, 5.2vw, 76px)/1.04 var(--titulos); letter-spacing: -.02em; }
 h2 { font: 700 clamp(32px, 3.8vw, 56px)/1.08 var(--titulos); letter-spacing: -.015em; }
-h1 em, h2 em { font-style: normal; color: var(--primario); padding-bottom: .12em; background: var(--ola) left bottom / 30px 10px repeat-x; }
+h1 em, h2 em { font-style: normal; color: var(--primario); padding-bottom: .12em; background: var(--ola) left bottom .1em / 30px 10px repeat-x; }
 h3 { font: 700 21px/1.25 var(--titulos); }
 .antetitulo { font-size: 14px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--primario); margin-bottom: 14px; }
 .entradilla { font-size: clamp(18px, 1.45vw, 22px); color: var(--suave); max-width: 40em; margin-top: 18px; }
