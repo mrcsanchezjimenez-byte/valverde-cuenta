@@ -2,7 +2,7 @@
 
 ## Propuesta al Ayuntamiento: primer año (13.637 €, IVA incluido)
 
-Es lo que sale en la presentación, discreto, en la parte «La propuesta». El primer año la licencia
+En la presentación, en la parte «La propuesta», sale solo el total, sin desglose (desde el 03/12/2026). El primer año la licencia
 es del Ayuntamiento e incluye construir la app, recopilar el material y mantenerla todo el año.
 Los testimonios grabados se quedaron en la mitad (grabando con móvil) y lo que se les quitó pasó a la app y el panel.
 
