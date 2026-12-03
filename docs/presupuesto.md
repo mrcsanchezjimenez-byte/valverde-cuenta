@@ -8,6 +8,9 @@ Orientativo, 3 de diciembre de 2026. Importes en euros, **sin IVA**. La hoja con
 - Hora de trabajo: 20 € (bruto).
 - Mantenimiento: 2 h/semana. Arranque: 4 h/semana los 3 primeros meses.
 - Mejoras grandes: 20 h al año. Gastos fijos: 25 €/mes (servidor, dominio, copias, cuenta de Apple).
+- Relatos en vídeo: 10 en la primera tanda, 10 h cada uno (guion y entrevista 2 h, rodaje 3 h,
+  montaje y subtítulos 5 h); 4 nuevos al año desde el segundo año. Alojamiento de vídeo: 10 €/mes.
+- Placas: 10 en la primera tanda, a 40 € cada una.
 - Imprevistos: 15 % sobre el subtotal, para ir sobrados.
 
 ## Desglose
@@ -15,43 +18,67 @@ Orientativo, 3 de diciembre de 2026. Importes en euros, **sin IVA**. La hoja con
 | Concepto | Detalle | 2 años | 3 años |
 | --- | --- | ---: | ---: |
 | Construcción: desarrollo y adaptación a Valverde | 80 h | 1.600 | 1.600 |
-| Construcción: contenidos iniciales | 40 h | 800 | 800 |
+| Construcción: textos, fotos y documentación de los lugares | 40 h | 800 | 800 |
 | Construcción: publicación en tiendas y pruebas | 15 h | 300 | 300 |
 | Construcción: formación y alta de comercios y asociaciones | 15 h | 300 | 300 |
-| Revisión legal por gestoría | Una vez | 300 | 300 |
+| Revisión legal por gestoría | Privacidad, aviso legal, cesión de imagen y voz | 400 | 400 |
 | Alta en Google Play | Una vez | 25 | 25 |
-| Placas QR, primera tanda | 10 a 40 € | 400 | 400 |
 | Difusión del lanzamiento | Carteles y presentación | 300 | 300 |
+| Relatos: cámara | O un móvil de gama alta | 700 | 700 |
+| Relatos: micrófonos inalámbricos de solapa | | 250 | 250 |
+| Relatos: trípode, estabilizador y luces LED | | 250 | 250 |
+| Relatos: tarjetas y disco para los brutos | | 150 | 150 |
+| Relatos: rodaje y montaje de la primera tanda | 10 relatos de 10 h | 2.000 | 2.000 |
+| Relatos: desplazamientos, música con licencia y gastos menores | 20 € por relato | 200 | 200 |
+| Relatos nuevos | 4 al año desde el segundo año | 880 | 1.760 |
+| Alojamiento de vídeo | 10 €/mes | 240 | 360 |
+| Placas: diseño y maqueta | 8 h | 160 | 160 |
+| Placas: fabricación de la primera tanda | 10 a 40 € | 400 | 400 |
+| Placas: anclajes antirrobo y material de colocación | | 150 | 150 |
+| Placas: permisos (propietarios y Ayuntamiento) | 8 h | 160 | 160 |
+| Placas: colocación | 2 h por placa, dos personas | 400 | 400 |
+| Placas: revisión, limpieza y reposición | 4 h y 2 placas al año | 360 | 540 |
+| Seguro de responsabilidad civil | 180 €/año | 360 | 540 |
 | Arranque intensivo | 4 h/semana, 3 meses | 1.040 | 1.040 |
-| Mantenimiento | 2 h/semana el resto | 3.640 | 5.720 |
+| Mantenimiento de la app | 2 h/semana el resto | 3.640 | 5.720 |
 | Mejoras grandes | 20 h al año | 800 | 1.200 |
 | Gastos fijos | 25 €/mes | 600 | 900 |
-| **Subtotal** | | **10.105** | **12.885** |
-| Imprevistos | 15 % | 1.516 | 1.933 |
-| **Total del proyecto** | | **11.621** | **14.818** |
+| **Subtotal** | | **16.465** | **20.605** |
+| Imprevistos | 15 % | 2.470 | 3.091 |
+| **Total del proyecto** | | **18.935** | **23.696** |
 
 ## Cuánto pedimos
 
 | | 2 años | 3 años |
 | --- | ---: | ---: |
-| Ayuda si cubre el 80 % | 9.297 | 11.854 |
-| Lo que ponemos nosotros (20 %) | 2.324 | 2.964 |
-| Ayuda si cubre el 70 % | 8.135 | 10.372 |
-| Lo que ponemos nosotros (30 %) | 3.486 | 4.445 |
-| Presupuesto para que el 80 % lo cubra todo* | 14.526 | 18.522 |
-| Presupuesto para que el 70 % lo cubra todo* | 16.601 | 21.168 |
+| Ayuda si cubre el 80 % | 15.148 | 18.957 |
+| Lo que ponemos nosotros (20 %) | 3.787 | 4.739 |
+| Ayuda si cubre el 70 % | 13.254 | 16.587 |
+| Lo que ponemos nosotros (30 %) | 5.680 | 7.109 |
+| Presupuesto para que el 80 % lo cubra todo* | 23.668 | 29.620 |
+| Presupuesto para que el 70 % lo cubra todo* | 27.050 | 33.851 |
 
-\* Solo si se justifican gastos reales por ese importe (más horas, más placas…).
+\* Solo si se justifican gastos reales por ese importe.
 
 ## Después de la ayuda (años 3/4 en adelante)
 
-Mantenerla cuesta unos **198 €/mes (2.380 €/año)**: 2 h/semana más gastos fijos.
-Solo los gastos fijos, sin horas, son 25 €/mes (300 €/año).
+| | Al mes | Al año |
+| --- | ---: | ---: |
+| Mantener la app (2 h/semana, gastos fijos y vídeo) | 208 | 2.500 |
+| Relatos nuevos (4 al año) | 73 | 880 |
+| Placas: revisión, reposición y seguro | 30 | 360 |
+| **Total** | **312** | **3.740** |
+| Solo los gastos, sin horas | 58 | 700 |
 
 ## Ojo
 
 - Las horas son brutas: si facturamos como autónomos, el IVA (21 %) va aparte.
 - Una subvención se justifica con gastos reales: no se puede pedir más de lo que cuesta.
-- Un contrato menor es de hasta 15.000 € sin IVA y dura como mucho un año.
-- Las placas siguientes las paga quien las acoge o las apadrina (unos 40 € cada una).
+- Un contrato menor es de hasta 15.000 € sin IVA y dura como mucho un año: el total ya lo pasa,
+  así que por esa vía harían falta contratos anuales u otro procedimiento.
+- El equipo de grabación es una compra: algunas ayudas solo aceptan su amortización o el alquiler.
+  Si ya tenemos un móvil bueno, la cámara sobra.
+- Cada persona que sale en un relato firma la cesión de imagen y voz. Las placas en fachadas
+  necesitan el permiso del propietario; las de la calle, el del Ayuntamiento.
+- Las placas de después de la primera tanda las paga quien las acoge o las apadrina.
 - Confirmarlo con la secretaría del Ayuntamiento y con la gestoría antes de presentar nada.
