@@ -195,7 +195,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .fases li { padding: 24px; border-radius: 20px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); }
 .fases b { display: block; font: 700 21px var(--titulos); margin-top: 14px; }
 .fases small { display: block; color: #B9D3C3; font-size: 16px; margin-top: 6px; }
-.fase-check { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--oro); color: var(--primario-oscuro); font-weight: 800; font-size: 19px; }
+.fase-check { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgb(255 255 255 / .1); color: var(--oro); font-weight: 800; font-size: 22px; }
 .fase-siguiente { border-style: dashed !important; }
 .fase-siguiente .fase-check { background: transparent; color: var(--oro); border: 2px solid var(--oro); }
 
