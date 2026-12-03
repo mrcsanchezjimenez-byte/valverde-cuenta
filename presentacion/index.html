@@ -344,23 +344,34 @@
 
       <!-- 9 · El panel -->
       <section class="parte panel" id="panel" data-titulo="El panel">
-        <div class="ancho">
-          <div class="panel-cabecera">
-            <div>
-              <p class="antetitulo aparece">Detrás de la app</p>
-              <h2 class="aparece">Nada se publica <em>sin revisarse.</em></h2>
-            </div>
+        <div class="ancho panel-rejilla">
+          <div class="panel-texto">
+            <p class="antetitulo aparece">Detrás de la app</p>
+            <h2 class="aparece">Nada se publica <em>sin revisarse.</em></h2>
             <p class="entradilla aparece">
-              Las asociaciones envían sus actos y los vecinos sus recuerdos desde un panel sencillo, y cada cosa se revisa antes de salir.
-              Así la app es de fiar, neutral y sin propaganda.
+              Las asociaciones envían sus actos, los comercios llevan su ficha y los vecinos mandan sus recuerdos desde un panel sencillo.
+              Cada cosa se revisa antes de salir: la app es de fiar, neutral y sin propaganda.
             </p>
+            <div class="panel-pestanas aparece" role="tablist" aria-label="Pantallas del panel">
+              <button type="button" role="tab" aria-selected="true" data-pantalla="0"><b>Lo que espera revisión</b><small>El Ayuntamiento lo aprueba o lo devuelve</small></button>
+              <button type="button" role="tab" aria-selected="false" data-pantalla="1"><b>Una asociación publica sus actos</b><small>Y ve si ya están en la agenda</small></button>
+              <button type="button" role="tab" aria-selected="false" data-pantalla="2"><b>La memoria del pueblo</b><small>Testimonios, fotos, lugares y placas</small></button>
+              <button type="button" role="tab" aria-selected="false" data-pantalla="3"><b>Un comercio lleva su ficha</b><small>Sus ofertas, sus visitas y su plan</small></button>
+            </div>
           </div>
           <div class="portatil aparece">
-            <div class="portatil-pantalla"><img src="./capturas/panel.jpg" alt="El panel de gestión" loading="lazy" /></div>
+            <button type="button" class="portatil-pantalla" data-ampliar aria-label="Ver la pantalla del panel en grande">
+              <img class="activa" src="./capturas/panel.jpg" alt="El panel: lo que espera revisión" />
+              <img src="./capturas/panel-asociacion.jpg" alt="El panel de una asociación con sus eventos" loading="lazy" />
+              <img src="./capturas/panel-historias.jpg" alt="El panel: las historias de la memoria del pueblo" loading="lazy" />
+              <img src="./capturas/panel-comercio.jpg" alt="El panel de un comercio" loading="lazy" />
+              <span class="portatil-lupa" aria-hidden="true">Ver en grande</span>
+            </button>
             <div class="portatil-base"></div>
           </div>
         </div>
       </section>
+      <dialog class="ampliada" aria-label="Pantalla del panel en grande"><img alt="" /><button type="button" class="ampliada-cerrar" aria-label="Cerrar">×</button></dialog>
 
       <!-- 10 · El plan -->
       <section class="parte hecho" id="plan" data-titulo="El plan">

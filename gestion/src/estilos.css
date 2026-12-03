@@ -275,7 +275,7 @@ a.g-fila:active { transform: scale(.995); }
 .g-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .g-tres { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
 .g-form fieldset { border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 14px; background: var(--tarjeta); }
-.g-form legend { font: 700 16px var(--titulos); padding: 0 6px; }
+.g-form legend { float: left; width: 100%; padding: 0; margin: 0; font: 700 16px var(--titulos); } /* dentro de la caja y alineado con lo de debajo */
 .g-casilla { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; cursor: pointer; }
 .g-casilla input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--primario); flex: none; }
 .g-mapa { height: 300px; border-radius: 12px; border: 1.5px solid var(--borde); z-index: 0; }

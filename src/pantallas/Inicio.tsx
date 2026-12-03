@@ -121,13 +121,17 @@ export function Inicio() {
       {estado === 'cargando' && !destacados.length && <p className="suave">Cargando la agenda…</p>}
       {estado === 'sin-conexion' && <p className="suave">No hemos podido cargar la agenda. Comprueba la conexión.</p>}
       {estado === 'listo' && !destacados.length && <p className="suave">Aún no hay eventos en la agenda. ¡Vuelve pronto!</p>}
-      <div className="carrusel">
-        {destacados.map((e) => <TarjetaGrande key={e.id} evento={e} />)}
-        <Link to="/agenda" className="tarjeta-ver-todo">
-          <Icono n="agenda" tam={28} />
-          Ver toda la agenda
-        </Link>
-      </div>
+      {/* Solo cuando ya hay eventos: si «Ver toda la agenda» sale antes, el navegador se queda enganchado a ella
+          al llegar las tarjetas y el carrusel aparece desplazado hasta el final */}
+      {!!destacados.length && (
+        <div className="carrusel">
+          {destacados.map((e) => <TarjetaGrande key={e.id} evento={e} />)}
+          <Link to="/agenda" className="tarjeta-ver-todo">
+            <Icono n="agenda" tam={28} />
+            Ver toda la agenda
+          </Link>
+        </div>
+      )}
 
       <div className="chips chips-desplazables">
         {CATEGORIAS.map((c) => (

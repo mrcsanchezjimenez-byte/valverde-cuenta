@@ -38,6 +38,9 @@ const bajarA = (sel, margen = 90) => async (p) => {
   }, [sel, margen])
 }
 
+// SOLO=panel saca solo las del panel
+const SOLO_PANEL = process.env.SOLO === 'panel'
+if (!SOLO_PANEL) {
 await movil('inicio', '/', { antes: async (p) => { await p.click('.tarjeta-avisos-cerrar').catch(() => {}); await p.evaluate(() => document.querySelectorAll('.carrusel').forEach((c) => { c.scrollLeft = 0 })) } })
 await movil('agenda', '/agenda')
 await movil('evento', '/evento/cabalgata-de-reyes')
@@ -53,9 +56,10 @@ await movil('fin', '/yincana/fin', { estado: { 'vc.yincana': [1, 2, 3, 4, 5], 'v
 await movil('comercios', '/comercios')
 await movil('comercio', '/comercio/botos-la-horma-ejemplo')
 await movil('campana', '/campana')
+}
 
 async function panel(nombre, boton, despues) {
-  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5, locale: 'es-ES', timezoneId: 'Europe/Madrid' })
+  const ctx = await navegador.newContext({ viewport: { width: 1100, height: 688 }, deviceScaleFactor: 2, locale: 'es-ES', timezoneId: 'Europe/Madrid' })
   const p = await ctx.newPage()
   await p.goto(PANEL, { waitUntil: 'networkidle' })
   await p.click(`text=${boton}`)
@@ -67,7 +71,14 @@ async function panel(nombre, boton, despues) {
   await ctx.close()
   console.log('ok', nombre)
 }
-await panel('panel', 'Entrar como dirección', async (p) => { await p.fill('input', '123456'); await p.click('text=Comprobar'); await espera(1500) })
+// Más estrecho que un portátil de verdad para que en la presentación se lea bien
+const direccion = (ruta) => async (p) => {
+  await p.fill('input', '123456'); await p.click('text=Comprobar'); await espera(1500)
+  if (ruta) { await p.evaluate((r) => { location.hash = r }, ruta); await espera(1500) }
+}
+await panel('panel', 'Entrar como dirección', direccion())
+await panel('panel-historias', 'Entrar como dirección', direccion('#/historias'))
 await panel('panel-comercio', 'Entrar como comercio')
+await panel('panel-asociacion', 'Entrar como asociación')
 
 await navegador.close()

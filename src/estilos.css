@@ -354,7 +354,7 @@ img.miniatura { object-fit: cover; background: var(--superficie); }
 .contar select { height: 48px; padding: 0 14px; }
 .contar textarea:focus, .contar select:focus { outline: none; border-color: var(--primario); box-shadow: 0 0 0 4px rgb(30 91 67 / .12); }
 .contar fieldset { border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px 14px; margin: 0; display: flex; flex-direction: column; gap: 10px; background: var(--tarjeta); }
-.contar legend { font-weight: 700; padding: 0 6px; }
+.contar legend { float: left; width: 100%; padding: 0; margin: 0; font-weight: 700; } /* dentro de la caja y alineado con lo de debajo, no montado en el borde */
 .contar legend small { font-weight: 400; color: var(--suave); }
 .permisos { background: var(--oro-claro) !important; border-color: #F2DE9E !important; }
 .permisos .casilla { color: var(--tinta); }

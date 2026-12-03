@@ -99,7 +99,8 @@ todos('.aparece').forEach((el) => aparicion.observe(el))
 
 const ir = (i: number) => partes[Math.max(0, Math.min(partes.length - 1, i))].scrollIntoView({ behavior: 'smooth' })
 document.addEventListener('keydown', (e) => {
-  if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return
+  if (e.key === ' ' && e.target instanceof HTMLButtonElement) return
   if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
     e.preventDefault()
     ir(actual + 1)
@@ -272,4 +273,24 @@ for (const caja of todos<HTMLElement>('[data-parada]')) {
     const quedan = Math.max(2, 10 - Math.min(2, fallos.size) * 4)
     pista.innerHTML = `<span aria-hidden="true"></span><b>Casi… ahora valdría ${quedan} puntos</b>`
   }))
+}
+
+// El panel: varias pantallas en el portátil y verlas en grande
+{
+  const pestanas = todos<HTMLButtonElement>('.panel-pestanas [data-pantalla]')
+  const fotos = todos<HTMLImageElement>('.portatil-pantalla img')
+  const elegir = (n: number) => {
+    pestanas.forEach((b, i) => b.setAttribute('aria-selected', String(i === n)))
+    fotos.forEach((f, i) => f.classList.toggle('activa', i === n))
+  }
+  pestanas.forEach((b, i) => b.addEventListener('click', () => elegir(i)))
+  const dialogo = document.querySelector<HTMLDialogElement>('.ampliada')!
+  document.querySelector('[data-ampliar]')!.addEventListener('click', () => {
+    const activa = fotos.find((f) => f.classList.contains('activa')) ?? fotos[0]
+    const img = dialogo.querySelector('img')!
+    img.src = activa.currentSrc || activa.src
+    img.alt = activa.alt
+    dialogo.showModal()
+  })
+  dialogo.addEventListener('click', () => dialogo.close())
 }
