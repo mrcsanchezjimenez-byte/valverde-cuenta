@@ -165,7 +165,8 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .comercio { background: var(--superficie); }
 .publicos { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
 .publicos article { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--borde); box-shadow: 0 10px 24px -18px rgb(18 58 43 / .45); }
-.publicos span { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--oro-claro); font-size: 24px; }
+.publicos .ic { width: 48px; height: 48px; border-radius: 14px; }
+.publicos .ic svg { width: 33px; height: 33px; }
 .publicos b { font-size: 18px; }
 .publicos p { color: var(--suave); font-size: 16px; margin-top: 2px; }
 .destacados { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; }
@@ -289,4 +290,54 @@ h3 { font: 700 21px/1.25 var(--titulos); }
   .movil-lado { --w: 190px; }
   .pared { width: 100%; }
   .notas, .ejes, .fases { grid-template-columns: 1fr; }
+}
+
+/* ——— Lo que se puede tocar ——— */
+
+/* Inclinación suave que sigue al ratón: los móviles de la portada y la placa */
+[data-inclinar] { transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.placa[data-inclinar] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-1deg); box-shadow: 0 2px 0 #fff inset, calc(8px - var(--sx, 0px)) calc(14px - var(--sy, 0px)) 24px -8px rgb(0 0 0 / .3); }
+
+/* Pista debajo de un móvil que se puede usar */
+.pista-toque { position: absolute; top: calc(100% + 16px); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 14px 6px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--borde); box-shadow: 0 6px 18px rgb(23 33 29 / .08); font-size: 14px; font-weight: 650; color: var(--primario-oscuro); z-index: 4; }
+.pista-toque b { font-weight: inherit; }
+.pista-toque > span { width: 9px; height: 9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 0 rgb(212 162 60 / .6); animation: latido 1.8s ease-out infinite; }
+.pista-toque.hecho > span { background: var(--primario); animation: none; }
+.pista-toque button { font-weight: 700; color: var(--primario); text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+@keyframes latido { 70% { box-shadow: 0 0 0 9px rgb(212 162 60 / 0); } 100% { box-shadow: 0 0 0 0 rgb(212 162 60 / 0); } }
+
+/* Antes y hoy dentro del móvil: la foto de antes encima, recortada hasta donde esté la línea */
+.antes-hoy { --corte: 52; }
+.antes-hoy img { position: absolute; inset: 0; }
+.antes-hoy-antes { clip-path: inset(var(--y) calc(100% - var(--x) - var(--an) * var(--corte) / 100) calc(100% - var(--y) - var(--al)) var(--x)); }
+.antes-hoy-linea { position: absolute; top: var(--y); height: var(--al); left: calc(var(--x) + var(--an) * var(--corte) / 100); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / .25); pointer-events: none; }
+.antes-hoy-linea span { position: absolute; top: 50%; left: 50%; width: calc(var(--w) * .13); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l-4 5 4 5M15 7l4 5-4 5' fill='none' stroke='%23123A2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 62% no-repeat; box-shadow: 0 3px 10px rgb(0 0 0 / .25); }
+.antes-hoy-zona { position: absolute; left: var(--x); top: var(--y); width: var(--an); height: var(--al); margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: none; }
+.antes-hoy-zona::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 200px; }
+.antes-hoy-zona::-moz-range-thumb { width: 2px; height: 200px; border: 0; }
+.antes-hoy:has(.antes-hoy-zona:focus-visible) .antes-hoy-linea span { outline: 3px solid var(--oro); }
+
+/* Una parada de la yincana que se puede jugar */
+.parada-viva img { position: absolute; inset: 0; }
+.parada-opcion { position: absolute; border-radius: calc(var(--w) * .045); transition: box-shadow .2s ease; cursor: pointer; }
+.parada-opcion:hover, .parada-opcion:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--oro), 0 0 0 6px rgb(212 162 60 / .25); }
+.parada-viva.resuelta .parada-opcion { pointer-events: none; }
+.movil.mal { animation: no-es .38s ease; }
+@keyframes no-es { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.salto-puntos { position: absolute; z-index: 3; padding: 4px 10px; border-radius: 999px; background: var(--oro); color: #fff; font: 800 calc(var(--w) * .07) var(--texto); box-shadow: 0 6px 14px rgb(168 124 30 / .45); pointer-events: none; animation: salto 1.6s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes salto { 0% { opacity: 0; transform: translate(-50%, 0) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -30%) scale(1.08); } 70% { opacity: 1; transform: translate(-50%, -140%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -190%) scale(1); } }
+.chispa { position: absolute; z-index: 3; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; animation: chispa .9s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes chispa { from { transform: translate(-50%, -50%) rotate(0); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(220deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-inclinar] { transform: none !important; }
+  .pista-toque > span, .movil.mal { animation: none; }
+}
+
+/* En pantallas bajas (proyectores de 768 px) los móviles se encogen un poco para que quepa la pista de debajo */
+@media (max-height: 820px) {
+  .trio .movil { --w: min(220px, 23vh); }
+  .trio .movil-alto { --w: min(260px, 27vh); }
+  .trio-estrecho .movil { --w: min(200px, 21.5vh); }
+  .trio-estrecho .movil-alto { --w: min(240px, 25.5vh); }
 }

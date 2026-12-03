@@ -5,6 +5,7 @@ import './estilos.css'
 import qrcode from 'qrcode-generator'
 import { EVENTOS } from '../compartido/ejemplo.ts'
 import { INSTITUCION } from '../navegador/marca/index.ts'
+import ZONAS from './capturas/zonas.json'
 
 /**
  * Presentación de Valverde Vivo para enseñarla en una reunión: una página por partes,
@@ -114,3 +115,158 @@ boton.addEventListener('click', () => {
 document.addEventListener('fullscreenchange', () => {
   boton.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'
 })
+
+// ——— Lo que se puede tocar ———
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches
+const alVerse = (el: Element, hacer: () => void, umbral = 0.5) => {
+  const o = new IntersectionObserver((cambios) => {
+    if (!cambios.some((c) => c.isIntersecting)) return
+    o.disconnect()
+    hacer()
+  }, { threshold: umbral })
+  o.observe(el)
+}
+const zona = (el: HTMLElement, z: { x: number; y: number; an: number; al: number }) => {
+  el.style.left = `${z.x}%`
+  el.style.top = `${z.y}%`
+  el.style.width = `${z.an}%`
+  el.style.height = `${z.al}%`
+}
+const precargar = (...urls: string[]) => urls.forEach((u) => (new Image().src = u))
+
+// Inclinación suave de los móviles de la portada y de la placa, siguiendo al ratón por su parte
+if (!sinMovimiento) {
+  for (const el of todos<HTMLElement>('[data-inclinar]')) {
+    const parte = el.closest<HTMLElement>('.parte') ?? el
+    const max = el.classList.contains('placa') ? 9 : 6
+    parte.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const r = parte.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5
+      el.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`)
+      el.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`)
+      el.style.setProperty('--sx', `${(x * 16).toFixed(1)}px`)
+      el.style.setProperty('--sy', `${(y * 16).toFixed(1)}px`)
+    })
+    parte.addEventListener('pointerleave', () => ['--rx', '--ry', '--sx', '--sy'].forEach((v) => el.style.removeProperty(v)))
+  }
+}
+
+// El número de actos de Navidad cuenta hacia arriba al llegar
+for (const el of todos<HTMLElement>('[data-navidad-actos]')) {
+  if (sinMovimiento) break
+  const fin = EVENTOS.length
+  el.textContent = '0'
+  alVerse(el, () => {
+    const t0 = performance.now()
+    const paso = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1100)
+      el.textContent = String(Math.round(fin * (1 - (1 - k) ** 3)))
+      if (k < 1) requestAnimationFrame(paso)
+    }
+    requestAnimationFrame(paso)
+  })
+}
+
+// Memoria viva: la foto de antes y la de hoy, en el móvil, se deslizan para comparar
+for (const caja of todos<HTMLElement>('[data-antes-hoy]')) {
+  const z = ZONAS.antesAhora
+  Object.entries({ '--x': z.x, '--y': z.y, '--an': z.an, '--al': z.al }).forEach(([k, v]) => caja.style.setProperty(k, `${v}%`))
+  const control = caja.querySelector<HTMLInputElement>('.antes-hoy-zona')!
+  const poner = (v: number) => caja.style.setProperty('--corte', v.toFixed(1))
+  let tocado = false
+  control.addEventListener('input', () => {
+    tocado = true
+    poner(Number(control.value))
+  })
+  // Al llegar, la línea va y vuelve una vez para que se vea que se mueve
+  if (!sinMovimiento) {
+    alVerse(caja, () => setTimeout(() => {
+      const puntos = [52, 12, 88, 52]
+      const t0 = performance.now()
+      const dura = 2600
+      const paso = (t: number) => {
+        if (tocado) return
+        const k = Math.min(1, (t - t0) / dura) * (puntos.length - 1)
+        const i = Math.min(puntos.length - 2, Math.floor(k))
+        const f = k - i
+        const suave = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2
+        const v = puntos[i] + (puntos[i + 1] - puntos[i]) * suave
+        poner(v)
+        control.value = String(Math.round(v))
+        if (k < puntos.length - 1) requestAnimationFrame(paso)
+      }
+      requestAnimationFrame(paso)
+    }, 700), 0.6)
+  }
+}
+
+// Turismo: una parada de la yincana que se puede jugar, con sus puntos
+for (const caja of todos<HTMLElement>('[data-parada]')) {
+  const img = caja.querySelector('img')!
+  const botones = todos<HTMLButtonElement>('.parada-opcion', caja)
+  const movil = caja.parentElement!
+  const pista = movil.querySelector<HTMLElement>('.pista-toque')!
+  const textoPista = pista.innerHTML
+  const CORRECTA = 2
+  const ruta = (n: string) => `./capturas/parada-${n}.jpg`
+  botones.forEach((b, i) => zona(b, ZONAS.opciones[i]))
+  alVerse(caja, () => precargar(...['pregunta', 'mal-0', 'mal-1', 'bien-0', 'bien-1', 'bien-2'].map(ruta)), 0.1)
+
+  let fallos = new Set<number>()
+  const empezar = () => {
+    fallos = new Set()
+    img.src = ruta('pregunta')
+    caja.classList.remove('resuelta')
+    movil.classList.remove('mal')
+    pista.classList.remove('hecho')
+    pista.innerHTML = textoPista
+  }
+  const celebrar = (b: HTMLButtonElement, puntos: number) => {
+    const sitio = (el: HTMLElement, x: number, y: number) => {
+      el.style.left = `${x}%`
+      el.style.top = `${y}%`
+      caja.append(el)
+      el.addEventListener('animationend', () => el.remove())
+    }
+    const z = ZONAS.opciones[botones.indexOf(b)]
+    const salto = document.createElement('span')
+    salto.className = 'salto-puntos'
+    salto.textContent = `+${puntos}`
+    sitio(salto, z.x + z.an - 12, z.y - 1)
+    if (sinMovimiento) return
+    const colores = ['#1E5B43', '#D4A23C', '#A8322A', '#D4A23C', '#1E5B43']
+    for (let i = 0; i < 14; i++) {
+      const c = document.createElement('span')
+      c.className = 'chispa'
+      const ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4
+      const lejos = 30 + Math.random() * 40
+      c.style.setProperty('--dx', `${Math.cos(ang) * lejos}px`)
+      c.style.setProperty('--dy', `${Math.sin(ang) * lejos * 0.8}px`)
+      c.style.background = colores[i % colores.length]
+      sitio(c, z.x + z.an - 12, z.y + z.al / 2)
+    }
+  }
+  botones.forEach((b, i) => b.addEventListener('click', () => {
+    if (i === CORRECTA) {
+      const n = Math.min(2, fallos.size)
+      const puntos = Math.max(2, 10 - n * 4)
+      img.src = ruta(`bien-${n}`)
+      caja.classList.add('resuelta')
+      movil.classList.remove('mal')
+      celebrar(b, puntos)
+      pista.classList.add('hecho')
+      pista.innerHTML = `<span aria-hidden="true"></span><b>¡Correcto! +${puntos} puntos para el equipo</b><button type="button">Otra vez</button>`
+      pista.querySelector('button')!.addEventListener('click', empezar)
+      return
+    }
+    fallos.add(i)
+    img.src = ruta(`mal-${i}`)
+    movil.classList.remove('mal')
+    void movil.offsetWidth
+    movil.classList.add('mal')
+    const quedan = Math.max(2, 10 - Math.min(2, fallos.size) * 4)
+    pista.innerHTML = `<span aria-hidden="true"></span><b>Casi… ahora valdría ${quedan} puntos</b>`
+  }))
+}
