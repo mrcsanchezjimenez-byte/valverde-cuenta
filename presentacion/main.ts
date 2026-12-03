@@ -7,6 +7,9 @@ import { EVENTOS } from '../compartido/ejemplo.ts'
 import { INSTITUCION } from '../navegador/marca/index.ts'
 import ZONAS from './capturas/zonas.json'
 
+// Los estados de la parada de la yincana: así Vite los copia a la web aunque solo los pida el código
+const FOTOS_PARADA = import.meta.glob<string>('./capturas/parada-*.jpg', { eager: true, query: '?url', import: 'default' })
+
 /**
  * Presentación de Valverde Vivo para enseñarla en una reunión: una página por partes,
  * con pantallazos de la app y del panel. No hace falta pulsar nada: se avanza con las flechas,
@@ -210,7 +213,7 @@ for (const caja of todos<HTMLElement>('[data-parada]')) {
   const pista = movil.querySelector<HTMLElement>('.pista-toque')!
   const textoPista = pista.innerHTML
   const CORRECTA = 2
-  const ruta = (n: string) => `./capturas/parada-${n}.jpg`
+  const ruta = (n: string) => FOTOS_PARADA[`./capturas/parada-${n}.jpg`]
   botones.forEach((b, i) => zona(b, ZONAS.opciones[i]))
   alVerse(caja, () => precargar(...['pregunta', 'mal-0', 'mal-1', 'bien-0', 'bien-1', 'bien-2'].map(ruta)), 0.1)
 
