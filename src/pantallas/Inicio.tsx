@@ -7,7 +7,7 @@ import { TarjetaGrande } from '../componentes/TarjetasEvento'
 import { CATEGORIAS } from '../../compartido/categorias.ts'
 import { diaSemanaCorto, esProximosDias, fecha, hora } from '../datos/fechas'
 import type { Historia } from '../../compartido/tipos.ts'
-import { cargarCampana, cargarHistorias, MODO_DEMO, URL_GESTION, useAgenda } from '../datos/repositorio'
+import { CAPTURA, cargarCampana, cargarHistorias, MODO_DEMO, URL_GESTION, useAgenda } from '../datos/repositorio'
 import { BotonContar, TarjetaHistoria } from './Historias'
 import { TarjetaAvisos } from './Avisos'
 import { useAvisos } from '../nativo/avisos'
@@ -36,7 +36,7 @@ export function BannerYincana() {
       <div>
         <p className="banner-ante">Yincana cultural · Gratis</p>
         <h2>{!siguiente ? '¡Recorrido completado!' : empezada ? `Sigue por la parada ${siguiente.numero}` : 'Recorre el casco urbano'}</h2>
-        <p className="banner-datos">{PARADAS.length} paradas · {RUTA_MINUTOS} min · sin registro</p>
+        <p className="banner-datos">{PARADAS.length} paradas · {RUTA_MINUTOS} min · en familia o con amigos</p>
         <span className="banner-accion">{!siguiente ? 'Ver' : empezada ? 'Continuar' : 'Ver el recorrido'} <Icono n="adelante" tam={16} /></span>
       </div>
     </Link>
@@ -92,7 +92,7 @@ export function Inicio() {
       </header>
 
       <AvisoEjemplo>La agenda de Navidad es la del programa municipal; los relatos son de ejemplo.</AvisoEjemplo>
-      {MODO_DEMO && !EMBEBIDA && (
+      {MODO_DEMO && !EMBEBIDA && !CAPTURA && (
         <a className="publica-evento" href={URL_GESTION}>
           <b>Probar el panel de gestión →</b>
           <span>Entra como dirección o como asociación, aprueba eventos y míralos aquí después.</span>
@@ -156,7 +156,7 @@ export function Inicio() {
       )}
 
       <div className="titulo-seccion">
-        <h2>Historias de Valverde</h2>
+        <h2>Memoria viva</h2>
         <Link to="/historias">Ver todas <Icono n="adelante" tam={14} /></Link>
       </div>
       {historias.slice(0, 2).map((h) => <TarjetaHistoria key={h.slug} h={h} />)}

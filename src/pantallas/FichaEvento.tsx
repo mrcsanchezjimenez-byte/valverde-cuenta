@@ -3,7 +3,7 @@ import { Escena } from '../componentes/Escena'
 import { Icono } from '../componentes/Iconos'
 import { textoPrecio } from '../componentes/TarjetasEvento'
 import { fecha, fechaLarga, hora } from '../datos/fechas'
-import { MODO_DEMO, useEvento } from '../datos/repositorio'
+import { CAPTURA, MODO_DEMO, useEvento } from '../datos/repositorio'
 import { alternarGuardado, alternarSeguido, useGuardados, useSeguidos } from '../estado/almacen'
 import { AVISO_AGENDA } from '../../compartido/tipos.ts'
 import { Galeria } from '../componentes/Galeria'
@@ -60,7 +60,7 @@ export function FichaEvento() {
           <span className="etiqueta etiqueta-acento">{evento.organizador}</span>
           {evento.precio === null && !evento.consultarPrecio && <span className="etiqueta etiqueta-verde-solida">Gratis</span>}
           {evento.cancelado && <span className="etiqueta etiqueta-cancelado">Cancelado</span>}
-          {MODO_DEMO && <span className="etiqueta etiqueta-ejemplo">Evento de ejemplo</span>}
+          {MODO_DEMO && !CAPTURA && <span className="etiqueta etiqueta-ejemplo">Evento de ejemplo</span>}
         </div>
         <h1>{evento.titulo}</h1>
 

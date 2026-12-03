@@ -8,16 +8,9 @@ import { INSTITUCION } from '../navegador/marca/index.ts'
 
 /**
  * Presentación de Valverde Cuenta para enseñarla en una reunión: una página por partes,
- * con la app y el panel de verdad dentro de un móvil y un portátil (son la demostración,
- * con datos que solo se guardan en este navegador).
- *
- * Se mueve con las flechas, AvPág/RePág o la barra espaciadora, y tiene pantalla completa.
+ * con pantallazos de la app y del panel. No hace falta pulsar nada: se avanza con las flechas,
+ * AvPág/RePág o la barra espaciadora, y tiene pantalla completa.
  */
-
-/** La app está una carpeta por encima: /valverde-cuenta/ en GitHub Pages. */
-const APP = new URL('../', location.href).href
-const GESTION = (import.meta.env.VITE_URL_GESTION as string | undefined) ?? new URL('../gestion/', location.href).href
-const enApp = (ruta: string) => `${APP}#${ruta}`
 
 const todos = <T extends Element>(sel: string, raiz: ParentNode = document) => [...raiz.querySelectorAll<T>(sel)]
 
@@ -28,27 +21,6 @@ for (const img of todos<HTMLImageElement>('[data-logo]')) {
   if (INSTITUCION.esEjemplo) img.classList.add('logo-ejemplo')
 }
 for (const el of todos<HTMLElement>('[data-institucion]')) el.textContent = INSTITUCION.nombre
-for (const a of todos<HTMLAnchorElement>('[data-enlace-app]')) a.href = APP
-
-// ——— Pantallas vivas: la app y el panel, escalados para que quepan en el marco ———
-for (const f of todos<HTMLIFrameElement>('iframe[data-ruta]')) f.src = enApp(f.dataset.ruta!)
-for (const f of todos<HTMLIFrameElement>('iframe[data-gestion]')) f.src = GESTION
-
-const escalar = (el: HTMLElement) => el.style.setProperty('--k', String(el.clientWidth / Number(el.dataset.ancho)))
-const observador = new ResizeObserver((cambios) => cambios.forEach((c) => escalar(c.target as HTMLElement)))
-for (const el of todos<HTMLElement>('.pantalla-viva')) {
-  escalar(el)
-  observador.observe(el)
-}
-
-// ——— Recorrido: cada función lleva el móvil grande a su pantalla ———
-const movilRecorrido = document.querySelector<HTMLIFrameElement>('#movil-recorrido')!
-for (const b of todos<HTMLButtonElement>('.funcion')) {
-  b.addEventListener('click', () => {
-    todos('.funcion').forEach((x) => x.classList.toggle('activa', x === b))
-    movilRecorrido.src = enApp(b.dataset.ruta!)
-  })
-}
 
 // ——— La programación de Navidad, con lo más señalado ———
 const fechaDe = (s: string) => new Date(`${s}:00`)
@@ -63,31 +35,23 @@ poner('[data-navidad-hasta]', diaLargo(fechaDe(ordenados.reduce((u, e) => (e.ini
 
 const SENALADOS = ['encendido-alumbrado', 'casa-de-bernarda-alba', 'concierto-banda-municipal', 'zambomba', 'campanadas', 'heraldo-real', 'cabalgata-de-reyes']
 const lista = document.querySelector<HTMLOListElement>('[data-navidad-lista]')!
-const movilNavidad = document.querySelector<HTMLIFrameElement>('.navidad-movil iframe')!
 for (const id of SENALADOS) {
   const e = EVENTOS.find((x) => x.id === id)
   if (!e) continue
   const d = fechaDe(e.inicio)
   const li = document.createElement('li')
-  const b = document.createElement('button')
-  b.type = 'button'
-  b.className = 'destacado'
-  b.innerHTML = `<span class="taco"><small></small><b></b><small></small></span><span class="destacado-texto"><b></b><small></small></span>`
-  const [dia, num, mes] = todos<HTMLElement>('.taco > *', b)
+  li.className = 'destacado'
+  li.innerHTML = `<span class="taco"><small></small><b></b><small></small></span><span class="destacado-texto"><b></b><small></small></span>`
+  const [dia, num, mes] = todos<HTMLElement>('.taco > *', li)
   dia.textContent = DIAS[d.getDay()]
   num.textContent = String(d.getDate())
   mes.textContent = MESES[d.getMonth()].slice(0, 3)
-  b.querySelector('.destacado-texto b')!.textContent = e.titulo
-  b.querySelector('.destacado-texto small')!.textContent = `${e.inicio.slice(11, 16)} · ${e.lugar}`
-  b.addEventListener('click', () => {
-    todos('.destacado').forEach((x) => x.classList.toggle('activo', x === b))
-    movilNavidad.src = enApp(`/evento/${e.id}`)
-  })
-  li.append(b)
+  li.querySelector('.destacado-texto b')!.textContent = e.titulo
+  li.querySelector('.destacado-texto small')!.textContent = `${e.inicio.slice(11, 16)} · ${e.lugar}`
   lista.append(li)
 }
 
-// ——— Códigos QR: la placa de ejemplo y la app ———
+// ——— Código QR de la placa de ejemplo ———
 function qr(el: HTMLElement, texto: string) {
   const q = qrcode(0, 'M')
   q.addData(texto)
@@ -97,8 +61,7 @@ function qr(el: HTMLElement, texto: string) {
   for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) if (q.isDark(f, c)) d += `M${c} ${f}h1v1h-1z`
   el.innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#123A2B"/></svg>`
 }
-qr(document.querySelector('#qr-placa')!, enApp('/lugar/mercado-municipal?qr=1'))
-qr(document.querySelector('#qr-app')!, APP)
+qr(document.querySelector('#qr-placa')!, 'Valverde Cuenta · Parroquia de Nuestra Señora del Reposo')
 
 // ——— Partes: puntos de la barra, aparición suave y teclas ———
 const partes = todos<HTMLElement>('.parte')

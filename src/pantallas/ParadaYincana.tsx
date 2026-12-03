@@ -3,13 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Escena } from '../componentes/Escena'
 import { Icono } from '../componentes/Iconos'
 import { obtenerParada, PARADAS } from '../datos/yincana'
-import { completarParada, useCompletadas } from '../estado/almacen'
+import { completarParada, fallarParada, puntosParada, useCompletadas, useFallos } from '../estado/almacen'
 import { abrirIndicaciones } from '../nativo'
 
 export function ParadaYincana() {
   const { numero = '' } = useParams()
   const navegar = useNavigate()
   const completadas = useCompletadas()
+  const fallos = useFallos()
   const parada = obtenerParada(Number(numero))
   const [elegida, setElegida] = useState<number | null>(null)
 
@@ -26,10 +27,12 @@ export function ParadaYincana() {
   const marcada = elegida ?? (hecha ? parada.correcta : null)
   const acierto = marcada === parada.correcta
   const siguiente = obtenerParada(parada.numero + 1)
+  const puntos = completadas.reduce((s, n) => s + puntosParada(fallos[n]), 0)
 
   function responder(indice: number) {
     setElegida(indice)
     if (indice === parada!.correcta) completarParada(parada!.numero)
+    else fallarParada(parada!.numero)
   }
 
   return (
@@ -37,7 +40,7 @@ export function ParadaYincana() {
       <header className="parada-cabecera">
         <button className="boton-redondo" onClick={() => navegar('/yincana')} aria-label="Volver al recorrido"><Icono n="atras" tam={20} /></button>
         <b>Parada {parada.numero} de {PARADAS.length}</b>
-        <span className="hueco" />
+        <span className="marcador-puntos" aria-label={`${puntos} puntos`}>{puntos} <small>pts</small></span>
       </header>
 
       <div className="progreso" aria-hidden="true">
@@ -79,7 +82,7 @@ export function ParadaYincana() {
           {marcada !== null && !acierto && <p className="respuesta-mal">Casi. Vuelve a leer el relato y prueba otra vez.</p>}
           {acierto && (
             <div className="respuesta-bien">
-              <p><b>¡Correcto!</b> {siguiente ? <>Pista para la siguiente parada: <b>{parada.pistaSiguiente}</b></> : 'Has llegado al final del recorrido.'}</p>
+              <p><b>¡Correcto! +{puntosParada(fallos[parada.numero])} puntos.</b> {siguiente ? <>Pista para la siguiente parada: <b>{parada.pistaSiguiente}</b></> : 'Has llegado al final del recorrido.'}</p>
               <Link className="boton boton-primario boton-ancho boton-grande" to={siguiente ? `/yincana/${siguiente.numero}` : '/yincana/fin'}>
                 {siguiente ? `Ir a la parada ${siguiente.numero}` : 'Terminar el recorrido'} <Icono n="adelante" tam={18} />
               </Link>

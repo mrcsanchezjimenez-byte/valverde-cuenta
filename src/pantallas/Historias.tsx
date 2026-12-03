@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import type { Historia, Lugar } from '../../compartido/tipos.ts'
+import type { Historia, Lugar, TipoEscena } from '../../compartido/tipos.ts'
+import { AntesAhora } from '../componentes/AntesAhora'
 import { Escena } from '../componentes/Escena'
 import { Galeria } from '../componentes/Galeria'
 import { Icono } from '../componentes/Iconos'
-import { cargarHistorias, cargarLugar, cargarLugares } from '../datos/repositorio'
+import { CAPTURA, cargarHistorias, cargarLugar, cargarLugares, MODO_DEMO } from '../datos/repositorio'
 import { descubrirLugar, useLugaresDescubiertos } from '../estado/almacen'
 import { abrirIndicaciones, compartir } from '../nativo'
 
@@ -64,10 +65,10 @@ export function Historias() {
   return (
     <div className="pantalla">
       <header>
-        <p className="antetitulo">La memoria del pueblo</p>
-        <h1>Historias de <em>Valverde</em></h1>
+        <p className="antetitulo">Etnografía de Valverde</p>
+        <h1>Memoria <em>viva</em></h1>
       </header>
-      <p className="entradilla">Lo que cuentan los vecinos sobre calles, oficios y fiestas. Busca las placas con código QR por el pueblo.</p>
+      <p className="entradilla">Fotos antiguas del mismo sitio que ves hoy y la voz de los vecinos que lo vivieron: calles, oficios y fiestas. Busca las placas con código QR por el pueblo.</p>
       <BotonContar />
 
       {total > 0 && (
@@ -86,7 +87,7 @@ export function Historias() {
         </>
       )}
 
-      <div className="titulo-seccion"><h2>Últimas historias</h2></div>
+      <div className="titulo-seccion"><h2>Últimos testimonios</h2></div>
       {historias.cargando && !historias.datos && <p className="suave">Cargando…</p>}
       {historias.error && <p className="suave">{historias.error}</p>}
       {historias.datos && !historias.datos.length && <p className="suave">Aún no hay historias publicadas. ¡Sé quien cuente la primera!</p>}
@@ -152,6 +153,11 @@ export function FichaHistoria() {
   )
 }
 
+/** Ilustración de cada lugar de ejemplo, mientras no estén las fotos de antes y de hoy. */
+const ESCENA_LUGAR: Record<string, TipoEscena> = {
+  'ermita-de-la-trinidad': 'ermita', 'parroquia-del-reposo': 'iglesia', 'mercado-municipal': 'comercio', 'plaza-de-san-pedro': 'calle', 'casa-direccion': 'casa',
+}
+
 /** Página a la que lleva el QR de una placa. */
 export function LugarHistorias() {
   const { slug = '' } = useParams()
@@ -177,6 +183,10 @@ export function LugarHistorias() {
         <h1>{l.nombre}</h1>
         {l.direccion && <p className="suave"><Icono n="pin" tam={14} /> {l.direccion}</p>}
       </header>
+      {MODO_DEMO && (
+        <AntesAhora escena={ESCENA_LUGAR[l.slug] ?? 'calle'} cuando="Hacia 1950"
+          pie={CAPTURA ? 'Desliza para ver cómo era este mismo sitio.' : 'Desliza para ver cómo era. Ilustración de ejemplo: aquí irá la foto antigua.'} />
+      )}
       {l.descripcion && <p className="entradilla">{l.descripcion}</p>}
       <button className="boton boton-suave" onClick={() => abrirIndicaciones(l.lat, l.lng)}><Icono n="pin" tam={18} /> Cómo llegar</button>
       <div className="titulo-seccion"><h2>{l.historias.length === 1 ? '1 historia' : `${l.historias.length} historias`} de este lugar</h2></div>

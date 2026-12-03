@@ -1,5 +1,28 @@
 # Presupuesto de Valverde Cuenta
 
+## Propuesta al Ayuntamiento: primer año (13.637 €, sin IVA)
+
+Es lo que sale en la presentación, discreto, en la parte «La propuesta». El primer año la licencia
+es del Ayuntamiento e incluye construir la app, recopilar el material y mantenerla todo el año.
+
+| Partida | Qué hay detrás (a 20 €/h) | Importe |
+| --- | --- | ---: |
+| Diseño y desarrollo de la app (Android, iPhone y web) y del panel | 180 h | 3.600 |
+| Memoria viva: fotos antiguas, digitalización, documentación y textos | 60 h + 300 € de escaneado y copias | 1.500 |
+| Testimonios grabados: entrevistas, rodaje, montaje y subtítulos, con los medios | 100 h + 1.000 € de equipo + 150 € de desplazamientos y música | 3.150 |
+| Yincana: recorrido, contenidos y preguntas, también para colegios | 30 h + 100 € de material | 700 |
+| Placas QR: diseño, fabricación, permisos y colocación de las 10 primeras | 36 h + 580 € de placas y anclajes | 1.300 |
+| Puesta en marcha: tiendas, textos legales, formación y difusión | 20 h + 400 € gestoría + 25 € Google Play + 275 € difusión | 1.100 |
+| Mantenimiento, servidor y actualizaciones del primer año | 104 h + unos 17 €/mes de servicios | 2.287 |
+| **Total del primer año** | 530 h | **13.637** |
+
+Después del primer año, dos caminos: un contrato menor de mantenimiento cada año, o que lo sostengan
+los comercios que se anuncian, para ahorrarle ese coste al Ayuntamiento.
+
+## Cálculo interno a 2 y 3 años
+
+Lo que sigue es el cálculo de partida, con margen, que sirvió para fijar la cifra.
+
 Orientativo, 3 de diciembre de 2026. Importes en euros, **sin IVA**. La hoja con las fórmulas
 (se cambian los supuestos y se recalcula todo): https://claude.ai/artifact/9onyaMzkh681siyc7MnD2H
 

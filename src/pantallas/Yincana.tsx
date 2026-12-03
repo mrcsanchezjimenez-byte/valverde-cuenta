@@ -3,13 +3,16 @@ import { AvisoEjemplo } from '../componentes/Avisos'
 import { Icono } from '../componentes/Iconos'
 import { MapaBase, marcaParada, type Marca } from '../componentes/MapaBase'
 import { PARADAS, RUTA_METROS, RUTA_MINUTOS } from '../datos/yincana'
-import { useCompletadas } from '../estado/almacen'
+import { ponerEquipo, puntosParada, PUNTOS_MAXIMOS_PARADA, useCompletadas, useEquipo, useFallos } from '../estado/almacen'
 import { textoDistancia } from '../nativo'
 
 export function Yincana() {
   const completadas = useCompletadas()
   const siguiente = PARADAS.find((p) => !completadas.includes(p.numero))
   const empezada = completadas.length > 0
+  const equipo = useEquipo()
+  const fallos = useFallos()
+  const puntos = completadas.reduce((s, n) => s + puntosParada(fallos[n]), 0)
 
   const marcas: Marca[] = PARADAS.map((p) => ({
     id: String(p.numero), lat: p.lat, lng: p.lng, ancho: 34, alto: 34,
@@ -24,6 +27,19 @@ export function Yincana() {
         <h1>Recorre el casco urbano</h1>
       </header>
 
+      <div className="reto-equipo">
+        <span className="reto-icono"><Icono n="yincana" tam={22} /></span>
+        {empezada ? (
+          <div><b>{equipo || 'Tu equipo'}: {puntos} puntos</b><small>De {PARADAS.length * PUNTOS_MAXIMOS_PARADA} posibles. Cada acierto a la primera suma {PUNTOS_MAXIMOS_PARADA}.</small></div>
+        ) : (
+          <label className="reto-campo">
+            <b>En familia o con amigos: ¿quién hace más puntos?</b>
+            <small>Cada acierto a la primera suma {PUNTOS_MAXIMOS_PARADA}. Al final, retad a otro grupo.</small>
+            <input value={equipo} onChange={(e) => ponerEquipo(e.target.value)} placeholder="Nombre del equipo" maxLength={40} />
+          </label>
+        )}
+      </div>
+
       <div className="mapa-yincana">
         <MapaBase marcas={marcas} conRuta ajustar={PARADAS.map((p) => [p.lat, p.lng])} />
       </div>
@@ -32,7 +48,7 @@ export function Yincana() {
         <li><b>{PARADAS.length}</b> paradas</li>
         <li><b>{textoDistancia(RUTA_METROS)}</b> a pie</li>
         <li><b>{RUTA_MINUTOS} min</b> aprox.</li>
-        <li><b>Gratis</b> sin registro</li>
+        <li><b>{PARADAS.length * PUNTOS_MAXIMOS_PARADA}</b> puntos</li>
       </ul>
 
       <Link className="boton boton-primario boton-ancho boton-grande" to={siguiente ? `/yincana/${siguiente.numero}` : '/yincana/fin'}>
@@ -40,7 +56,7 @@ export function Yincana() {
         <Icono n="adelante" tam={18} />
       </Link>
 
-      <p className="entradilla">En cada parada lees un relato de un vecino y respondes una pregunta. Si aciertas, te damos la pista para llegar a la siguiente.</p>
+      <p className="entradilla">En cada parada escuchas el testimonio de un vecino y respondéis una pregunta. Si acertáis, sumáis puntos y os damos la pista para llegar a la siguiente. Gratis y sin registro.</p>
 
       <AvisoEjemplo>Paradas propuestas, relatos y voces de ejemplo.</AvisoEjemplo>
 

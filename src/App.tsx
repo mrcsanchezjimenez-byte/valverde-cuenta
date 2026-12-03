@@ -24,7 +24,7 @@ const PESTANAS: { a: string; texto: string; icono: NombreIcono }[] = [
   { a: '/agenda', texto: 'Agenda', icono: 'agenda' },
   { a: '/yincana', texto: 'Yincana', icono: 'yincana' },
   { a: '/comercios', texto: 'Comercios', icono: 'tienda' },
-  { a: '/historias', texto: 'Historias', icono: 'historias' },
+  { a: '/historias', texto: 'Memoria', icono: 'historias' },
 ]
 
 function Contenido() {

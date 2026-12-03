@@ -35,7 +35,26 @@ export function completarParada(numero: number) {
   const actual = completadas.obtener()
   if (!actual.includes(numero)) completadas.poner([...actual, numero])
 }
-export const reiniciarYincana = () => completadas.poner([])
+/** Fallos por parada: cada acierto a la primera vale más puntos. */
+const fallos = crearAlmacen<Record<number, number>>('vc.yincana.fallos', {})
+export const useFallos = fallos.useValor
+export function fallarParada(numero: number) {
+  if (completadas.obtener().includes(numero)) return
+  const actual = fallos.obtener()
+  fallos.poner({ ...actual, [numero]: (actual[numero] ?? 0) + 1 })
+}
+/** Puntos de una parada: 10 a la primera, 6 a la segunda y 2 después. */
+export const puntosParada = (numFallos = 0) => Math.max(2, 10 - numFallos * 4)
+export const PUNTOS_MAXIMOS_PARADA = 10
+
+const equipo = crearAlmacen<string>('vc.yincana.equipo', '')
+export const useEquipo = equipo.useValor
+export const ponerEquipo = (nombre: string) => equipo.poner(nombre.trim().slice(0, 40))
+
+export function reiniciarYincana() {
+  completadas.poner([])
+  fallos.poner({})
+}
 
 /** Inscripciones hechas desde este móvil (con su código secreto para consultarlas o cancelarlas). */
 export interface InscripcionGuardada {

@@ -12,6 +12,8 @@ import type { Evento } from './tipos'
  * - Demostración (VITE_DEMO=1, la versión de GitHub Pages): usa los eventos de ejemplo, sin servidor.
  */
 export const MODO_DEMO = import.meta.env.VITE_DEMO === '1'
+/** Con ?captura en la dirección, la demo se ve limpia para hacer pantallazos (sin avisos de prueba). */
+export const CAPTURA = MODO_DEMO && typeof location !== 'undefined' && new URLSearchParams(location.search).has('captura')
 /** En local el propio Vite reenvía /api al servidor. En la app nativa será la dirección pública. */
 const API = import.meta.env.VITE_API ?? ''
 /** Panel donde las entidades publican sus eventos. */

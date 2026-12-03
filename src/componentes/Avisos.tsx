@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MODO_DEMO } from '../datos/repositorio'
+import { CAPTURA, MODO_DEMO } from '../datos/repositorio'
 
 /** Mensaje breve sobre la barra inferior. Se lanza con avisar() desde el puente nativo. */
 export function Avisos() {
@@ -22,6 +22,6 @@ export function Avisos() {
 
 /** Solo en la versión de demostración, que usa datos de ejemplo. */
 export function AvisoEjemplo({ children }: { children: string }) {
-  if (!MODO_DEMO) return null
+  if (!MODO_DEMO || CAPTURA) return null
   return <p className="aviso-ejemplo"><strong>Versión de prueba.</strong> {children}</p>
 }
