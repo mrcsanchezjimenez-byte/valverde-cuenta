@@ -20,7 +20,7 @@ function Marco({ titulo, children, ancho }: { titulo: string; children: ReactNod
             <span>{INSTITUCION.nombre}</span>
           </div>
         )}
-        <p className="g-antetitulo">Valverde Cuenta · Gestión</p>
+        <p className="g-antetitulo">Valverde Vivo · Gestión</p>
         <h1>{titulo}</h1>
         {children}
       </div>
@@ -85,7 +85,7 @@ export function Codigo() {
   }
   return (
     <Marco titulo="Código de verificación">
-      <p className="g-suave">Abre la aplicación de autenticación del móvil y escribe el código de 6 cifras de Valverde Cuenta.</p>
+      <p className="g-suave">Abre la aplicación de autenticación del móvil y escribe el código de 6 cifras de Valverde Vivo.</p>
       <PistaCodigoDemo />
       <form className="g-form" onSubmit={enviar}>
         <input className="g-codigo" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6}

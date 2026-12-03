@@ -174,7 +174,7 @@ export async function restaurarCopia(fichero: string, destino: string, clave: Bu
   comprobarClave(clave)
   if (existsSync(destino)) throw new Error(`La carpeta ${destino} ya existe: restaura siempre en una carpeta nueva.`)
   const tam = statSync(fichero).size
-  if (tam < CABECERA + ETIQUETA) throw new Error('Esto no es una copia de Valverde Cuenta.')
+  if (tam < CABECERA + ETIQUETA) throw new Error('Esto no es una copia de Valverde Vivo.')
   const fd = openSync(fichero, 'r')
   const cab = Buffer.alloc(CABECERA)
   const etiqueta = Buffer.alloc(ETIQUETA)
@@ -184,7 +184,7 @@ export async function restaurarCopia(fichero: string, destino: string, clave: Bu
   } finally {
     closeSync(fd)
   }
-  if (!cab.subarray(0, MAGIA.length).equals(MAGIA)) throw new Error('Esto no es una copia de Valverde Cuenta.')
+  if (!cab.subarray(0, MAGIA.length).equals(MAGIA)) throw new Error('Esto no es una copia de Valverde Vivo.')
   const descifrador = createDecipheriv('aes-256-gcm', clave, cab.subarray(MAGIA.length))
   descifrador.setAuthTag(etiqueta)
   const parcial = `${destino}.parcial-${randomBytes(3).toString('hex')}`

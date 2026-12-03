@@ -452,4 +452,8 @@ export const MIGRACIONES: string[] = [
   CREATE INDEX cola_pendientes ON cola_avisos(estado, programado);
   CREATE INDEX cola_suscripcion ON cola_avisos(suscripcion_id, estado, enviado);
   `,
+
+  /* Nuevo nombre: Valverde Vivo (03/12/2026) */ `
+  UPDATE entidades SET nombre = 'Valverde Vivo' WHERE interna = 1 AND nombre = 'Valverde Cuenta';
+  `,
 ]

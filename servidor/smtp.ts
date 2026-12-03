@@ -3,7 +3,7 @@
  * Scaleway, el del hosting…). Siempre cifrado: TLS directo (puerto 465) o STARTTLS (587).
  *
  *   VC_SMTP_HOST, VC_SMTP_PUERTO (465), VC_SMTP_USUARIO, VC_SMTP_CLAVE
- *   VC_CORREO_DE="Valverde Cuenta <avisos@el-dominio.es>"
+ *   VC_CORREO_DE="Valverde Vivo <avisos@el-dominio.es>"
  */
 import { randomBytes } from 'node:crypto'
 import { connect as conectarTcp, type Socket } from 'node:net'

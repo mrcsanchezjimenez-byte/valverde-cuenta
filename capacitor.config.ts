@@ -9,7 +9,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
  */
 const config: CapacitorConfig = {
   appId: 'es.valverdecuenta.app',
-  appName: 'Valverde Cuenta',
+  appName: 'Valverde Vivo',
   webDir: 'dist-nativa',
   // Colores de fondo mientras carga, iguales que la app.
   backgroundColor: '#FFFFFF',

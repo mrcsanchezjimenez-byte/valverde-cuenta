@@ -198,7 +198,7 @@ cuenta.post('/alta', async (c) => {
   const yaExiste = uno('SELECT 1 FROM usuarios WHERE email = ?', d.email)
   if (yaExiste) {
     // No se dice si el correo ya existe: se avisa a ese correo y se responde igual que siempre.
-    await enviarCorreo({ para: d.email, asunto: 'Intento de alta en Valverde Cuenta',
+    await enviarCorreo({ para: d.email, asunto: 'Intento de alta en Valverde Vivo',
       texto: `Alguien ha intentado dar de alta una entidad con este correo, que ya tiene cuenta.\nSi has sido tú y no recuerdas la contraseña: ${enlaceGestion('/olvide')}` })
     return c.json({ ok: true })
   }
@@ -213,7 +213,7 @@ cuenta.post('/alta', async (c) => {
   })
   anotar(c, usuarioId, 'alta_entidad', `entidad:${d.cif}`, d.nombre)
   await enviarCorreo({
-    para: d.email, asunto: 'Confirma tu correo · Valverde Cuenta',
+    para: d.email, asunto: 'Confirma tu correo · Valverde Vivo',
     texto: `Hola, ${d.personaContacto}:\n\nPara terminar el alta de «${d.nombre}», confirma tu correo en este enlace (vale 48 horas):\n${enlaceGestion(`/verificar?t=${crearFicha(usuarioId, 'verificar', 48)}`)}\n\nDespués revisaremos los datos de la entidad y os avisaremos.`,
   })
   return c.json({ ok: true })
@@ -239,7 +239,7 @@ cuenta.post('/olvide', async (c) => {
   const u = uno<{ id: number; email_verificado: number; activo: number }>('SELECT id, email_verificado, activo FROM usuarios WHERE email = ?', datos.email)
   if (u?.activo) {
     await enviarCorreo({
-      para: datos.email, asunto: 'Cambiar la contraseña · Valverde Cuenta',
+      para: datos.email, asunto: 'Cambiar la contraseña · Valverde Vivo',
       texto: `Para poner una contraseña nueva, entra en este enlace (vale 1 hora):\n${enlacePonerClave(u.id, 1)}\n\nSi no lo has pedido tú, ignora este correo: tu contraseña sigue igual.`,
     })
     anotar(c, u.id, 'clave_pedida')

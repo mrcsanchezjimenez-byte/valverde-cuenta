@@ -25,7 +25,7 @@ VC_SMTP_HOST=
 VC_SMTP_PUERTO=465
 VC_SMTP_USUARIO=
 VC_SMTP_CLAVE=
-VC_CORREO_DE=Valverde Cuenta <avisos@ejemplo.es>
+VC_CORREO_DE=Valverde Vivo <avisos@ejemplo.es>
 
 # Avisos en el navegador. Se generan una vez y NO se cambian nunca:
 #   VC_PRUEBAS=1 node -e "import('./servidor/config.ts').then(m => console.log(m.nuevasClavesVapid()))"

@@ -123,7 +123,7 @@ export const CUENTAS_DEMO = {
 }
 
 const CLAVE = 'vc.demo'
-const VERSION = 8
+const VERSION = 9
 const ahora = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 
 /** Fecha local (AAAA-MM-DDTHH:mm) dentro de `dias` días, a la hora indicada. */
@@ -149,7 +149,7 @@ const MUNICIPIOS: Omit<Municipio, 'distanciaKm'>[] = [
 function sembrar(): AlmacenDemo {
   const t = ahora()
   const entidades: EntidadDemo[] = [
-    { id: 1, nombre: 'Valverde Cuenta', tipo: 'otra', cif: null, municipioId: 1, personaContacto: '', telefono: '', web: '', estado: 'verificada', motivo: null, nota: '', interna: true, creado: t, revisado: t },
+    { id: 1, nombre: 'Valverde Vivo', tipo: 'otra', cif: null, municipioId: 1, personaContacto: '', telefono: '', web: '', estado: 'verificada', motivo: null, nota: '', interna: true, creado: t, revisado: t },
     { id: 2, nombre: 'Peña Cultural El Boto', tipo: 'pena', cif: 'G21000018', municipioId: 1, personaContacto: 'Juan Pérez', telefono: '600000000', web: '', estado: 'verificada', motivo: null, nota: 'Entidad de prueba de la demostración.', interna: false, creado: t, revisado: t },
     { id: 3, nombre: 'AMPA Colegio Las Moreras', tipo: 'ampa', cif: 'G21000026', municipioId: 1, personaContacto: 'Rosa Gil', telefono: '600000001', web: '', estado: 'pendiente', motivo: null, nota: '', interna: false, creado: t, revisado: null },
     { id: 4, nombre: 'Club de Senderismo Andévalo', tipo: 'club', cif: 'G21000034', municipioId: 3, personaContacto: 'Luis Domínguez', telefono: '600000002', web: '', estado: 'verificada', motivo: null, nota: '', interna: false, creado: t, revisado: t },

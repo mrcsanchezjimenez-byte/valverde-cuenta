@@ -107,13 +107,13 @@ test('el correo sale por SMTP con autenticación y el texto bien codificado', as
   })
   await new Promise<void>((ok) => servidor.listen(0, '127.0.0.1', ok))
   const puerto = (servidor.address() as { port: number }).port
-  await enviarSmtp({ host: '127.0.0.1', puerto, usuario: 'avisos', clave: 'secreta', de: 'Valverde Cuenta <avisos@ejemplo.es>', seguridad: 'ninguna' },
-    'pilar@ejemplo.es', 'Evento publicado · Valverde Cuenta', 'Hola,\n.\nUna línea con punto y tildes: ñandú.')
+  await enviarSmtp({ host: '127.0.0.1', puerto, usuario: 'avisos', clave: 'secreta', de: 'Valverde Vivo <avisos@ejemplo.es>', seguridad: 'ninguna' },
+    'pilar@ejemplo.es', 'Evento publicado · Valverde Vivo', 'Hola,\n.\nUna línea con punto y tildes: ñandú.')
   servidor.close()
   assert.ok(recibido.includes('MAIL FROM:<avisos@ejemplo.es>'))
   assert.ok(recibido.includes('RCPT TO:<pilar@ejemplo.es>'))
   const asunto = recibido.find((l) => l.startsWith('Subject: '))!
-  assert.equal(Buffer.from(asunto.match(/=\?UTF-8\?B\?(.+)\?=/)![1], 'base64').toString(), 'Evento publicado · Valverde Cuenta')
+  assert.equal(Buffer.from(asunto.match(/=\?UTF-8\?B\?(.+)\?=/)![1], 'base64').toString(), 'Evento publicado · Valverde Vivo')
   const cuerpo = recibido.slice(recibido.indexOf('') + 1, recibido.indexOf('.')).join('')
   assert.equal(Buffer.from(cuerpo, 'base64').toString(), 'Hola,\r\n.\r\nUna línea con punto y tildes: ñandú.')
   void uno

@@ -2,7 +2,7 @@
 # El servidor de Node, con un usuario propio y sin permisos para tocar nada más que sus datos.
 
 [Unit]
-Description=Valverde Cuenta (servidor)
+Description=Valverde Vivo (servidor)
 After=network-online.target
 Wants=network-online.target
 

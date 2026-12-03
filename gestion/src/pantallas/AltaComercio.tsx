@@ -31,7 +31,7 @@ export function AltaComercio() {
   return (
     <div className="g-acceso">
       <div className="g-acceso-caja ancha">
-        <p className="g-antetitulo">Valverde Cuenta · Comercios</p>
+        <p className="g-antetitulo">Valverde Vivo · Comercios</p>
         <h1>Tu comercio en la guía</h1>
         {hecho ? (
           <>

@@ -2,7 +2,7 @@
 # Todos los días a las 4:15, después de la copia de las 3:00.
 
 [Unit]
-Description=Valverde Cuenta: subir las copias fuera cada día
+Description=Valverde Vivo: subir las copias fuera cada día
 
 [Timer]
 OnCalendar=*-*-* 04:15:00

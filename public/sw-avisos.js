@@ -10,7 +10,7 @@ self.addEventListener('push', (evento) => {
     m = {}
   }
   const ruta = typeof m.ruta === 'string' && m.ruta.startsWith('/') ? m.ruta : '/'
-  evento.waitUntil(self.registration.showNotification(m.titulo || 'Valverde Cuenta', {
+  evento.waitUntil(self.registration.showNotification(m.titulo || 'Valverde Vivo', {
     body: m.cuerpo || '',
     icon: 'iconos/icono-192.png',
     badge: 'iconos/insignia-96.png',

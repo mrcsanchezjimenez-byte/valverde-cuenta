@@ -120,7 +120,7 @@ historiasPublico.post('/historias', async (c) => {
   await avisarDireccion('Historia nueva por revisar', `Ha llegado «${f.datos.titulo}».`)
   if (f.datos.contactoEmail) {
     await enviarCorreo({
-      para: f.datos.contactoEmail, asunto: 'Hemos recibido tu historia · Valverde Cuenta',
+      para: f.datos.contactoEmail, asunto: 'Hemos recibido tu historia · Valverde Vivo',
       texto: `¡Gracias por compartir «${f.datos.titulo}»!\n\nLa leeremos con calma antes de publicarla y te escribiremos si tenemos alguna duda.\nSi en algún momento quieres que la retiremos, contesta a este correo.`,
     })
   }
@@ -197,8 +197,8 @@ async function cambiarEstado(c: C, desde: EstadoHistoria[], hasta: EstadoHistori
 historiasDireccion.post('/historias/:id/publicar', async (c) => {
   const h = await cambiarEstado(c, ['pendiente', 'retirada', 'rechazada'], 'publicada', 'historia_publicada', null)
   if (h.contacto_email && h.origen === 'web') {
-    await enviarCorreo({ para: h.contacto_email, asunto: 'Tu historia ya está publicada · Valverde Cuenta',
-      texto: `«${h.titulo}» ya se puede leer en Valverde Cuenta. ¡Gracias por ayudar a guardar la memoria del pueblo!` })
+    await enviarCorreo({ para: h.contacto_email, asunto: 'Tu historia ya está publicada · Valverde Vivo',
+      texto: `«${h.titulo}» ya se puede leer en Valverde Vivo. ¡Gracias por ayudar a guardar la memoria del pueblo!` })
   }
   return c.json({ ok: true, avisado: h.contacto_email ? h.contacto_nombre || h.contacto_email : undefined })
 })

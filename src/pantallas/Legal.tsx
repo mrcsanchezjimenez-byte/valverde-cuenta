@@ -58,7 +58,7 @@ export function Legal() {
 
       <Bloque icono="inicio" titulo="Quién está detrás">
         <p>
-          {TITULAR ?? 'Valverde Cuenta es un proyecto independiente de Valverde del Camino.'} No depende de ningún partido ni sindicato,
+          {TITULAR ?? 'Valverde Vivo es un proyecto independiente de Valverde del Camino.'} No depende de ningún partido ni sindicato,
           y no publica propaganda política ni sindical.
         </p>
       </Bloque>

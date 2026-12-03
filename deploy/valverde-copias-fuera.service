@@ -4,7 +4,7 @@
 # (un «remote» llamado «copias-fuera», por ejemplo un almacenamiento S3 europeo).
 
 [Unit]
-Description=Valverde Cuenta: subir las copias fuera del servidor
+Description=Valverde Vivo: subir las copias fuera del servidor
 After=network-online.target
 Wants=network-online.target
 

@@ -508,7 +508,7 @@ export function Placa() {
         <h2 className="g-placa-nombre">{l.nombre}</h2>
         <div className="g-placa-qr" ref={qr}><Qr texto={l.urlQr} tam={260} /></div>
         <p className="g-placa-invita">Escanea con la cámara del móvil<br />y descubre las historias de este lugar</p>
-        <p className="g-placa-marca">Valverde <em>Cuenta</em></p>
+        <p className="g-placa-marca">Valverde <em>Vivo</em></p>
       </article>
     </section>
   )

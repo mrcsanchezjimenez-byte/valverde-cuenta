@@ -7,7 +7,7 @@ import { EVENTOS } from '../compartido/ejemplo.ts'
 import { INSTITUCION } from '../navegador/marca/index.ts'
 
 /**
- * Presentación de Valverde Cuenta para enseñarla en una reunión: una página por partes,
+ * Presentación de Valverde Vivo para enseñarla en una reunión: una página por partes,
  * con pantallazos de la app y del panel. No hace falta pulsar nada: se avanza con las flechas,
  * AvPág/RePág o la barra espaciadora, y tiene pantalla completa.
  */
@@ -61,7 +61,7 @@ function qr(el: HTMLElement, texto: string) {
   for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) if (q.isDark(f, c)) d += `M${c} ${f}h1v1h-1z`
   el.innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#123A2B"/></svg>`
 }
-qr(document.querySelector('#qr-placa')!, 'Valverde Cuenta · Parroquia de Nuestra Señora del Reposo')
+qr(document.querySelector('#qr-placa')!, 'Valverde Vivo · Parroquia de Nuestra Señora del Reposo')
 
 // ——— Partes: puntos de la barra, aparición suave y teclas ———
 const partes = todos<HTMLElement>('.parte')

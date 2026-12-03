@@ -287,7 +287,7 @@ export async function avisarComercio(comercioId: number, tipo: 'bien' | 'mal' | 
   ejecutar('INSERT INTO avisos_comercio (comercio_id, tipo, titulo, texto) VALUES (?, ?, ?, ?)', comercioId, tipo, titulo, texto)
   const gente = varios<{ email: string; nombre: string }>('SELECT email, nombre FROM usuarios WHERE comercio_id = ? AND activo = 1', comercioId)
   await Promise.all(gente.map((u) => enviarCorreo({
-    para: u.email, asunto: `${titulo} · Valverde Cuenta`,
+    para: u.email, asunto: `${titulo} · Valverde Vivo`,
     texto: `Hola, ${u.nombre}:\n\n${texto}\n\nPanel de tu comercio: ${enlaceGestion('/')}`,
   })))
   return uno<{ nombre: string }>('SELECT nombre FROM comercios WHERE id = ?', comercioId)?.nombre ?? ''

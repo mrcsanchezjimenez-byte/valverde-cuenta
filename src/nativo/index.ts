@@ -95,7 +95,7 @@ const plegar = (linea: string) => linea.match(/.{1,70}/g)!.join('\r\n ')
 export function textoCalendario(e: Evento, ahora = new Date()) {
   const sello = ahora.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Valverde Cuenta//Agenda//ES', 'BEGIN:VEVENT',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Valverde Vivo//Agenda//ES', 'BEGIN:VEVENT',
     `UID:${e.id}@valverde-cuenta`, `DTSTAMP:${sello}`, `DTSTART:${fechaIcs(e.inicio)}`, `DTEND:${fechaIcs(e.fin)}`,
     `SUMMARY:${escaparIcs(e.titulo)}`, `LOCATION:${escaparIcs(`${e.lugar}, ${e.municipio}`)}`,
     `DESCRIPTION:${escaparIcs(e.descripcion)}`,

@@ -27,7 +27,7 @@ export interface EstadoAvisos {
   guardados: boolean
   /** «Este finde en Valverde», los viernes por la mañana. */
   finde: boolean
-  /** Avisos importantes de Valverde Cuenta (pocos: un evento suspendido, un cambio de recorrido…). */
+  /** Avisos importantes de Valverde Vivo (pocos: un evento suspendido, un cambio de recorrido…). */
   importantes: boolean
   /** Recordatorio 2 horas antes de tus planes (solo en la app nativa: no necesita servidor). */
   recordatorios: boolean
@@ -81,7 +81,7 @@ export function disponibilidad(): Disponibilidad {
   }
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     if (esIphone() && !esInstalada()) {
-      return { ok: false, motivo: 'En iPhone, primero añade Valverde Cuenta a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde ahí.' }
+      return { ok: false, motivo: 'En iPhone, primero añade Valverde Vivo a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrela desde ahí.' }
     }
     return { ok: false, motivo: 'Este navegador no admite avisos. Prueba con Chrome, Firefox, Edge o Safari al día.' }
   }
@@ -138,7 +138,7 @@ async function dispositivoNativo(pedirPermiso: boolean): Promise<Dispositivo | n
     return null
   }
   if (plataforma === 'android') {
-    await PushNotifications.createChannel({ id: 'avisos', name: 'Avisos de Valverde Cuenta', description: 'Planes nuevos, cambios y lo importante', importance: 3 })
+    await PushNotifications.createChannel({ id: 'avisos', name: 'Avisos de Valverde Vivo', description: 'Planes nuevos, cambios y lo importante', importance: 3 })
   }
   const oyentes: { remove: () => Promise<void> }[] = []
   const token = await new Promise<string>((resolver, rechazar) => {

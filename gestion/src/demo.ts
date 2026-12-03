@@ -141,7 +141,7 @@ ruta('POST', '/cuenta/salir', (a) => {
 ruta('POST', '/cuenta/2fa/preparar', (a) => {
   const u = yo(a, { aMedias: true })
   const secreto = 'DEMODEMODEMODEMODEMODEMODEMODEMO'
-  return { secreto, uri: `otpauth://totp/${encodeURIComponent(`Valverde Cuenta (demo):${u.email}`)}?secret=${secreto}&issuer=Valverde%20Cuenta%20demo` }
+  return { secreto, uri: `otpauth://totp/${encodeURIComponent(`Valverde Vivo (demo):${u.email}`)}?secret=${secreto}&issuer=Valverde%20Vivo%20demo` }
 })
 
 ruta('POST', '/cuenta/2fa/activar', (a, _, c) => {

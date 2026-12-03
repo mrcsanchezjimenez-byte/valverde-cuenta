@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Valverde Cuenta: secretos y datos que nunca van al repositorio
+# Valverde Vivo: secretos y datos que nunca van al repositorio
 .env
 .env.*
 servidor/datos/

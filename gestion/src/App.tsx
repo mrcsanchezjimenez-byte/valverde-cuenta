@@ -72,7 +72,7 @@ function Armazon({ enlaces, children }: { enlaces: Enlace[]; children: ReactNode
         <div className="g-cabecera-dentro">
           <Link to="/" className="g-marca-menu">
             {INSTITUCION.visible && <img src={INSTITUCION.logo} alt={INSTITUCION.nombre} />}
-            <span>Valverde <em>Cuenta</em></span>
+            <span>Valverde <em>Vivo</em></span>
           </Link>
           <nav className="g-nav g-nav-arriba" aria-label="Secciones">{secciones}</nav>
           <NavLink to="/cuenta" className="g-yo" aria-label="Mi cuenta">

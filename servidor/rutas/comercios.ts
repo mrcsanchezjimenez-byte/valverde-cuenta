@@ -126,7 +126,7 @@ altaComercio.post('/alta-comercio', async (c) => {
   if (uno('SELECT 1 FROM comercios WHERE nif = ?', d.nif)) throw fallo(409, 'Este comercio ya está dado de alta. Si no sabes quién lo hizo, escríbenos.')
   const hash = await cifrarClave(d.clave)
   if (uno('SELECT 1 FROM usuarios WHERE email = ?', d.email)) {
-    await enviarCorreo({ para: d.email, asunto: 'Intento de alta en Valverde Cuenta',
+    await enviarCorreo({ para: d.email, asunto: 'Intento de alta en Valverde Vivo',
       texto: `Alguien ha intentado dar de alta un comercio con este correo, que ya tiene cuenta.\nSi has sido tú y no recuerdas la contraseña: ${enlaceGestion('/olvide')}` })
     return c.json({ ok: true })
   }
@@ -143,7 +143,7 @@ altaComercio.post('/alta-comercio', async (c) => {
   const ficha = fichaAleatoria()
   ejecutar("INSERT INTO fichas (hash, usuario_id, tipo, caduca) VALUES (?, ?, 'verificar', ?)", huella(ficha), usuarioId, new Date(Date.now() + 48 * 3600_000).toISOString())
   await enviarCorreo({
-    para: d.email, asunto: 'Confirma tu correo · Valverde Cuenta',
+    para: d.email, asunto: 'Confirma tu correo · Valverde Vivo',
     texto: `Hola, ${d.personaContacto}:\n\nPara terminar el alta de «${d.nombre}» en la guía de comercios, confirma tu correo (vale 48 horas):\n${enlaceGestion(`/verificar?t=${ficha}`)}\n\nDespués revisaremos los datos y publicaremos tu ficha básica, que es gratis.`,
   })
   await avisarDireccion('Comercio nuevo por verificar', `«${d.nombre}» ha pedido entrar en la guía.`)
@@ -287,8 +287,8 @@ async function invitar(comercioId: number, correo: string, nombre: string) {
   const u = ejecutar("INSERT INTO usuarios (email, nombre, rol, comercio_id, email_verificado) VALUES (?, ?, 'comercio', ?, 1)", correo, nombre, comercioId)
   const enlace = enlacePonerClave(Number(u.lastInsertRowid), 72)
   await enviarCorreo({
-    para: correo, asunto: 'Tu comercio ya está en Valverde Cuenta',
-    texto: `Hola, ${nombre}:\n\nHemos dado de alta tu comercio en la guía de Valverde Cuenta. Para entrar en tu panel y completar tu ficha, pon tu contraseña aquí (vale 3 días):\n${enlace}`,
+    para: correo, asunto: 'Tu comercio ya está en Valverde Vivo',
+    texto: `Hola, ${nombre}:\n\nHemos dado de alta tu comercio en la guía de Valverde Vivo. Para entrar en tu panel y completar tu ficha, pon tu contraseña aquí (vale 3 días):\n${enlace}`,
   })
 }
 

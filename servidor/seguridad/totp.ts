@@ -68,4 +68,4 @@ export function comprobarCodigo(secreto: string, entrada: string, ultimoPaso: nu
 }
 
 export const uriAlta = (secreto: string, email: string) =>
-  `otpauth://totp/${encodeURIComponent(`Valverde Cuenta:${email}`)}?secret=${secreto}&issuer=${encodeURIComponent('Valverde Cuenta')}&algorithm=SHA1&digits=6&period=30`
+  `otpauth://totp/${encodeURIComponent(`Valverde Vivo:${email}`)}?secret=${secreto}&issuer=${encodeURIComponent('Valverde Vivo')}&algorithm=SHA1&digits=6&period=30`

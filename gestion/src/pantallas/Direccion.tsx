@@ -414,7 +414,7 @@ export function NuevoEventoDireccion() {
               <label className="g-campo g-campo-ancho">
                 <span className="g-etiqueta">A nombre de</span>
                 <select value={elegida.id} onChange={(ev) => setEntidadId(Number(ev.target.value))}>
-                  {verificadas.map((x) => <option key={x.id} value={x.id}>{x.interna ? 'Valverde Cuenta (escribo yo quién organiza)' : x.nombre}</option>)}
+                  {verificadas.map((x) => <option key={x.id} value={x.id}>{x.interna ? 'Valverde Vivo (escribo yo quién organiza)' : x.nombre}</option>)}
                 </select>
               </label>
             </div>

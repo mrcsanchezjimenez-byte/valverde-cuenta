@@ -47,7 +47,7 @@ setInterval(avisos, 60_000).unref()
 
 const app = crearApp()
 serve({ fetch: app.fetch, port: config.puerto, hostname: config.produccion ? '0.0.0.0' : '127.0.0.1' }, (info) => {
-  console.log(`Servidor de Valverde Cuenta en http://localhost:${info.port}`)
+  console.log(`Servidor de Valverde Vivo en http://localhost:${info.port}`)
   const equipo = uno<{ n: number }>("SELECT COUNT(*) AS n FROM usuarios WHERE rol = 'direccion'")?.n ?? 0
   if (!equipo) console.log('Aún no hay cuentas de dirección. Crea la primera con: npm run admin -- crear-direccion correo@ejemplo.es "Nombre"')
 })

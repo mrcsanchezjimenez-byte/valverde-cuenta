@@ -1,5 +1,5 @@
 /**
- * Logo de la institución que acompaña a Valverde Cuenta (el Ayuntamiento, si se suma).
+ * Logo de la institución que acompaña a Valverde Vivo (el Ayuntamiento, si se suma).
  *
  * Para poner el logo de verdad basta con dejar el archivo en esta carpeta con el nombre
  * `logo-institucion` y su extensión (.svg, .png, .webp o .jpg). No hay que tocar código:

@@ -36,7 +36,7 @@ type TipoAviso = 'bien' | 'mal' | 'info'
 /** Avisa a la entidad por los dos caminos: correo y aviso dentro de su panel. Devuelve su nombre para confirmarlo. */
 async function escribirAEntidad(entidadId: number, asunto: string, texto: string, tipo: TipoAviso = 'info', eventoId: number | null = null) {
   ejecutar('INSERT INTO avisos (entidad_id, tipo, titulo, texto, evento_id) VALUES (?, ?, ?, ?, ?)',
-    entidadId, tipo, asunto.replace(/ · Valverde Cuenta$/, ''), texto, eventoId)
+    entidadId, tipo, asunto.replace(/ · Valverde Vivo$/, ''), texto, eventoId)
   await Promise.all(correoEntidad(entidadId).map((u) =>
     enviarCorreo({ para: u.email, asunto, texto: `Hola, ${u.nombre}:\n\n${texto}\n\nPanel de vuestra entidad: ${enlaceGestion('/')}` })))
   return uno<{ nombre: string }>('SELECT nombre FROM entidades WHERE id = ?', entidadId)?.nombre ?? ''
@@ -155,7 +155,7 @@ direccion.post('/eventos/:id/aprobar', async (c) => {
   cambiarEstado(f.id, 'publicado', { revisor: c.get('usuario').id })
   anotar(c, c.get('usuario').id, 'evento_publicado', `evento:${f.id}`, f.titulo)
   avisarEventoNuevo(f.id)
-  const avisado = await escribirAEntidad(f.entidad_id, 'Evento publicado · Valverde Cuenta', `«${f.titulo}» ya está en la agenda. ¡Gracias!`, 'bien', f.id)
+  const avisado = await escribirAEntidad(f.entidad_id, 'Evento publicado · Valverde Vivo', `«${f.titulo}» ya está en la agenda. ¡Gracias!`, 'bien', f.id)
   return c.json({ ok: true, avisado })
 })
 
@@ -165,7 +165,7 @@ direccion.post('/eventos/:id/rechazar', async (c) => {
   if (f.estado !== 'pendiente') throw fallo(409, 'Este evento no está pendiente de revisión.')
   cambiarEstado(f.id, 'rechazado', { motivo: m, revisor: c.get('usuario').id })
   anotar(c, c.get('usuario').id, 'evento_rechazado', `evento:${f.id}`, m)
-  const avisado = await escribirAEntidad(f.entidad_id, 'Evento no publicado · Valverde Cuenta',
+  const avisado = await escribirAEntidad(f.entidad_id, 'Evento no publicado · Valverde Vivo',
     `No hemos publicado «${f.titulo}» por este motivo:\n\n${m}\n\nPodéis corregirlo y volver a enviarlo desde el panel.`, 'mal', f.id)
   return c.json({ ok: true, avisado })
 })
@@ -180,7 +180,7 @@ direccion.post('/eventos/:id/aprobar-cambios', async (c) => {
   })
   anotar(c, c.get('usuario').id, 'cambios_aprobados', `evento:${f.id}`, cambios.titulo)
   avisarCambioEvento(f.id, 'cambios', f)
-  const avisado = await escribirAEntidad(f.entidad_id, 'Cambios publicados · Valverde Cuenta', `Los cambios en «${cambios.titulo}» ya se ven en la agenda.`, 'bien', f.id)
+  const avisado = await escribirAEntidad(f.entidad_id, 'Cambios publicados · Valverde Vivo', `Los cambios en «${cambios.titulo}» ya se ven en la agenda.`, 'bien', f.id)
   return c.json({ ok: true, avisado })
 })
 
@@ -190,7 +190,7 @@ direccion.post('/eventos/:id/rechazar-cambios', async (c) => {
   if (!f.cambios) throw fallo(409, 'No hay cambios pendientes en este evento.')
   ejecutar('UPDATE eventos SET cambios = NULL, motivo = ? WHERE id = ?', m, f.id)
   anotar(c, c.get('usuario').id, 'cambios_rechazados', `evento:${f.id}`, m)
-  const avisado = await escribirAEntidad(f.entidad_id, 'Cambios no publicados · Valverde Cuenta',
+  const avisado = await escribirAEntidad(f.entidad_id, 'Cambios no publicados · Valverde Vivo',
     `No hemos aplicado los cambios en «${f.titulo}» por este motivo:\n\n${m}\n\nEl evento sigue publicado como estaba.`, 'mal', f.id)
   return c.json({ ok: true, avisado })
 })
@@ -204,7 +204,7 @@ direccion.post('/eventos/:id/retirar', async (c) => {
   ejecutar('UPDATE eventos SET cambios = NULL WHERE id = ?', f.id)
   anotar(c, c.get('usuario').id, 'evento_retirado', `evento:${f.id}`, m)
   if (f.estado === 'publicado') avisarCambioEvento(f.id, 'retirado')
-  const avisado = await escribirAEntidad(f.entidad_id, 'Evento retirado · Valverde Cuenta', `Hemos retirado «${f.titulo}» de la agenda por este motivo:\n\n${m}`, 'mal', f.id)
+  const avisado = await escribirAEntidad(f.entidad_id, 'Evento retirado · Valverde Vivo', `Hemos retirado «${f.titulo}» de la agenda por este motivo:\n\n${m}`, 'mal', f.id)
   return c.json({ ok: true, avisado })
 })
 
@@ -246,21 +246,21 @@ async function cambiarEntidad(c: C, estado: EstadoEntidad, accion: string, desde
 
 direccion.post('/entidades/:id/verificar', async (c) => {
   const e = await cambiarEntidad(c, 'verificada', 'entidad_verificada', ['pendiente', 'rechazada'], null)
-  const avisado = await escribirAEntidad(e.id, 'Entidad verificada · Valverde Cuenta', `«${e.nombre}» ya puede publicar en la agenda. Cada evento lo revisaremos antes de que salga.`, 'bien')
+  const avisado = await escribirAEntidad(e.id, 'Entidad verificada · Valverde Vivo', `«${e.nombre}» ya puede publicar en la agenda. Cada evento lo revisaremos antes de que salga.`, 'bien')
   return c.json({ ok: true, avisado })
 })
 
 direccion.post('/entidades/:id/rechazar', async (c) => {
   const { motivo: m } = await leer(c, motivo)
   const e = await cambiarEntidad(c, 'rechazada', 'entidad_rechazada', ['pendiente'], m)
-  const avisado = await escribirAEntidad(e.id, 'Alta no aceptada · Valverde Cuenta', `No hemos podido dar de alta «${e.nombre}» por este motivo:\n\n${m}`, 'mal')
+  const avisado = await escribirAEntidad(e.id, 'Alta no aceptada · Valverde Vivo', `No hemos podido dar de alta «${e.nombre}» por este motivo:\n\n${m}`, 'mal')
   return c.json({ ok: true, avisado })
 })
 
 direccion.post('/entidades/:id/suspender', async (c) => {
   const { motivo: m } = await leer(c, motivo)
   const e = await cambiarEntidad(c, 'suspendida', 'entidad_suspendida', ['verificada'], m)
-  const avisado = await escribirAEntidad(e.id, 'Cuenta suspendida · Valverde Cuenta', `Hemos suspendido la cuenta de «${e.nombre}» por este motivo:\n\n${m}`, 'mal')
+  const avisado = await escribirAEntidad(e.id, 'Cuenta suspendida · Valverde Vivo', `Hemos suspendido la cuenta de «${e.nombre}» por este motivo:\n\n${m}`, 'mal')
   return c.json({ ok: true, avisado })
 })
 
@@ -341,7 +341,7 @@ direccion.post('/fotos/revisar', async (c) => {
   let avisado = ''
   for (const [entidadId, r] of porEntidad) {
     const partes = [r.si && `${r.si === 1 ? 'Se ha publicado 1 foto' : `Se han publicado ${r.si} fotos`}`, r.no && `${r.no === 1 ? '1 no' : `${r.no} no`} (no cumplían las normas o no se veían bien)`]
-    avisado = await escribirAEntidad(entidadId, 'Fotos revisadas · Valverde Cuenta', `Hemos revisado las fotos de «${r.titulo}». ${partes.filter(Boolean).join(' y ')}.`, r.no && !r.si ? 'mal' : 'bien', r.eventoId)
+    avisado = await escribirAEntidad(entidadId, 'Fotos revisadas · Valverde Vivo', `Hemos revisado las fotos de «${r.titulo}». ${partes.filter(Boolean).join(' y ')}.`, r.no && !r.si ? 'mal' : 'bien', r.eventoId)
   }
   return c.json({ ok: true, avisado })
 })

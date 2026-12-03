@@ -40,7 +40,7 @@ export function HojaCompartir({ alCerrar }: { alCerrar: () => void }) {
           <rect x="-2" y="-2" width={modulos.n + 4} height={modulos.n + 4} fill="#fff" />
           <path d={modulos.d} fill="#17211D" />
         </svg>
-        <button className="boton boton-primario boton-ancho" onClick={() => compartir('Valverde Cuenta', 'Qué hacer en Valverde del Camino', '/')}>
+        <button className="boton boton-primario boton-ancho" onClick={() => compartir('Valverde Vivo', 'Qué hacer en Valverde del Camino', '/')}>
           <Icono n="compartir" tam={18} /> Compartir enlace
         </button>
         {instalador && (

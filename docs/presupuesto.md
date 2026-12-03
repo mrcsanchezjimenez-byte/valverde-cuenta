@@ -1,4 +1,4 @@
-# Presupuesto de Valverde Cuenta
+# Presupuesto de Valverde Vivo
 
 ## Propuesta al Ayuntamiento: primer año (13.637 €, IVA incluido)
 
@@ -19,8 +19,9 @@ Los testimonios grabados se quedaron en la mitad (grabando con móvil) y lo que 
 | IVA (21 %) | | 2.366,75 |
 | **Total del primer año** | | **13.637,00** |
 
-Después del primer año, dos caminos: un contrato menor de mantenimiento cada año, o que lo sostengan
-los comercios que se anuncian, para ahorrarle ese coste al Ayuntamiento.
+Después del primer año, dos caminos: ampliar el contrato año a año a cambio del mantenimiento mensual
+(unos 1.890 € al año más IVA, la partida de mantenimiento de arriba), o que lo sostengan los comercios
+que se anuncian, para ahorrarle ese coste al Ayuntamiento.
 
 ## Cálculo interno a 2 y 3 años
 

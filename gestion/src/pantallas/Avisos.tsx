@@ -47,7 +47,7 @@ function Vista({ titulo, cuerpo }: { titulo: string; cuerpo: string }) {
     <div className="g-aviso-movil" aria-label="Así se verá en el móvil">
       <span className="g-aviso-movil-icono" aria-hidden="true"><Icono n="campana" tam={16} /></span>
       <span>
-        <small>Valverde Cuenta · ahora</small>
+        <small>Valverde Vivo · ahora</small>
         <b>{titulo || 'Título del aviso'}</b>
         <span>{cuerpo || 'El texto que verá la gente en el móvil.'}</span>
       </span>

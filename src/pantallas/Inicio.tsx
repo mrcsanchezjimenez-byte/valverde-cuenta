@@ -78,7 +78,7 @@ export function Inicio() {
           {INSTITUCION.visible && <img className="logo-institucion" src={INSTITUCION.logo} alt={INSTITUCION.nombre} />}
           <div>
             <p className="antetitulo">Valverde del Camino</p>
-            <h1>Valverde <em>Cuenta</em></h1>
+            <h1>Valverde <em>Vivo</em></h1>
           </div>
         </div>
         <div className="botones-cabecera">

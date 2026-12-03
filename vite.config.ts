@@ -25,8 +25,8 @@ export default defineConfig(({ mode }) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.svg', 'iconos/apple-touch-icon.png'],
         manifest: {
-          name: 'Valverde Cuenta',
-          short_name: 'Valverde Cuenta',
+          name: 'Valverde Vivo',
+          short_name: 'Valverde Vivo',
           description: 'La agenda cultural de Valverde del Camino y su yincana por el casco urbano.',
           lang: 'es',
           start_url: './',
