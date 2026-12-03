@@ -40,7 +40,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 h1 { font: 700 28px/1.15 var(--titulos); letter-spacing: -.01em; }
-h1 em { font-style: normal; color: var(--primario); padding-bottom: 7px; background: var(--ola) left bottom / 24px 8px repeat-x; }
+h1 em { font-style: normal; color: var(--primario); padding-bottom: 7px; background: var(--ola) left bottom .12em / 24px 8px repeat-x; }
 
 /* Armazón: una columna de móvil, también en ordenador */
 .app { height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--fondo); }

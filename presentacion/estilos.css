@@ -25,7 +25,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-snap-type: y proximity; scroll-behavior: smooth; scroll-padding-top: var(--barra); }
+/* Cada parte ocupa la pantalla entera y su relleno de arriba ya deja sitio a la barra: al pasar con las flechas
+   la parte queda justo en su sitio, con lo de dentro centrado en el hueco que deja la barra */
+html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 body { margin: 0; background: var(--fondo); color: var(--tinta); font: 18px/1.5 var(--texto); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
@@ -65,7 +67,7 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .barra-acciones { display: flex; gap: 10px; }
 
 /* Cada parte ocupa la pantalla */
-.parte { min-height: 100vh; padding: calc(var(--barra) + 48px) 6vw 56px; display: flex; align-items: center; scroll-snap-align: start; position: relative; overflow: hidden; }
+.parte { min-height: 100vh; padding: calc(var(--barra) + 32px) 6vw 32px; display: flex; align-items: center; scroll-snap-align: start; position: relative; overflow: hidden; }
 .ancho { width: 100%; max-width: 1240px; margin: 0 auto; }
 
 /* Aparición suave al llegar a cada parte */
@@ -367,4 +369,30 @@ h3 { font: 700 21px/1.25 var(--titulos); }
   .panel-pestanas button { padding: 8px 14px; }
   .panel-pestanas small { display: none; }
   .panel .entradilla { font-size: 16px; }
+}
+
+/* Pantallas bajas (portátiles de 864 px, proyectores de 768 px): la portada, la agenda y la propuesta,
+   más compactas para que cada parte quepa entera al pasar con las flechas */
+@media (max-height: 920px) {
+  .portada h1 { font-size: clamp(38px, 4.6vw, 64px); }
+  .ejes-mini { margin-top: 22px; }
+  .portada-marcas { margin-top: 26px; padding-top: 18px; }
+  .portada-marcas img { height: 76px; }
+  .comunidad h2, .propuesta h2 { font-size: clamp(30px, 3.2vw, 46px); }
+  .comunidad .entradilla { font-size: 17px; }
+  .destacados { margin-top: 20px; gap: 8px; }
+  .destacado { padding: 7px 12px 7px 8px; }
+  .propuesta-rejilla { margin-top: 18px; }
+  .paso { padding: 14px 16px; }
+  .desglose li, .desglose-total { padding: 4px 0; }
+}
+@media (max-height: 800px) {
+  .portada h1 { font-size: clamp(34px, 4.1vw, 54px); }
+  .portada .entradilla { font-size: 17px; margin-top: 12px; }
+  .portada-marcas img { height: 60px; }
+  .destacado-texto small { display: none; }
+  .paso p { font-size: 14.5px; }
+  .caminos article { padding: 12px 16px; }
+  .parte { padding-top: calc(var(--barra) + 20px); padding-bottom: 20px; }
+  .notas { margin: 30px 0 26px; }
 }
