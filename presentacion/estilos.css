@@ -88,7 +88,6 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 
 /* 1 · Portada */
 .portada { gap: 4vw; justify-content: space-between; background: radial-gradient(ellipse 60% 70% at 85% 45%, var(--primario-claro), transparent 70%), var(--fondo); }
-.portada::after { content: ''; position: absolute; left: -5%; right: -5%; bottom: 7vh; height: 16px; background: var(--ola) left center / 60px 20px repeat-x; opacity: .35; pointer-events: none; }
 .portada-texto { flex: 1 1 520px; max-width: 640px; position: relative; z-index: 1; }
 .ejes-mini { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .ejes-mini li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: #fff; border: 1.5px solid var(--borde); font-weight: 700; font-size: 16px; box-shadow: 0 3px 0 var(--borde); }
