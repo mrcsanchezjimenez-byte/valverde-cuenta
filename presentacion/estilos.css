@@ -216,9 +216,11 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .desglose-titulo { font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--primario); margin-bottom: 6px; }
 .desglose li, .desglose-total { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--borde); line-height: 1.35; }
 .desglose li b { color: var(--tinta); font-weight: 600; white-space: nowrap; }
-.desglose-total { border-bottom: 0; padding-top: 9px; color: var(--tinta); font-weight: 650; }
+.desglose-subtotal { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.desglose-subtotal b { color: var(--tinta); font-weight: 600; white-space: nowrap; }
+.desglose ul + .desglose-subtotal { padding-top: 8px; }
+.desglose-total { border-bottom: 0; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--borde-fuerte); color: var(--tinta); font-weight: 650; }
 .desglose-total b { white-space: nowrap; }
-.desglose-nota { font-size: 12px; margin-top: 2px; }
 .despues { margin-top: 22px; }
 .despues-titulo { font: 700 21px var(--titulos); margin-bottom: 12px; }
 .caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

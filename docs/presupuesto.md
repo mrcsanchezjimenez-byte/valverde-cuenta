@@ -1,20 +1,23 @@
 # Presupuesto de Valverde Cuenta
 
-## Propuesta al Ayuntamiento: primer año (13.637 €, sin IVA)
+## Propuesta al Ayuntamiento: primer año (13.637 €, IVA incluido)
 
 Es lo que sale en la presentación, discreto, en la parte «La propuesta». El primer año la licencia
 es del Ayuntamiento e incluye construir la app, recopilar el material y mantenerla todo el año.
+Los testimonios grabados se quedaron en la mitad (grabando con móvil) y lo que se les quitó pasó a la app y el panel.
 
 | Partida | Qué hay detrás (a 20 €/h) | Importe |
 | --- | --- | ---: |
-| Diseño y desarrollo de la app (Android, iPhone y web) y del panel | 180 h | 3.600 |
-| Memoria viva: fotos antiguas, digitalización, documentación y textos | 60 h + 300 € de escaneado y copias | 1.500 |
-| Testimonios grabados: entrevistas, rodaje, montaje y subtítulos, con los medios | 100 h + 1.000 € de equipo + 150 € de desplazamientos y música | 3.150 |
-| Yincana: recorrido, contenidos y preguntas, también para colegios | 30 h + 100 € de material | 700 |
-| Placas QR: diseño, fabricación, permisos y colocación de las 10 primeras | 36 h + 580 € de placas y anclajes | 1.300 |
-| Puesta en marcha: tiendas, textos legales, formación y difusión | 20 h + 400 € gestoría + 25 € Google Play + 275 € difusión | 1.100 |
-| Mantenimiento, servidor y actualizaciones del primer año | 104 h + unos 17 €/mes de servicios | 2.287 |
-| **Total del primer año** | 530 h | **13.637** |
+| Diseño y desarrollo de la app (Android, iPhone y web) y del panel | unas 214 h | 4.275,00 |
+| Memoria viva: fotos antiguas, digitalización, documentación y textos | 47 h + 300 € de escaneado y copias | 1.240,00 |
+| Testimonios grabados: entrevistas, rodaje, montaje y subtítulos | 40 h (unos 5 testimonios) + 400 € de micros y trípode + 100 € de desplazamientos y música | 1.300,00 |
+| Yincana: recorrido, contenidos y preguntas, también para colegios | 24 h + 100 € de material | 580,00 |
+| Placas QR: diseño, fabricación, permisos y colocación de las 10 primeras | 30 h + 475 € de placas y anclajes | 1.075,00 |
+| Puesta en marcha: tiendas, textos legales, formación y difusión | 15 h + 300 € gestoría + 25 € Google Play + 285 € difusión | 910,00 |
+| Mantenimiento, servidor y actualizaciones del primer año | 85 h + unos 16 €/mes de servicios | 1.890,25 |
+| **Base imponible** | 455 h | **11.270,25** |
+| IVA (21 %) | | 2.366,75 |
+| **Total del primer año** | | **13.637,00** |
 
 Después del primer año, dos caminos: un contrato menor de mantenimiento cada año, o que lo sostengan
 los comercios que se anuncian, para ahorrarle ese coste al Ayuntamiento.
