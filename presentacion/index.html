@@ -176,7 +176,7 @@
             <div class="nota nota-1 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-cartel"/></svg></span><b>Carteles</b> en escaparates, farolas y la puerta del bar.</div>
             <div class="nota nota-2 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-mensajes"/></svg></span><b>Grupos de WhatsApp</b> que solo ven los que ya están dentro.</div>
             <div class="nota nota-3 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-paginas"/></svg></span><b>Cada hermandad, peña y club</b> con su página y su red social.</div>
-            <div class="nota nota-4 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-fotos"/></svg></span><b>Las fotos antiguas</b> se quedan en cajones y álbumes de cada casa.</div>
+            <div class="nota nota-4 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-fotos"/></svg></span><b>Las fotos antiguas</b> se quedan en cajones y álbumes de cada casa, o en el archivo municipal sin que nadie lo sepa ni visite.</div>
             <div class="nota nota-5 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-casete"/></svg></span><b>Los recuerdos de los mayores</b> se pierden cuando no se graban.</div>
             <div class="nota nota-6 aparece"><span class="nota-icono" aria-hidden="true"><svg><use href="#ic-cruce"/></svg></span><b>Quien nos visita</b> no sabe qué ver ni por dónde empezar.</div>
           </div>
@@ -334,9 +334,8 @@
             <p class="antetitulo aparece">Comercio local</p>
             <h2 class="aparece">El escaparate del pueblo, <em>en el móvil.</em></h2>
             <ul class="lista aparece">
-              <li><b>Guía de comercios</b> con mapa, teléfono, horario y cómo llegar. La ficha básica, gratis.</li>
+              <li><b>Guía de comercios</b> con mapa, teléfono, horario y cómo llegar. Gratis para todos los comercios.</li>
               <li><b>Ofertas y campañas</b> como «Regala Valverde» o las rebajas, junto a la asociación de comerciantes.</li>
-              <li><b>Quien quiera, se anuncia</b>: más visibilidad para su tienda, siempre marcada como publicidad y limitada.</li>
             </ul>
           </div>
         </div>
@@ -356,7 +355,7 @@
               <button type="button" role="tab" aria-selected="true" data-pantalla="0"><b>Lo que espera revisión</b><small>El Ayuntamiento lo aprueba o lo devuelve</small></button>
               <button type="button" role="tab" aria-selected="false" data-pantalla="1"><b>Una asociación publica sus actos</b><small>Y ve si ya están en la agenda</small></button>
               <button type="button" role="tab" aria-selected="false" data-pantalla="2"><b>La memoria del pueblo</b><small>Testimonios, fotos, lugares y placas</small></button>
-              <button type="button" role="tab" aria-selected="false" data-pantalla="3"><b>Un comercio lleva su ficha</b><small>Sus ofertas, sus visitas y su plan</small></button>
+              <button type="button" role="tab" aria-selected="false" data-pantalla="3"><b>Un comercio lleva su ficha</b><small>Sus ofertas, su horario y sus visitas</small></button>
             </div>
           </div>
           <div class="portatil aparece">
@@ -393,6 +392,7 @@
           <h2 class="aparece">Un primer año <em>de la mano del Ayuntamiento.</em></h2>
           <p class="entradilla aparece">
             El primer año incluye construir la app, recopilar el material y mantenerla todo el año.
+            Va por bloques: se puede empezar solo con la app y sumar el resto después.
           </p>
           <div class="propuesta-rejilla">
             <div>
@@ -410,9 +410,22 @@
               </div>
             </div>
             </div>
-            <aside class="desglose aparece" aria-label="Precio del primer año">
-              <p class="desglose-titulo">El primer año</p>
-              <p class="desglose-total"><span>Total, IVA incluido</span><b>13.637,00 €</b></p>
+            <aside class="bloques aparece" aria-label="Los bloques del primer año" data-bloques>
+              <p class="desglose-titulo">El primer año, por bloques</p>
+              <ul class="bloques-lista">
+                <li><label class="bloque bloque-fijo" data-bloque="app" data-precio="790000"><input type="checkbox" checked disabled /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>La app y el panel <em class="bloque-base">La base</em></b><small>Android, iPhone, web y el panel de gestión</small></span><span class="bloque-precio">7.900 €</span></label></li>
+                <li><label class="bloque" data-bloque="memoria" data-precio="89000"><input type="checkbox" checked /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>Memoria viva</b><small>Fotos antiguas digitalizadas y el antes y hoy de cada sitio</small></span><span class="bloque-precio">890 €</span></label></li>
+                <li><label class="bloque" data-bloque="testimonios" data-precio="99000"><input type="checkbox" checked /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>Testimonios grabados</b><small>Unos cinco vídeos: entrevista, rodaje y montaje</small></span><span class="bloque-precio">990 €</span></label></li>
+                <li><label class="bloque" data-bloque="yincana" data-precio="49000"><input type="checkbox" checked /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>Yincana</b><small>Recorrido y pistas, también para colegios</small></span><span class="bloque-precio">490 €</span></label></li>
+                <li><label class="bloque" data-bloque="placas" data-precio="76500"><input type="checkbox" checked /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>Placas QR</b><small>Las 10 primeras: diseño, fabricación y colocación</small></span><span class="bloque-precio">765 €</span></label></li>
+                <li><label class="bloque" data-bloque="mantenimiento" data-precio="189050" data-cuota><input type="checkbox" checked /><span class="bloque-marca" aria-hidden="true"></span><span class="bloque-texto"><b>Mantenimiento del primer año</b><small>Servidor, actualizaciones y revisión</small></span><span class="bloque-precio">1.890,50 € <small>/año</small></span></label></li>
+              </ul>
+              <div class="bloques-cuentas" aria-live="polite">
+                <p class="bloques-dto"><span data-dto-texto>Descuento por 6 bloques (15 %)</span><b data-dto>−1.655,25 €</b></p>
+                <p><span>Sin IVA</span><b data-base>11.270,25 €</b></p>
+                <p class="desglose-total"><span>Total, IVA incluido</span><b data-total>13.637,00 €</b></p>
+              </div>
+              <p class="bloques-nota">Precios sin IVA. Cuantos más bloques, más descuento en los pagos únicos: 2, 5 %; 3, 10 %; 4, 12 %; 5 o más, 15 %.</p>
             </aside>
           </div>
         </div>

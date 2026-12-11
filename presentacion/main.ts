@@ -294,3 +294,42 @@ for (const caja of todos<HTMLElement>('[data-parada]')) {
   })
   dialogo.addEventListener('click', () => dialogo.close())
 }
+
+// La propuesta por bloques: la app y el panel siempre; lo demás se marca o se desmarca y el precio se recalcula.
+// Descuento por bloques de Engrana: cuentan todos los marcados y se aplica solo a los pagos únicos (no a la cuota).
+{
+  const caja = document.querySelector<HTMLElement>('[data-bloques]')
+  if (caja) {
+    const DESCUENTO: [number, number][] = [[5, 15], [4, 12], [3, 10], [2, 5]]
+    const euros = (c: number) => {
+      const [e, s] = (Math.round(c) / 100).toFixed(2).split('.')
+      return `${e.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${s} €`
+    }
+    const bloques = todos<HTMLLabelElement>('[data-bloque]', caja)
+    const salida = (n: string) => caja.querySelector<HTMLElement>(`[data-${n}]`)!
+    const poner = (n: string, texto: string) => {
+      const el = salida(n)
+      if (el.textContent === texto) return
+      el.textContent = texto
+      el.classList.remove('cambia')
+      void el.offsetWidth
+      el.classList.add('cambia')
+    }
+    const calcular = () => {
+      const marcados = bloques.filter((b) => b.querySelector('input')!.checked)
+      const unicos = marcados.filter((b) => !('cuota' in b.dataset)).reduce((s, b) => s + Number(b.dataset.precio), 0)
+      const cuotas = marcados.filter((b) => 'cuota' in b.dataset).reduce((s, b) => s + Number(b.dataset.precio), 0)
+      const pct = DESCUENTO.find(([n]) => marcados.length >= n)?.[1] ?? 0
+      const dto = Math.round((unicos * pct) / 100)
+      const base = unicos + cuotas - dto
+      const iva = Math.round(base * 0.21)
+      salida('dto-texto').textContent = `Descuento por ${marcados.length} bloques (${pct} %)`
+      poner('dto', `−${euros(dto)}`)
+      salida('dto').closest('p')!.classList.toggle('sin-dto', !pct)
+      poner('base', euros(base))
+      poner('total', euros(base + iva))
+    }
+    caja.addEventListener('change', calcular)
+    calcular()
+  }
+}

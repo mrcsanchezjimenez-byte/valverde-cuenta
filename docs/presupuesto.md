@@ -2,8 +2,9 @@
 
 ## Propuesta al Ayuntamiento: primer año (13.637 €, IVA incluido)
 
-En la presentación, en la parte «La propuesta», sale solo el total, sin desglose (desde el 03/12/2026). El primer año la licencia
-es del Ayuntamiento e incluye construir la app, recopilar el material y mantenerla todo el año.
+Desde el 11/12/2026 la presentación lo ofrece por bloques (ver «Por bloques», abajo): la concejala puede desmarcar
+lo que no quiera y el total se recalcula. El primer año la licencia es del Ayuntamiento (no se menciona salvo que pregunte)
+e incluye construir la app, recopilar el material y mantenerla todo el año. La tabla de horas de debajo es el cálculo interno.
 Los testimonios grabados se quedaron en la mitad (grabando con móvil) y lo que se les quitó pasó a la app y el panel.
 
 | Partida | Qué hay detrás (a 20 €/h) | Importe |
@@ -18,6 +19,31 @@ Los testimonios grabados se quedaron en la mitad (grabando con móvil) y lo que 
 | **Base imponible** | 455 h | **11.270,25** |
 | IVA (21 %) | | 2.366,75 |
 | **Total del primer año** | | **13.637,00** |
+
+### Por bloques (lo que sale en la presentación)
+
+Precios de bloque según las tarifas de Engrana Digital (`Engrana Digital/docs/precios.md`), + IVA, con el peso en la app.
+La app y el panel son la base obligatoria; lo demás se marca o se desmarca. Se aplica el descuento por bloques de Engrana
+sobre los pagos únicos (2 bloques 5 %, 3 10 %, 4 12 %, 5 o más 15 %; el mantenimiento cuenta como bloque pero no lleva descuento).
+Con todo marcado sale lo mismo que antes: 13.637 € con IVA.
+
+| Bloque | Precio (+ IVA) |
+| --- | ---: |
+| La app y el panel (Android, iPhone, web, panel, publicación, textos legales, formación) — base | 7.900,00 |
+| Memoria viva | 890,00 |
+| Testimonios grabados | 990,00 |
+| Yincana | 490,00 |
+| Placas QR (las 10 primeras) | 765,00 |
+| Mantenimiento del primer año (cuota) | 1.890,50 |
+| Suma | 12.925,50 |
+| Descuento 15 % sobre los pagos únicos (11.035 €) | −1.655,25 |
+| **Base imponible** | **11.270,25** |
+| **Total con IVA** | **13.637,00** |
+
+Solo la app y el panel: 7.900 € + IVA = 9.559 €. App + mantenimiento: 9.790,50 − 5 % de 7.900 = 9.395,50 + IVA = 11.368,56 €.
+
+Si paga el Ayuntamiento, la app no lleva publicidad de pago (ni «Patrocinado» ni «Destacado» ni planes para comercios):
+la guía de comercios es gratis para todos. Los pantallazos de la presentación se sacan sin nada de eso.
 
 Después del primer año, dos caminos: ampliar el contrato año a año a cambio del mantenimiento mensual
 (unos 1.890 € al año más IVA, la partida de mantenimiento de arriba), o que lo sostengan los comercios

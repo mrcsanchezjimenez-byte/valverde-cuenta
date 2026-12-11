@@ -241,8 +241,8 @@ h3 { font: 700 21px/1.25 var(--titulos); }
 .fase-siguiente { border-style: dashed !important; }
 .fase-siguiente .fase-check { background: transparent; color: var(--oro); border: 2px solid var(--oro); }
 
-/* 11 · La propuesta: el desglose va discreto, a un lado */
-.propuesta-rejilla { display: grid; grid-template-columns: 1fr minmax(320px, 440px); gap: 36px; margin-top: 28px; align-items: start; }
+/* 11 · La propuesta: los bloques del primer año, a un lado, para elegir */
+.propuesta-rejilla { display: grid; grid-template-columns: 1fr minmax(360px, 480px); gap: 36px; margin-top: 28px; align-items: start; }
 .pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .paso { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 20px; background: var(--superficie); }
 .paso h3 { font-size: 19px; }
@@ -395,3 +395,34 @@ h3 { font: 700 21px/1.25 var(--titulos); }
   .parte { padding-top: calc(var(--barra) + 20px); padding-bottom: 20px; }
   .notas { margin: 30px 0 26px; }
 }
+
+/* Los bloques de la propuesta: se marcan y se desmarcan, y el precio se recalcula */
+.bloques { padding: 16px 18px 14px; border-radius: 18px; border: 1px solid var(--borde); background: #fff; font-size: 13.5px; color: var(--suave); box-shadow: 0 18px 40px -26px rgb(18 58 43 / .4); }
+.bloques-lista { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.bloque { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--fondo); cursor: pointer; transition: background .2s, border-color .2s, opacity .2s; position: relative; }
+.bloque:hover { border-color: var(--borde-fuerte); }
+.bloque input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bloque-marca { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--borde-fuerte); background: #fff; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.bloque-marca::after { content: ''; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+.bloque:has(input:checked) { background: var(--primario-claro); border-color: rgb(30 91 67 / .35); }
+.bloque:has(input:checked) .bloque-marca { background: var(--primario); border-color: var(--primario); box-shadow: 0 2px 0 var(--primario-oscuro); }
+.bloque:has(input:checked) .bloque-marca::after { opacity: 1; }
+.bloque:has(input:focus-visible) { outline: 3px solid var(--oro); outline-offset: 2px; }
+.bloque:not(:has(input:checked)) .bloque-texto, .bloque:not(:has(input:checked)) .bloque-precio { opacity: .55; }
+.bloque-fijo { cursor: default; }
+.bloque-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bloque-texto b { color: var(--tinta); font-size: 14.5px; font-weight: 650; line-height: 1.25; }
+.bloque-texto small { font-size: 12px; line-height: 1.3; margin-top: 1px; }
+.bloque-base { font-style: normal; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--oro-oscuro); background: var(--oro-claro); padding: 2px 6px; border-radius: 999px; margin-left: 4px; vertical-align: 2px; }
+.bloque-precio { flex: none; color: var(--tinta); font-weight: 650; font-size: 14px; white-space: nowrap; text-align: right; }
+.bloque-precio small { font-weight: 500; color: var(--suave); font-size: 11.5px; }
+.bloques-cuentas { margin-top: 8px; }
+.bloques-cuentas p { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 2px 0; }
+.bloques-cuentas b { color: var(--tinta); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bloques-dto b { color: var(--primario); }
+.bloques-dto.sin-dto { display: none; }
+.bloques-cuentas .desglose-total { font-size: 16px; }
+.bloques-cuentas .desglose-total b { font: 700 20px var(--titulos); color: var(--primario-oscuro); }
+.bloques-nota { margin-top: 8px; font-size: 11.5px; line-height: 1.4; }
+.bloques-cuentas b.cambia { animation: cambia .5s ease; }
+@keyframes cambia { 30% { color: var(--oro-oscuro); } }

@@ -12,6 +12,15 @@ const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const navegador = await chromium.launch({ executablePath: EDGE, headless: true })
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
+// Si paga el Ayuntamiento no hay publicidad de pago: en los pantallazos no sale nada de pago
+// (ni «Patrocinado», ni «Destacado», ni los planes de los comercios en su panel)
+async function sinPublicidad(p) {
+  await p.addStyleTag({ content: '.patrocinado, .sello-destacado { display: none !important; } .fila-comercio.destacado { border-color: var(--borde) !important; background: var(--tarjeta) !important; }' })
+  await p.evaluate(() => {
+    for (const el of document.querySelectorAll('.antetitulo')) el.textContent = el.textContent.replace(' · Destacado', '')
+  })
+}
+
 async function movil(nombre, ruta, { estado = {}, antes } = {}) {
   const ctx = await navegador.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'es-ES', timezoneId: 'Europe/Madrid' })
   await ctx.addInitScript((e) => {
@@ -23,6 +32,7 @@ async function movil(nombre, ruta, { estado = {}, antes } = {}) {
   await p.goto(`${APP}#${ruta}`, { waitUntil: 'networkidle' })
   await espera(1200)
   if (antes) await antes(p)
+  await sinPublicidad(p)
   await espera(700)
   await p.screenshot({ path: `${SALIDA}/${nombre}.jpg`, type: 'jpeg', quality: 86 })
   await ctx.close()
@@ -78,7 +88,12 @@ const direccion = (ruta) => async (p) => {
 }
 await panel('panel', 'Entrar como dirección', direccion())
 await panel('panel-historias', 'Entrar como dirección', direccion('#/historias'))
-await panel('panel-comercio', 'Entrar como comercio')
+await panel('panel-comercio', 'Entrar como comercio', async (p) => {
+  await p.evaluate(() => {
+    for (const h of document.querySelectorAll('h2')) if (/Tu plan|visibilidad/.test(h.textContent)) h.closest('section, .g-caja, .g-bloque')?.remove()
+    document.querySelector('.g-resumen-inscritos > div:nth-child(2)')?.remove()
+  })
+})
 await panel('panel-asociacion', 'Entrar como asociación')
 
 await navegador.close()
